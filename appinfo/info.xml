@@ -6,15 +6,14 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
     <id>task_deck</id>
     <name>Task Deck</name>
-    <summary>Planning task for organizations</summary>
-    <description>Task Deck revolutionizes correspondence management by transforming Maarch mail into organized kanban tasks. 
-    This enhanced tool automatically converts incoming governmental and ministerial correspondence into actionable cards, 
-    streamlining your administrative workflows while maintaining full tracking from mail reception to task completion. 
-    Perfect for departments handling official communications, it enables seamless collaboration, document attachment, and progress monitoring for all mail-driven projects.</description>
-    <version>1.0</version>
+    <summary>Task Deck est un outil d'organisation de type tableau ou Kanban basée sur l'application deck qui a pour objectif de transformer la correspondance en tâches actionnables</summary>
+    <description>Task Deck  vous aide à mieux gérer les communications importantes. Il reçoit les informations des courriers Maarch et la correspondance administrative, puis les transforme en tâches structurées pour simplifier votre travail. C'est un outil performant pour les organisations qui traitent de nombreuses communications.
+
+</description>
+    <version>1.16.0</version>
     <licence>agpl</licence>
     <author>ATD</author>
-    <namespace>TaskDeck</namespace>
+    <namespace>Deck</namespace>
     <types>
         <dav/>
     </types>
@@ -73,7 +72,7 @@
     </fulltextsearch>
     <navigations>
         <navigation>
-            <name>Task Deck</name>
+            <name>Deck</name>
             <route>deck.page.index</route>
             <icon>deck.svg</icon>
             <order>10</order>
