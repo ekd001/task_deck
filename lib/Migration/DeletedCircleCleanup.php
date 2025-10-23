@@ -4,11 +4,11 @@
  * SPDX-FileCopyrightText: 2022 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-namespace OCA\Deck\Migration;
+namespace OCA\TaskDeck\Migration;
 
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\AclMapper;
-use OCA\Deck\Service\CirclesService;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\AclMapper;
+use OCA\TaskDeck\Service\CirclesService;
 use OCP\Migration\IOutput;
 use OCP\Migration\IRepairStep;
 

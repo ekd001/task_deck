@@ -4,13 +4,13 @@
  * SPDX-FileCopyrightText: 2022 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-namespace OCA\Deck\Listeners;
+namespace OCA\TaskDeck\Listeners;
 
 use OCA\Circles\Events\CircleDestroyedEvent;
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\AclMapper;
-use OCA\Deck\Db\AssignmentMapper;
-use OCA\Deck\Db\BoardMapper;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\AclMapper;
+use OCA\TaskDeck\Db\AssignmentMapper;
+use OCA\TaskDeck\Db\BoardMapper;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 use OCP\Group\Events\GroupDeletedEvent;

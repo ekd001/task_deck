@@ -8,9 +8,9 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Search;
+namespace OCA\TaskDeck\Search;
 
-use OCA\Deck\Service\SearchService;
+use OCA\TaskDeck\Service\SearchService;
 use OCP\IL10N;
 use OCP\IUser;
 use OCP\Search\IProvider;

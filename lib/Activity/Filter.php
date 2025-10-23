@@ -5,7 +5,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Activity;
+namespace OCA\TaskDeck\Activity;
 
 use OCP\IL10N;
 use OCP\IURLGenerator;

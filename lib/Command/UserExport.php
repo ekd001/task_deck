@@ -5,15 +5,15 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Command;
+namespace OCA\TaskDeck\Command;
 
-use OCA\Deck\Db\AssignmentMapper;
-use OCA\Deck\Db\BoardMapper;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\Db\StackMapper;
-use OCA\Deck\Model\CardDetails;
-use OCA\Deck\Service\BoardService;
-use OCA\Deck\Service\CommentService;
+use OCA\TaskDeck\Db\AssignmentMapper;
+use OCA\TaskDeck\Db\BoardMapper;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\Db\StackMapper;
+use OCA\TaskDeck\Model\CardDetails;
+use OCA\TaskDeck\Service\BoardService;
+use OCA\TaskDeck\Service\CommentService;
 use OCP\App\IAppManager;
 use OCP\DB\Exception;
 use Symfony\Component\Console\Command\Command;

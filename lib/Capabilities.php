@@ -5,9 +5,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck;
+namespace OCA\TaskDeck;
 
-use OCA\Deck\Service\PermissionService;
+use OCA\TaskDeck\Service\PermissionService;
 use OCP\App\IAppManager;
 use OCP\Capabilities\ICapability;
 

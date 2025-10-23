@@ -5,11 +5,11 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Controller;
+namespace OCA\TaskDeck\Controller;
 
-use OCA\Deck\Model\OptionalNullableValue;
-use OCA\Deck\Service\AssignmentService;
-use OCA\Deck\Service\CardService;
+use OCA\TaskDeck\Model\OptionalNullableValue;
+use OCA\TaskDeck\Service\AssignmentService;
+use OCA\TaskDeck\Service\CardService;
 use OCP\AppFramework\ApiController;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\DataResponse;

@@ -8,14 +8,14 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Event;
+namespace OCA\TaskDeck\Event;
 
-use OCA\Deck\Db\Card;
+use OCA\TaskDeck\Db\Card;
 use OCP\EventDispatcher\Event;
 
 abstract class ACardEvent extends Event {
 	private $card;
-	
+
 	public function __construct(Card $card) {
 		parent::__construct();
 

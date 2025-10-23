@@ -8,12 +8,12 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Sharing;
+namespace OCA\TaskDeck\Sharing;
 
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\NoPermissionException;
-use OCA\Deck\Service\PermissionService;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\NoPermissionException;
+use OCA\TaskDeck\Service\PermissionService;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\OCS\OCSNotFoundException;
 use OCP\AppFramework\Utility\ITimeFactory;

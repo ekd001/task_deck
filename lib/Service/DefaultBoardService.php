@@ -5,12 +5,12 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
-use OCA\Deck\AppInfo\Application;
-use OCA\Deck\BadRequestException;
-use OCA\Deck\Db\Board;
-use OCA\Deck\Db\BoardMapper;
+use OCA\TaskDeck\AppInfo\Application;
+use OCA\TaskDeck\BadRequestException;
+use OCA\TaskDeck\Db\Board;
+use OCA\TaskDeck\Db\BoardMapper;
 use OCP\IConfig;
 use OCP\IL10N;
 use OCP\PreConditionNotMetException;

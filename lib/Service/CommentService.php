@@ -5,14 +5,14 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
-use OCA\Deck\AppInfo\Application;
-use OCA\Deck\BadRequestException;
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\NoPermissionException;
-use OCA\Deck\NotFoundException;
+use OCA\TaskDeck\AppInfo\Application;
+use OCA\TaskDeck\BadRequestException;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\NoPermissionException;
+use OCA\TaskDeck\NotFoundException;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\Comments\IComment;
 use OCP\Comments\ICommentsManager;

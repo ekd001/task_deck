@@ -8,7 +8,7 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Listeners;
+namespace OCA\TaskDeck\Listeners;
 
 use OCP\AppFramework\Http\Events\BeforeTemplateRenderedEvent;
 use OCP\EventDispatcher\Event;

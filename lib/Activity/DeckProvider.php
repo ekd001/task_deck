@@ -5,10 +5,10 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Activity;
+namespace OCA\TaskDeck\Activity;
 
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Service\CardService;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Service\CardService;
 use OCP\Activity\IEvent;
 use OCP\Activity\IProvider;
 use OCP\Comments\IComment;

@@ -4,10 +4,10 @@
  * SPDX-FileCopyrightText: 2022 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-namespace OCA\Deck\Model;
+namespace OCA\TaskDeck\Model;
 
-use OCA\Deck\Db\Board;
-use OCA\Deck\Db\Card;
+use OCA\TaskDeck\Db\Board;
+use OCA\TaskDeck\Db\Card;
 use OCP\Collaboration\Reference\Reference;
 
 class CardDetails extends Card {

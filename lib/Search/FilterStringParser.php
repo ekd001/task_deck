@@ -8,11 +8,11 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Search;
+namespace OCA\TaskDeck\Search;
 
-use OCA\Deck\Search\Query\DateQueryParameter;
-use OCA\Deck\Search\Query\SearchQuery;
-use OCA\Deck\Search\Query\StringQueryParameter;
+use OCA\TaskDeck\Search\Query\DateQueryParameter;
+use OCA\TaskDeck\Search\Query\SearchQuery;
+use OCA\TaskDeck\Search\Query\StringQueryParameter;
 use OCP\IL10N;
 
 class FilterStringParser {

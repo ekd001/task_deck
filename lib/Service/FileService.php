@@ -5,12 +5,12 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
-use OCA\Deck\Db\Attachment;
-use OCA\Deck\Db\AttachmentMapper;
-use OCA\Deck\Exceptions\ConflictException;
-use OCA\Deck\StatusException;
+use OCA\TaskDeck\Db\Attachment;
+use OCA\TaskDeck\Db\AttachmentMapper;
+use OCA\TaskDeck\Exceptions\ConflictException;
+use OCA\TaskDeck\StatusException;
 use OCP\AppFramework\Http\StreamResponse;
 use OCP\Files\IAppData;
 use OCP\Files\IMimeTypeDetector;

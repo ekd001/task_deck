@@ -10,14 +10,14 @@ declare(strict_types=1);
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Event;
+namespace OCA\TaskDeck\Event;
 
 use OCP\EventDispatcher\Event;
 
 class SessionCreatedEvent extends Event {
 	private $boardId;
 	private $userId;
-	
+
 	public function __construct(int $boardId, string $userId) {
 		parent::__construct();
 

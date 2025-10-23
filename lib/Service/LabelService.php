@@ -5,15 +5,15 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
-use OCA\Deck\BadRequestException;
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\ChangeHelper;
-use OCA\Deck\Db\Label;
-use OCA\Deck\Db\LabelMapper;
-use OCA\Deck\StatusException;
-use OCA\Deck\Validators\LabelServiceValidator;
+use OCA\TaskDeck\BadRequestException;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\ChangeHelper;
+use OCA\TaskDeck\Db\Label;
+use OCA\TaskDeck\Db\LabelMapper;
+use OCA\TaskDeck\StatusException;
+use OCA\TaskDeck\Validators\LabelServiceValidator;
 
 class LabelService {
 

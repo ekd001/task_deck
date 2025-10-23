@@ -7,12 +7,12 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
-use OCA\Deck\Db\Session;
-use OCA\Deck\Db\SessionMapper;
-use OCA\Deck\Event\SessionClosedEvent;
-use OCA\Deck\Event\SessionCreatedEvent;
+use OCA\TaskDeck\Db\Session;
+use OCA\TaskDeck\Db\SessionMapper;
+use OCA\TaskDeck\Event\SessionClosedEvent;
+use OCA\TaskDeck\Event\SessionCreatedEvent;
 use OCA\NotifyPush\Queue\IQueue;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Utility\ITimeFactory;
@@ -71,7 +71,7 @@ class SessionService {
 		}
 		$this->eventDispatcher->dispatchTyped(new SessionClosedEvent($boardId, $this->userId));
 	}
-	
+
 	public function removeInactiveSessions(): int {
 		return $this->sessionMapper->deleteInactive();
 	}

@@ -5,7 +5,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck;
+namespace OCA\TaskDeck;
 
 /**
  * User facing exception that can be thrown with an error being reported to the frontend

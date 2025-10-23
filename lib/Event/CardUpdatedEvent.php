@@ -8,9 +8,9 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Event;
+namespace OCA\TaskDeck\Event;
 
-use OCA\Deck\Db\Card;
+use OCA\TaskDeck\Db\Card;
 
 class CardUpdatedEvent extends ACardEvent {
 	private $cardBefore;

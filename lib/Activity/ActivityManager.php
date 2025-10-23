@@ -5,23 +5,23 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Activity;
+namespace OCA\TaskDeck\Activity;
 
 use InvalidArgumentException;
-use OCA\Deck\AppInfo\Application;
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\AclMapper;
-use OCA\Deck\Db\Assignment;
-use OCA\Deck\Db\Attachment;
-use OCA\Deck\Db\Board;
-use OCA\Deck\Db\BoardMapper;
-use OCA\Deck\Db\Card;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\Db\Label;
-use OCA\Deck\Db\Stack;
-use OCA\Deck\Db\StackMapper;
-use OCA\Deck\NoPermissionException;
-use OCA\Deck\Service\PermissionService;
+use OCA\TaskDeck\AppInfo\Application;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\AclMapper;
+use OCA\TaskDeck\Db\Assignment;
+use OCA\TaskDeck\Db\Attachment;
+use OCA\TaskDeck\Db\Board;
+use OCA\TaskDeck\Db\BoardMapper;
+use OCA\TaskDeck\Db\Card;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\Db\Label;
+use OCA\TaskDeck\Db\Stack;
+use OCA\TaskDeck\Db\StackMapper;
+use OCA\TaskDeck\NoPermissionException;
+use OCA\TaskDeck\Service\PermissionService;
 use OCP\Activity\IEvent;
 use OCP\Activity\IManager;
 use OCP\AppFramework\Db\DoesNotExistException;

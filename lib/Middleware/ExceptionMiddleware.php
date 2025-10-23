@@ -5,11 +5,11 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Middleware;
+namespace OCA\TaskDeck\Middleware;
 
-use OCA\Deck\Controller\PageController;
-use OCA\Deck\Exceptions\ConflictException;
-use OCA\Deck\StatusException;
+use OCA\TaskDeck\Controller\PageController;
+use OCA\TaskDeck\Exceptions\ConflictException;
+use OCA\TaskDeck\StatusException;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Middleware;

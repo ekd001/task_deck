@@ -4,11 +4,11 @@
  * SPDX-FileCopyrightText: 2020 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-namespace OCA\Deck\Command;
+namespace OCA\TaskDeck\Command;
 
-use OCA\Deck\Db\BoardMapper;
-use OCA\Deck\Service\BoardService;
-use OCA\Deck\Service\PermissionService;
+use OCA\TaskDeck\Db\BoardMapper;
+use OCA\TaskDeck\Service\BoardService;
+use OCA\TaskDeck\Service\PermissionService;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Input\InputArgument;

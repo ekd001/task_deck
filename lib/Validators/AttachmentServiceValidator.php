@@ -6,7 +6,7 @@
  */
 declare(strict_types=1);
 
-namespace OCA\Deck\Validators;
+namespace OCA\TaskDeck\Validators;
 
 class AttachmentServiceValidator extends BaseValidator {
 	public function rules() {

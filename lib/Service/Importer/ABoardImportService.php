@@ -5,14 +5,14 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Service\Importer;
+namespace OCA\TaskDeck\Service\Importer;
 
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\Assignment;
-use OCA\Deck\Db\Board;
-use OCA\Deck\Db\Card;
-use OCA\Deck\Db\Label;
-use OCA\Deck\Db\Stack;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\Assignment;
+use OCA\TaskDeck\Db\Board;
+use OCA\TaskDeck\Db\Card;
+use OCA\TaskDeck\Db\Label;
+use OCA\TaskDeck\Db\Stack;
 use OCP\AppFramework\Db\Entity;
 use OCP\Comments\IComment;
 

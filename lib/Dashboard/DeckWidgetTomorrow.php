@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Dashboard;
+namespace OCA\TaskDeck\Dashboard;
 
 use OCP\Dashboard\IWidget;
 use OCP\IL10N;

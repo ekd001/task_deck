@@ -5,11 +5,11 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Cron;
+namespace OCA\TaskDeck\Cron;
 
-use OCA\Deck\Db\Card;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\Notification\NotificationHelper;
+use OCA\TaskDeck\Db\Card;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\Notification\NotificationHelper;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\Job;

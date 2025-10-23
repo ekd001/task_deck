@@ -4,12 +4,12 @@
  * SPDX-FileCopyrightText: 2022 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-namespace OCA\Deck\Listeners;
+namespace OCA\TaskDeck\Listeners;
 
-use OCA\Deck\Collaboration\Resources\ResourceProvider;
-use OCA\Deck\Collaboration\Resources\ResourceProviderCard;
-use OCA\Deck\Event\AclCreatedEvent;
-use OCA\Deck\Event\AclDeletedEvent;
+use OCA\TaskDeck\Collaboration\Resources\ResourceProvider;
+use OCA\TaskDeck\Collaboration\Resources\ResourceProviderCard;
+use OCA\TaskDeck\Event\AclCreatedEvent;
+use OCA\TaskDeck\Event\AclDeletedEvent;
 use OCP\Collaboration\Resources\IManager;
 use OCP\Collaboration\Resources\ResourceException;
 use OCP\EventDispatcher\Event;

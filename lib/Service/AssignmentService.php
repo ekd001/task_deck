@@ -5,21 +5,21 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
-use OCA\Deck\Activity\ActivityManager;
-use OCA\Deck\BadRequestException;
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\AclMapper;
-use OCA\Deck\Db\Assignment;
-use OCA\Deck\Db\AssignmentMapper;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\Db\ChangeHelper;
-use OCA\Deck\Event\CardUpdatedEvent;
-use OCA\Deck\NoPermissionException;
-use OCA\Deck\NotFoundException;
-use OCA\Deck\Notification\NotificationHelper;
-use OCA\Deck\Validators\AssignmentServiceValidator;
+use OCA\TaskDeck\Activity\ActivityManager;
+use OCA\TaskDeck\BadRequestException;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\AclMapper;
+use OCA\TaskDeck\Db\Assignment;
+use OCA\TaskDeck\Db\AssignmentMapper;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\Db\ChangeHelper;
+use OCA\TaskDeck\Event\CardUpdatedEvent;
+use OCA\TaskDeck\NoPermissionException;
+use OCA\TaskDeck\NotFoundException;
+use OCA\TaskDeck\Notification\NotificationHelper;
+use OCA\TaskDeck\Validators\AssignmentServiceValidator;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Db\Entity;
 use OCP\AppFramework\Db\MultipleObjectsReturnedException;

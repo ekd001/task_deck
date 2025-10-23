@@ -8,7 +8,7 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Event;
+namespace OCA\TaskDeck\Event;
 
 class CardCreatedEvent extends ACardEvent {
 }

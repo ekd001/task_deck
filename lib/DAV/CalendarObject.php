@@ -4,10 +4,10 @@
  * SPDX-FileCopyrightText: 2020 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-namespace OCA\Deck\DAV;
+namespace OCA\TaskDeck\DAV;
 
-use OCA\Deck\Db\Card;
-use OCA\Deck\Db\Stack;
+use OCA\TaskDeck\Db\Card;
+use OCA\TaskDeck\Db\Stack;
 use Sabre\CalDAV\ICalendarObject;
 use Sabre\DAV\Exception\Forbidden;
 use Sabre\DAVACL\IACL;

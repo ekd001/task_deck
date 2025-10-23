@@ -8,7 +8,7 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
 use OCA\Circles\CirclesManager;
 use OCA\Circles\Model\Circle;

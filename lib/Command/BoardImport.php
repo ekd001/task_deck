@@ -5,9 +5,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Command;
+namespace OCA\TaskDeck\Command;
 
-use OCA\Deck\Service\Importer\BoardImportCommandService;
+use OCA\TaskDeck\Service\Importer\BoardImportCommandService;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;

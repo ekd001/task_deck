@@ -8,7 +8,7 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Search\Query;
+namespace OCA\TaskDeck\Search\Query;
 
 class DateQueryParameter extends AQueryParameter {
 	/** @var string|null */

@@ -8,10 +8,10 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Search;
+namespace OCA\TaskDeck\Search;
 
-use OCA\Deck\AppInfo\Application;
-use OCA\Deck\Db\Board;
+use OCA\TaskDeck\AppInfo\Application;
+use OCA\TaskDeck\Db\Board;
 use OCP\Search\SearchResultEntry;
 
 class BoardSearchResultEntry extends SearchResultEntry {

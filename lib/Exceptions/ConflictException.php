@@ -5,9 +5,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Exceptions;
+namespace OCA\TaskDeck\Exceptions;
 
-use OCA\Deck\StatusException;
+use OCA\TaskDeck\StatusException;
 
 class ConflictException extends StatusException {
 	private $data;

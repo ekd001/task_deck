@@ -5,7 +5,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\AppInfo;
+namespace OCA\TaskDeck\AppInfo;
 
 /**
  * Additional autoloader registration, e.g. registering composer autoloaders

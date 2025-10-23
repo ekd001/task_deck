@@ -5,9 +5,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Controller;
+namespace OCA\TaskDeck\Controller;
 
-use OCA\Deck\Service\AttachmentService;
+use OCA\TaskDeck\Service\AttachmentService;
 use OCP\AppFramework\Controller;
 use OCP\IRequest;
 
