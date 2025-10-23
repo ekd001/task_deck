@@ -5,10 +5,10 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Middleware;
+namespace OCA\TaskDeck\Middleware;
 
-use OCA\Deck\Service\DefaultBoardService;
-use OCA\Deck\Service\PermissionService;
+use OCA\TaskDeck\Service\DefaultBoardService;
+use OCA\TaskDeck\Service\PermissionService;
 use OCP\AppFramework\Middleware;
 use OCP\IL10N;
 use Psr\Log\LoggerInterface;

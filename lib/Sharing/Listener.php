@@ -8,10 +8,10 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Sharing;
+namespace OCA\TaskDeck\Sharing;
 
 use OC\Files\Filesystem;
-use OCA\Deck\Service\ConfigService;
+use OCA\TaskDeck\Service\ConfigService;
 use OCP\EventDispatcher\IEventDispatcher;
 use OCP\Server;
 use OCP\Share\Events\BeforeShareCreatedEvent;

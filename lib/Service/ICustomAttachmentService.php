@@ -8,7 +8,7 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
 /**
  * Interface to implement in case attachments are handled by a different backend than

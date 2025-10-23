@@ -8,14 +8,14 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\DAV;
+namespace OCA\TaskDeck\DAV;
 
-use OCA\Deck\Db\Board;
-use OCA\Deck\Db\BoardMapper;
-use OCA\Deck\Service\BoardService;
-use OCA\Deck\Service\CardService;
-use OCA\Deck\Service\PermissionService;
-use OCA\Deck\Service\StackService;
+use OCA\TaskDeck\Db\Board;
+use OCA\TaskDeck\Db\BoardMapper;
+use OCA\TaskDeck\Service\BoardService;
+use OCA\TaskDeck\Service\CardService;
+use OCA\TaskDeck\Service\PermissionService;
+use OCA\TaskDeck\Service\StackService;
 use Sabre\DAV\Exception\NotFound;
 
 class DeckCalendarBackend {

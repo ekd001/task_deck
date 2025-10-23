@@ -8,11 +8,11 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Controller;
+namespace OCA\TaskDeck\Controller;
 
-use OCA\Deck\Db\Card;
-use OCA\Deck\Model\CardDetails;
-use OCA\Deck\Service\SearchService;
+use OCA\TaskDeck\Db\Card;
+use OCA\TaskDeck\Model\CardDetails;
+use OCA\TaskDeck\Service\SearchService;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\OCSController;
 use OCP\IRequest;

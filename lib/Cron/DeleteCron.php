@@ -6,15 +6,15 @@
  */
 
 
-namespace OCA\Deck\Cron;
+namespace OCA\TaskDeck\Cron;
 
-use OCA\Deck\Db\AttachmentMapper;
-use OCA\Deck\Db\BoardMapper;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\Db\StackMapper;
-use OCA\Deck\InvalidAttachmentType;
-use OCA\Deck\Service\AttachmentService;
-use OCA\Deck\Sharing\DeckShareProvider;
+use OCA\TaskDeck\Db\AttachmentMapper;
+use OCA\TaskDeck\Db\BoardMapper;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\Db\StackMapper;
+use OCA\TaskDeck\InvalidAttachmentType;
+use OCA\TaskDeck\Service\AttachmentService;
+use OCA\TaskDeck\Sharing\DeckShareProvider;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\IJob;
 use OCP\BackgroundJob\TimedJob;

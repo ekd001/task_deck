@@ -5,35 +5,35 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
-use OCA\Deck\Activity\ActivityManager;
-use OCA\Deck\Activity\ChangeSet;
-use OCA\Deck\AppInfo\Application;
-use OCA\Deck\BadRequestException;
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\AclMapper;
-use OCA\Deck\Db\AssignmentMapper;
-use OCA\Deck\Db\Board;
-use OCA\Deck\Db\BoardMapper;
-use OCA\Deck\Db\Card;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\Db\ChangeHelper;
-use OCA\Deck\Db\IPermissionMapper;
-use OCA\Deck\Db\Label;
-use OCA\Deck\Db\LabelMapper;
-use OCA\Deck\Db\Session;
-use OCA\Deck\Db\SessionMapper;
-use OCA\Deck\Db\Stack;
-use OCA\Deck\Db\StackMapper;
-use OCA\Deck\Event\AclCreatedEvent;
-use OCA\Deck\Event\AclDeletedEvent;
-use OCA\Deck\Event\AclUpdatedEvent;
-use OCA\Deck\Event\BoardUpdatedEvent;
-use OCA\Deck\Event\CardCreatedEvent;
-use OCA\Deck\NoPermissionException;
-use OCA\Deck\Notification\NotificationHelper;
-use OCA\Deck\Validators\BoardServiceValidator;
+use OCA\TaskDeck\Activity\ActivityManager;
+use OCA\TaskDeck\Activity\ChangeSet;
+use OCA\TaskDeck\AppInfo\Application;
+use OCA\TaskDeck\BadRequestException;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\AclMapper;
+use OCA\TaskDeck\Db\AssignmentMapper;
+use OCA\TaskDeck\Db\Board;
+use OCA\TaskDeck\Db\BoardMapper;
+use OCA\TaskDeck\Db\Card;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\Db\ChangeHelper;
+use OCA\TaskDeck\Db\IPermissionMapper;
+use OCA\TaskDeck\Db\Label;
+use OCA\TaskDeck\Db\LabelMapper;
+use OCA\TaskDeck\Db\Session;
+use OCA\TaskDeck\Db\SessionMapper;
+use OCA\TaskDeck\Db\Stack;
+use OCA\TaskDeck\Db\StackMapper;
+use OCA\TaskDeck\Event\AclCreatedEvent;
+use OCA\TaskDeck\Event\AclDeletedEvent;
+use OCA\TaskDeck\Event\AclUpdatedEvent;
+use OCA\TaskDeck\Event\BoardUpdatedEvent;
+use OCA\TaskDeck\Event\CardCreatedEvent;
+use OCA\TaskDeck\NoPermissionException;
+use OCA\TaskDeck\Notification\NotificationHelper;
+use OCA\TaskDeck\Validators\BoardServiceValidator;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Db\MultipleObjectsReturnedException;
 use OCP\DB\Exception as DbException;
@@ -91,21 +91,21 @@ class BoardService {
 
 	private function getAllAdmins(): array {
 		static $cachedAdmins = null;
-		
+
 		if ($cachedAdmins === null) {
 			try {
 				$groupManager = \OC::$server->getGroupManager();
 				$adminGroup = $groupManager->get('admin');
-				
-				$cachedAdmins = $adminGroup ? 
-					array_map(function($user) { return $user->getUID(); }, $adminGroup->getUsers()) : 
+
+				$cachedAdmins = $adminGroup ?
+					array_map(function($user) { return $user->getUID(); }, $adminGroup->getUsers()) :
 					[];
 			} catch (\Exception $e) {
 				$this->logger->error('Failed to get admin users: ' . $e->getMessage());
 				$cachedAdmins = [];
 			}
 		}
-		
+
 		return $cachedAdmins;
 	}
 
@@ -117,7 +117,7 @@ class BoardService {
 		if ($this->isUserAdmin()) {
         	return $this->boardMapper->findAllForAdmin($since, $includeArchived, $before, $term);
     	}
-    
+
 		return $this->boardMapper->findAllForUser($this->userId, $since, $includeArchived, $before, $term);
 	}
 
@@ -241,7 +241,7 @@ class BoardService {
 					$this->logger->error('Failed to add admin ' . $admin . ' to board: ' . $e->getMessage());
 				}
 			}
-		} 
+		}
 
 		// create new labels
 		$default_labels = [

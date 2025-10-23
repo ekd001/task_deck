@@ -5,25 +5,25 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
-use OCA\Deck\Activity\ActivityManager;
-use OCA\Deck\Activity\ChangeSet;
-use OCA\Deck\BadRequestException;
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\AssignmentMapper;
-use OCA\Deck\Db\BoardMapper;
-use OCA\Deck\Db\Card;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\Db\ChangeHelper;
-use OCA\Deck\Db\LabelMapper;
-use OCA\Deck\Db\Stack;
-use OCA\Deck\Db\StackMapper;
-use OCA\Deck\Event\BoardUpdatedEvent;
-use OCA\Deck\Model\CardDetails;
-use OCA\Deck\NoPermissionException;
-use OCA\Deck\StatusException;
-use OCA\Deck\Validators\StackServiceValidator;
+use OCA\TaskDeck\Activity\ActivityManager;
+use OCA\TaskDeck\Activity\ChangeSet;
+use OCA\TaskDeck\BadRequestException;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\AssignmentMapper;
+use OCA\TaskDeck\Db\BoardMapper;
+use OCA\TaskDeck\Db\Card;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\Db\ChangeHelper;
+use OCA\TaskDeck\Db\LabelMapper;
+use OCA\TaskDeck\Db\Stack;
+use OCA\TaskDeck\Db\StackMapper;
+use OCA\TaskDeck\Event\BoardUpdatedEvent;
+use OCA\TaskDeck\Model\CardDetails;
+use OCA\TaskDeck\NoPermissionException;
+use OCA\TaskDeck\StatusException;
+use OCA\TaskDeck\Validators\StackServiceValidator;
 use OCP\EventDispatcher\IEventDispatcher;
 use Psr\Log\LoggerInterface;
 

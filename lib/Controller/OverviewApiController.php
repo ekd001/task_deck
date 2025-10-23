@@ -7,9 +7,9 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Controller;
+namespace OCA\TaskDeck\Controller;
 
-use OCA\Deck\Service\OverviewService;
+use OCA\TaskDeck\Service\OverviewService;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\OCSController;
 use OCP\IRequest;

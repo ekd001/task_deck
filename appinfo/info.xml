@@ -6,12 +6,13 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
     <id>task_deck</id>
     <name>Task Deck</name>
-    <summary>Planning task for organizations</summary>
-    <description>Task Deck revolutionizes correspondence management by transforming Maarch mail into organized kanban tasks. 
-    This enhanced tool automatically converts incoming governmental and ministerial correspondence into actionable cards, 
-    streamlining your administrative workflows while maintaining full tracking from mail reception to task completion. 
-    Perfect for departments handling official communications, it enables seamless collaboration, document attachment, and progress monitoring for all mail-driven projects.</description>
-    <version>1.0</version>
+    <summary>Task Deck est un outil d'organisation de type tableau ou Kanban basée sur l'application deck qui a pour objectif de transformer la correspondance en tâches actionnables</summary>
+    <description>Task Deck  vous aide à mieux gérer les communications importantes.
+		Il reçoit les informations des courriers Maarch et la correspondance administrative, puis les transforme en tâches structurées pour simplifier votre travail.
+		C'est un outil performant pour les organisations qui traitent de nombreuses communications.
+
+</description>
+    <version>1.0.0</version>
     <licence>agpl</licence>
     <author>ATD</author>
     <namespace>TaskDeck</namespace>
@@ -36,40 +37,40 @@
         <nextcloud min-version="32" max-version="32"/>
     </dependencies>
     <background-jobs>
-        <job>OCA\Deck\Cron\DeleteCron</job>
-        <job>OCA\Deck\Cron\ScheduledNotifications</job>
-        <job>OCA\Deck\Cron\CardDescriptionActivity</job>
-        <job>OCA\Deck\Cron\SessionsCleanup</job>
+        <job>OCA\TaskDeck\Cron\DeleteCron</job>
+        <job>OCA\TaskDeck\Cron\ScheduledNotifications</job>
+        <job>OCA\TaskDeck\Cron\CardDescriptionActivity</job>
+        <job>OCA\TaskDeck\Cron\SessionsCleanup</job>
     </background-jobs>
     <repair-steps>
         <live-migration>
-            <step>OCA\Deck\Migration\DeletedCircleCleanup</step>
+            <step>OCA\TaskDeck\Migration\DeletedCircleCleanup</step>
         </live-migration>
         <post-migration>
-            <step>OCA\Deck\Migration\LabelMismatchCleanup</step>
+            <step>OCA\TaskDeck\Migration\LabelMismatchCleanup</step>
         </post-migration>
     </repair-steps>
     <commands>
-        <command>OCA\Deck\Command\UserExport</command>
-        <command>OCA\Deck\Command\BoardImport</command>
-        <command>OCA\Deck\Command\TransferOwnership</command>
-        <command>OCA\Deck\Command\CalendarToggle</command>
+        <command>OCA\TaskDeck\Command\UserExport</command>
+        <command>OCA\TaskDeck\Command\BoardImport</command>
+        <command>OCA\TaskDeck\Command\TransferOwnership</command>
+        <command>OCA\TaskDeck\Command\CalendarToggle</command>
     </commands>
     <activity>
         <settings>
-            <setting>OCA\Deck\Activity\SettingChanges</setting>
-            <setting>OCA\Deck\Activity\SettingDescription</setting>
-            <setting>OCA\Deck\Activity\SettingComment</setting>
+            <setting>OCA\TaskDeck\Activity\SettingChanges</setting>
+            <setting>OCA\TaskDeck\Activity\SettingDescription</setting>
+            <setting>OCA\TaskDeck\Activity\SettingComment</setting>
         </settings>
         <filters>
-            <filter>OCA\Deck\Activity\Filter</filter>
+            <filter>OCA\TaskDeck\Activity\Filter</filter>
         </filters>
         <providers>
-            <provider>OCA\Deck\Activity\DeckProvider</provider>
+            <provider>OCA\TaskDeck\Activity\DeckProvider</provider>
         </providers>
     </activity>
     <fulltextsearch>
-        <provider min-version="16">OCA\Deck\Provider\DeckProvider</provider>
+        <provider min-version="16">OCA\TaskDeck\Provider\DeckProvider</provider>
     </fulltextsearch>
     <navigations>
         <navigation>
@@ -81,7 +82,7 @@
     </navigations>
     <sabre>
         <calendar-plugins>
-            <plugin>OCA\Deck\DAV\CalendarPlugin</plugin>
+            <plugin>OCA\TaskDeck\DAV\CalendarPlugin</plugin>
         </calendar-plugins>
     </sabre>
 </info>

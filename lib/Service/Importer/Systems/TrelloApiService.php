@@ -5,7 +5,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Service\Importer\Systems;
+namespace OCA\TaskDeck\Service\Importer\Systems;
 
 use OCP\Http\Client\IClient;
 use OCP\Http\Client\IClientService;

@@ -8,7 +8,7 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Migration;
+namespace OCA\TaskDeck\Migration;
 
 use Closure;
 use OCP\DB\ISchemaWrapper;

@@ -8,11 +8,11 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Search;
+namespace OCA\TaskDeck\Search;
 
-use OCA\Deck\Db\Board;
-use OCA\Deck\Db\Card;
-use OCA\Deck\Service\SearchService;
+use OCA\TaskDeck\Db\Board;
+use OCA\TaskDeck\Db\Card;
+use OCA\TaskDeck\Service\SearchService;
 use OCP\IL10N;
 use OCP\IURLGenerator;
 use OCP\IUser;

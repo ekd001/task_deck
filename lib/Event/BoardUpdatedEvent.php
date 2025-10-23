@@ -8,13 +8,13 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Event;
+namespace OCA\TaskDeck\Event;
 
 use OCP\EventDispatcher\Event;
 
 class BoardUpdatedEvent extends Event {
 	private $boardId;
-	
+
 	public function __construct(int $boardId) {
 		parent::__construct();
 

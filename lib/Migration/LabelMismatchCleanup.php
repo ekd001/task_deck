@@ -4,7 +4,7 @@
  * SPDX-FileCopyrightText: 2025 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-namespace OCA\Deck\Migration;
+namespace OCA\TaskDeck\Migration;
 
 use OCP\IDBConnection;
 use OCP\Migration\IOutput;

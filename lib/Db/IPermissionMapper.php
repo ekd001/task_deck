@@ -6,7 +6,7 @@
  */
 
 
-namespace OCA\Deck\Db;
+namespace OCA\TaskDeck\Db;
 
 interface IPermissionMapper {
 

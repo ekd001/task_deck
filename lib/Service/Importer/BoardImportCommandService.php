@@ -5,10 +5,10 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Service\Importer;
+namespace OCA\TaskDeck\Service\Importer;
 
-use OCA\Deck\Exceptions\ConflictException;
-use OCA\Deck\NotFoundException;
+use OCA\TaskDeck\Exceptions\ConflictException;
+use OCA\TaskDeck\NotFoundException;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;

@@ -6,12 +6,12 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Listeners;
+namespace OCA\TaskDeck\Listeners;
 
-use OCA\Deck\Activity\ActivityManager;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\Db\ChangeHelper;
-use OCA\Deck\Notification\NotificationHelper;
+use OCA\TaskDeck\Activity\ActivityManager;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\Db\ChangeHelper;
+use OCA\TaskDeck\Notification\NotificationHelper;
 use OCP\Comments\CommentsEvent;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;

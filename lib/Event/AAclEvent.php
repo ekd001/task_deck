@@ -8,9 +8,9 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Event;
+namespace OCA\TaskDeck\Event;
 
-use OCA\Deck\Db\Acl;
+use OCA\TaskDeck\Db\Acl;
 use OCP\EventDispatcher\Event;
 
 abstract class AAclEvent extends Event {

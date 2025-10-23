@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace OCA\Deck\Teams;
+namespace OCA\TaskDeck\Teams;
 
-use OCA\Deck\AppInfo\Application;
-use OCA\Deck\Db\Board;
-use OCA\Deck\Db\BoardMapper;
+use OCA\TaskDeck\AppInfo\Application;
+use OCA\TaskDeck\Db\Board;
+use OCA\TaskDeck\Db\BoardMapper;
 use OCP\IURLGenerator;
 use OCP\Teams\TeamResource;
 

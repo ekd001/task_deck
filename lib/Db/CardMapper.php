@@ -5,12 +5,12 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Db;
+namespace OCA\TaskDeck\Db;
 
 use DateTime;
 use Exception;
-use OCA\Deck\AppInfo\Application;
-use OCA\Deck\Search\Query\SearchQuery;
+use OCA\TaskDeck\AppInfo\Application;
+use OCA\TaskDeck\Search\Query\SearchQuery;
 use OCP\AppFramework\Db\Entity;
 use OCP\AppFramework\Db\QBMapper;
 use OCP\DB\QueryBuilder\IQueryBuilder;

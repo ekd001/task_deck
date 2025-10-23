@@ -7,12 +7,12 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Controller;
+namespace OCA\TaskDeck\Controller;
 
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\BoardMapper;
-use OCA\Deck\Service\PermissionService;
-use OCA\Deck\Service\SessionService;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\BoardMapper;
+use OCA\TaskDeck\Service\PermissionService;
+use OCA\TaskDeck\Service\SessionService;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;

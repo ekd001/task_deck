@@ -5,14 +5,14 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Controller;
+namespace OCA\TaskDeck\Controller;
 
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\Service\BoardService;
-use OCA\Deck\Service\CardService;
-use OCA\Deck\Service\ConfigService;
-use OCA\Deck\Service\PermissionService;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\Service\BoardService;
+use OCA\TaskDeck\Service\CardService;
+use OCA\TaskDeck\Service\ConfigService;
+use OCA\TaskDeck\Service\PermissionService;
 use OCA\Files\Event\LoadSidebar;
 use OCA\Text\Event\LoadEditor;
 use OCA\Viewer\Event\LoadViewer;

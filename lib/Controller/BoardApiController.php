@@ -5,11 +5,11 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Controller;
+namespace OCA\TaskDeck\Controller;
 
-use OCA\Deck\Db\Board;
-use OCA\Deck\Service\BoardService;
-use OCA\Deck\StatusException;
+use OCA\TaskDeck\Db\Board;
+use OCA\TaskDeck\Service\BoardService;
+use OCA\TaskDeck\StatusException;
 use OCP\AppFramework\ApiController;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\DataResponse;

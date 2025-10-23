@@ -8,17 +8,17 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Sharing;
+namespace OCA\TaskDeck\Sharing;
 
 use OC\Files\Cache\Cache;
-use OCA\Deck\Cache\AttachmentCacheHelper;
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\Board;
-use OCA\Deck\Db\BoardMapper;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\Db\User;
-use OCA\Deck\NoPermissionException;
-use OCA\Deck\Service\PermissionService;
+use OCA\TaskDeck\Cache\AttachmentCacheHelper;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\Board;
+use OCA\TaskDeck\Db\BoardMapper;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\Db\User;
+use OCA\TaskDeck\NoPermissionException;
+use OCA\TaskDeck\Service\PermissionService;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Db\MultipleObjectsReturnedException;
 use OCP\AppFramework\Utility\ITimeFactory;

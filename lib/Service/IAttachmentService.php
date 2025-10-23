@@ -5,9 +5,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
-use OCA\Deck\Db\Attachment;
+use OCA\TaskDeck\Db\Attachment;
 use OCP\AppFramework\Http\Response;
 
 /**

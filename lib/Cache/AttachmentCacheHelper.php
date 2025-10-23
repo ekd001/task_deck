@@ -8,7 +8,7 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Cache;
+namespace OCA\TaskDeck\Cache;
 
 use OCP\ICache;
 use OCP\ICacheFactory;

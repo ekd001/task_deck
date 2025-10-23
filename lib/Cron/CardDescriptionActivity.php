@@ -6,10 +6,10 @@
  */
 
 
-namespace OCA\Deck\Cron;
+namespace OCA\TaskDeck\Cron;
 
-use OCA\Deck\Activity\ActivityManager;
-use OCA\Deck\Db\CardMapper;
+use OCA\TaskDeck\Activity\ActivityManager;
+use OCA\TaskDeck\Db\CardMapper;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\Job;
 

@@ -7,10 +7,10 @@
 
 declare(strict_types=1);
 
-namespace OCA\Deck\Validators;
+namespace OCA\TaskDeck\Validators;
 
 use Exception;
-use OCA\Deck\BadRequestException;
+use OCA\TaskDeck\BadRequestException;
 
 abstract class BaseValidator {
 

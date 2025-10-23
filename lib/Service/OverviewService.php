@@ -7,14 +7,14 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
-use OCA\Deck\Db\AssignmentMapper;
-use OCA\Deck\Db\Board;
-use OCA\Deck\Db\BoardMapper;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\Db\LabelMapper;
-use OCA\Deck\Model\CardDetails;
+use OCA\TaskDeck\Db\AssignmentMapper;
+use OCA\TaskDeck\Db\Board;
+use OCA\TaskDeck\Db\BoardMapper;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\Db\LabelMapper;
+use OCA\TaskDeck\Model\CardDetails;
 use OCP\Comments\ICommentsManager;
 use OCP\IUserManager;
 

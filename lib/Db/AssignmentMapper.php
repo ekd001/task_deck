@@ -7,10 +7,10 @@
 
 declare(strict_types=1);
 
-namespace OCA\Deck\Db;
+namespace OCA\TaskDeck\Db;
 
-use OCA\Deck\NotFoundException;
-use OCA\Deck\Service\CirclesService;
+use OCA\TaskDeck\NotFoundException;
+use OCA\TaskDeck\Service\CirclesService;
 use OCP\AppFramework\Db\Entity;
 use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\IDBConnection;

@@ -8,16 +8,16 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Listeners;
+namespace OCA\TaskDeck\Listeners;
 
-use OCA\Deck\Db\Card;
-use OCA\Deck\Event\AAclEvent;
-use OCA\Deck\Event\ACardEvent;
-use OCA\Deck\Event\CardCreatedEvent;
-use OCA\Deck\Event\CardDeletedEvent;
-use OCA\Deck\Event\CardUpdatedEvent;
-use OCA\Deck\Provider\DeckProvider;
-use OCA\Deck\Service\FullTextSearchService;
+use OCA\TaskDeck\Db\Card;
+use OCA\TaskDeck\Event\AAclEvent;
+use OCA\TaskDeck\Event\ACardEvent;
+use OCA\TaskDeck\Event\CardCreatedEvent;
+use OCA\TaskDeck\Event\CardDeletedEvent;
+use OCA\TaskDeck\Event\CardUpdatedEvent;
+use OCA\TaskDeck\Provider\DeckProvider;
+use OCA\TaskDeck\Service\FullTextSearchService;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 use OCP\FullTextSearch\Exceptions\FullTextSearchAppNotAvailableException;

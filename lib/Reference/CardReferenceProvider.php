@@ -5,17 +5,17 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Reference;
+namespace OCA\TaskDeck\Reference;
 
-use OCA\Deck\AppInfo\Application;
-use OCA\Deck\Db\Assignment;
-use OCA\Deck\Db\Attachment;
-use OCA\Deck\Db\Label;
-use OCA\Deck\Model\CardDetails;
-use OCA\Deck\NoPermissionException;
-use OCA\Deck\Service\BoardService;
-use OCA\Deck\Service\CardService;
-use OCA\Deck\Service\StackService;
+use OCA\TaskDeck\AppInfo\Application;
+use OCA\TaskDeck\Db\Assignment;
+use OCA\TaskDeck\Db\Attachment;
+use OCA\TaskDeck\Db\Label;
+use OCA\TaskDeck\Model\CardDetails;
+use OCA\TaskDeck\NoPermissionException;
+use OCA\TaskDeck\Service\BoardService;
+use OCA\TaskDeck\Service\CardService;
+use OCA\TaskDeck\Service\StackService;
 use OCP\Collaboration\Reference\ADiscoverableReferenceProvider;
 use OCP\Collaboration\Reference\IReference;
 use OCP\Collaboration\Reference\ISearchableReferenceProvider;

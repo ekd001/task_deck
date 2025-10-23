@@ -5,11 +5,11 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Notification;
+namespace OCA\TaskDeck\Notification;
 
-use OCA\Deck\Db\BoardMapper;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\Db\StackMapper;
+use OCA\TaskDeck\Db\BoardMapper;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\Db\StackMapper;
 use OCP\IURLGenerator;
 use OCP\IUserManager;
 use OCP\L10N\IFactory;

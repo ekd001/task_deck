@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace OCA\Deck\Validators;
+namespace OCA\TaskDeck\Validators;
 
 class BoardServiceValidator extends BaseValidator {
 	public function rules() {

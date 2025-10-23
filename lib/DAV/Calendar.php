@@ -4,12 +4,12 @@
  * SPDX-FileCopyrightText: 2020 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-namespace OCA\Deck\DAV;
+namespace OCA\TaskDeck\DAV;
 
 use OCA\DAV\CalDAV\Integration\ExternalCalendar;
 use OCA\DAV\CalDAV\Plugin;
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\Board;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\Board;
 use Sabre\CalDAV\CalendarQueryValidator;
 use Sabre\CalDAV\Xml\Property\SupportedCalendarComponentSet;
 use Sabre\DAV\Exception\Forbidden;

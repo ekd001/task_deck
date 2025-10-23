@@ -5,7 +5,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Model;
+namespace OCA\TaskDeck\Model;
 
 /**
  * This is a helper abstraction to allow usage of optional parameters

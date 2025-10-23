@@ -5,10 +5,10 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Controller;
+namespace OCA\TaskDeck\Controller;
 
-use OCA\Deck\Service\AssignmentService;
-use OCA\Deck\Service\CardService;
+use OCA\TaskDeck\Service\AssignmentService;
+use OCA\TaskDeck\Service\CardService;
 use OCP\AppFramework\Controller;
 use OCP\IRequest;
 

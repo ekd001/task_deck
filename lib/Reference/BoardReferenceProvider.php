@@ -5,11 +5,11 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Reference;
+namespace OCA\TaskDeck\Reference;
 
-use OCA\Deck\AppInfo\Application;
-use OCA\Deck\NoPermissionException;
-use OCA\Deck\Service\BoardService;
+use OCA\TaskDeck\AppInfo\Application;
+use OCA\TaskDeck\NoPermissionException;
+use OCA\TaskDeck\Service\BoardService;
 use OCP\Collaboration\Reference\IReference;
 use OCP\Collaboration\Reference\IReferenceProvider;
 use OCP\Collaboration\Reference\Reference;

@@ -8,17 +8,17 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Listeners;
+namespace OCA\TaskDeck\Listeners;
 
-use OCA\Deck\Db\StackMapper;
-use OCA\Deck\Event\AAclEvent;
-use OCA\Deck\Event\ACardEvent;
-use OCA\Deck\Event\BoardUpdatedEvent;
-use OCA\Deck\Event\CardUpdatedEvent;
-use OCA\Deck\Event\SessionClosedEvent;
-use OCA\Deck\Event\SessionCreatedEvent;
-use OCA\Deck\NotifyPushEvents;
-use OCA\Deck\Service\SessionService;
+use OCA\TaskDeck\Db\StackMapper;
+use OCA\TaskDeck\Event\AAclEvent;
+use OCA\TaskDeck\Event\ACardEvent;
+use OCA\TaskDeck\Event\BoardUpdatedEvent;
+use OCA\TaskDeck\Event\CardUpdatedEvent;
+use OCA\TaskDeck\Event\SessionClosedEvent;
+use OCA\TaskDeck\Event\SessionCreatedEvent;
+use OCA\TaskDeck\NotifyPushEvents;
+use OCA\TaskDeck\Service\SessionService;
 use OCA\NotifyPush\Queue\IQueue;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;

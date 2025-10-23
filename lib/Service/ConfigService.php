@@ -8,11 +8,11 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
-use OCA\Deck\AppInfo\Application;
-use OCA\Deck\BadRequestException;
-use OCA\Deck\NoPermissionException;
+use OCA\TaskDeck\AppInfo\Application;
+use OCA\TaskDeck\BadRequestException;
+use OCA\TaskDeck\NoPermissionException;
 use OCP\IConfig;
 use OCP\IGroup;
 use OCP\IGroupManager;

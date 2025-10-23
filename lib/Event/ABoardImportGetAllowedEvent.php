@@ -8,9 +8,9 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Event;
+namespace OCA\TaskDeck\Event;
 
-use OCA\Deck\Service\Importer\BoardImportService;
+use OCA\TaskDeck\Service\Importer\BoardImportService;
 use OCP\EventDispatcher\Event;
 
 abstract class ABoardImportGetAllowedEvent extends Event {

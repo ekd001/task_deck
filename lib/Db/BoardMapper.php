@@ -5,9 +5,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Db;
+namespace OCA\TaskDeck\Db;
 
-use OCA\Deck\Service\CirclesService;
+use OCA\TaskDeck\Service\CirclesService;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Db\QBMapper;
 use OCP\Cache\CappedMemoryCache;
@@ -167,29 +167,29 @@ class BoardMapper extends QBMapper implements IPermissionMapper {
 	public function findAllForAdmin(?int $since = null, bool $includeArchived = true, ?int $before = null, ?string $term = null): array {
 		// Utiliser la même logique que findAllForUser mais sans filtre par utilisateur
 		$qb = $this->db->getQueryBuilder();
-		
+
 		$qb->select('*')
 		->from('deck_boards')
 		->where($qb->expr()->eq('deleted_at', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT)));
-		
+
 		if (!$includeArchived) {
 			$qb->andWhere($qb->expr()->eq('archived', $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL)));
 		}
-		
+
 		if ($since !== null) {
 			$qb->andWhere($qb->expr()->gt('last_modified', $qb->createNamedParameter($since, IQueryBuilder::PARAM_INT)));
 		}
-		
+
 		if ($before !== null) {
 			$qb->andWhere($qb->expr()->lt('last_modified', $qb->createNamedParameter($before, IQueryBuilder::PARAM_INT)));
 		}
-		
+
 		if ($term !== null) {
 			$qb->andWhere($qb->expr()->iLike('title', $qb->createNamedParameter('%' . $this->db->escapeLikeParameter($term) . '%')));
 		}
-		
+
 		$qb->orderBy('last_modified', 'DESC');
-		
+
 		return $this->findEntities($qb);
 	}
 

@@ -6,7 +6,7 @@
  */
 
 
-namespace OCA\Deck\Db;
+namespace OCA\TaskDeck\Db;
 
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Db\Entity;

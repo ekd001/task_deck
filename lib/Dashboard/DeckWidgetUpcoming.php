@@ -7,12 +7,12 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Dashboard;
+namespace OCA\TaskDeck\Dashboard;
 
 use DateTime;
-use OCA\Deck\AppInfo\Application;
-use OCA\Deck\Db\Label;
-use OCA\Deck\Service\OverviewService;
+use OCA\TaskDeck\AppInfo\Application;
+use OCA\TaskDeck\Db\Label;
+use OCA\TaskDeck\Service\OverviewService;
 use OCP\Dashboard\IAPIWidget;
 use OCP\Dashboard\IButtonWidget;
 use OCP\Dashboard\IIconWidget;

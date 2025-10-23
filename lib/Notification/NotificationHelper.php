@@ -7,20 +7,20 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Notification;
+namespace OCA\TaskDeck\Notification;
 
 use DateTime;
 use Exception;
-use OCA\Deck\AppInfo\Application;
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\AssignmentMapper;
-use OCA\Deck\Db\Board;
-use OCA\Deck\Db\BoardMapper;
-use OCA\Deck\Db\Card;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\Db\User;
-use OCA\Deck\Service\ConfigService;
-use OCA\Deck\Service\PermissionService;
+use OCA\TaskDeck\AppInfo\Application;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\AssignmentMapper;
+use OCA\TaskDeck\Db\Board;
+use OCA\TaskDeck\Db\BoardMapper;
+use OCA\TaskDeck\Db\Card;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\Db\User;
+use OCA\TaskDeck\Service\ConfigService;
+use OCA\TaskDeck\Service\PermissionService;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Db\MultipleObjectsReturnedException;
 use OCP\Comments\IComment;

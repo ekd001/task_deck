@@ -5,22 +5,22 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
-use OCA\Deck\Activity\ActivityManager;
-use OCA\Deck\AppInfo\Application;
-use OCA\Deck\BadRequestException;
-use OCA\Deck\Cache\AttachmentCacheHelper;
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\Attachment;
-use OCA\Deck\Db\AttachmentMapper;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\Db\ChangeHelper;
-use OCA\Deck\InvalidAttachmentType;
-use OCA\Deck\NoPermissionException;
-use OCA\Deck\NotFoundException;
-use OCA\Deck\StatusException;
-use OCA\Deck\Validators\AttachmentServiceValidator;
+use OCA\TaskDeck\Activity\ActivityManager;
+use OCA\TaskDeck\AppInfo\Application;
+use OCA\TaskDeck\BadRequestException;
+use OCA\TaskDeck\Cache\AttachmentCacheHelper;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\Attachment;
+use OCA\TaskDeck\Db\AttachmentMapper;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\Db\ChangeHelper;
+use OCA\TaskDeck\InvalidAttachmentType;
+use OCA\TaskDeck\NoPermissionException;
+use OCA\TaskDeck\NotFoundException;
+use OCA\TaskDeck\StatusException;
+use OCA\TaskDeck\Validators\AttachmentServiceValidator;
 use OCP\AppFramework\Db\IMapperException;
 use OCP\AppFramework\Http\Response;
 use OCP\IL10N;

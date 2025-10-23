@@ -8,13 +8,13 @@
 declare(strict_types=1);
 
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
-use OCA\Deck\Db\Board;
-use OCA\Deck\Db\Card;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\Search\CommentSearchResultEntry;
-use OCA\Deck\Search\FilterStringParser;
+use OCA\TaskDeck\Db\Board;
+use OCA\TaskDeck\Db\Card;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\Search\CommentSearchResultEntry;
+use OCA\TaskDeck\Search\FilterStringParser;
 use OCP\Comments\ICommentsManager;
 use OCP\IL10N;
 use OCP\IURLGenerator;

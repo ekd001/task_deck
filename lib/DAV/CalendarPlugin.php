@@ -5,12 +5,12 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\DAV;
+namespace OCA\TaskDeck\DAV;
 
 use OCA\DAV\CalDAV\Integration\ExternalCalendar;
 use OCA\DAV\CalDAV\Integration\ICalendarProvider;
-use OCA\Deck\Db\Board;
-use OCA\Deck\Service\ConfigService;
+use OCA\TaskDeck\Db\Board;
+use OCA\TaskDeck\Service\ConfigService;
 use Sabre\DAV\Exception\NotFound;
 
 class CalendarPlugin implements ICalendarProvider {

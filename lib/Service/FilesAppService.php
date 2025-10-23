@@ -5,14 +5,14 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace OCA\Deck\Service;
+namespace OCA\TaskDeck\Service;
 
-use OCA\Deck\Db\Acl;
-use OCA\Deck\Db\Attachment;
-use OCA\Deck\Db\CardMapper;
-use OCA\Deck\NoPermissionException;
-use OCA\Deck\Sharing\DeckShareProvider;
-use OCA\Deck\StatusException;
+use OCA\TaskDeck\Db\Acl;
+use OCA\TaskDeck\Db\Attachment;
+use OCA\TaskDeck\Db\CardMapper;
+use OCA\TaskDeck\NoPermissionException;
+use OCA\TaskDeck\Sharing\DeckShareProvider;
+use OCA\TaskDeck\StatusException;
 use OCP\AppFramework\Http\StreamResponse;
 use OCP\Constants;
 use OCP\Files\Folder;
