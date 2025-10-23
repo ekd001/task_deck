@@ -4,10 +4,10 @@
 -->
 # TASK DECK
 
-Task Deck est un outil d'organisation de type tableau ou Kanban conçu pour transformer la correspondance en tâches actionnables.
+Task Deck est un outil d'organisation de type tableau ou Kanban  basée sur l'application deck qui a pour objectif de transformer la correspondance en tâches actionnables.
 
 ## PRÉSENTATION
-Task Deck vous aide à mieux gérer les communications importantes. Il reçoit les courriers Maarch et la correspondance administrative, puis les transforme en tâches structurées pour simplifier votre travail. C'est un outil performant pour les organisations qui traitent de nombreuses communications.
+Task Deck  vous aide à mieux gérer les communications importantes. Il reçoit les informations des courriers Maarch et la correspondance administrative, puis les transforme en tâches structurées pour simplifier votre travail. C'est un outil performant pour les organisations qui traitent de nombreuses communications.
 
 ## FONCTIONNALITÉS PRINCIPALES
 
@@ -26,7 +26,7 @@ Task Deck vous aide à mieux gérer les communications importantes. Il reçoit l
 
 ## CAPTURE D'ÉCRAN
 
-![Task Deck - Gestion des tâches sur votre tableau](http://download.bitgrid.net/nextcloud/deck/screenshots/1.0/Deck-2.png)
+![Task Deck - Gestion des tâches sur votre tableau](./screenshots/task_deck_pres_image.png)
 
 ## 🛠️ INSTALLATION
 
@@ -34,14 +34,14 @@ Task Deck vous aide à mieux gérer les communications importantes. Il reçoit l
 - [Node.js](https://nodejs.org/en/) version 20.19.5 ou supérieure
 - [PHP](https://www.php.net/) version 8.3.6 ou supérieure
 - [Composer](https://getcomposer.org/) version 2.8.12 ou supérieure
-- Instance Nextcloud fonctionnelle
+- Instance Nextcloud v32 fonctionnelle
 
 ### Méthode de Déploiement Recommandée
 
 #### 1. Préparation de l'Environnement
 ```bash
-# Cloner le repôt 
-https://ada.gouv.tg/deklou/task_deck.git
+# Cloner le repôt
+git clone https://ada.gouv.tg/deklou/task_deck.git
 
 # Installer les dépendances PHP
 composer install --no-dev
@@ -82,7 +82,7 @@ cp -r task_deck /chemin/vers/nextcloud/custom_apps/
   - Vous verrez toutes les applications disponibles classées par catégories
 
 ##### Étape 3 : Trouver Task Deck
-  - **Cliquez** sur l'onglet "Applications désactivées" 
+  - **Cliquez** sur l'onglet "Applications désactivées"
    *(ou utilisez la recherche si disponible)*
   - **Parcourez** la liste ou **utilisez** la barre de recherche
   - **Tapez** "Task Deck" pour filtrer les résultats
@@ -91,7 +91,9 @@ cp -r task_deck /chemin/vers/nextcloud/custom_apps/
   - **Localisez** l'application "Task Deck" dans la liste
   - **Cliquez** sur le bouton "Activer" à droite du nom
   - **Attendez** que le processus d'activation se termine , une barre de progression peut apparaître et un message de confirmation devrait s'afficher
+![Activation Task Deck](./screenshots/activer_app.png)
 
 ##### Etape 5 : Vérification Post-Installation
   - **Redémarrez** votre serveur web
   - **Vérifiez** que Task Deck apparaît dans le menu principal
+

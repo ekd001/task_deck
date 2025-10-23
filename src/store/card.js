@@ -35,10 +35,10 @@ export default {
 			const isBoardOwner = board && board.owner && board.owner.uid === currentUserId
 
     		if (currentUserId && !currentUserIsAdmin && !isBoardOwner) {
-				userFilteredCards = state.cards.filter(card => 
+				userFilteredCards = state.cards.filter(card =>
 					// Cartes créées PAR l'user OU assignées À l'user
-					card.owner?.uid === currentUserId || 
-					(card.assignedUsers && card.assignedUsers.some(user => 
+					card.owner?.uid === currentUserId ||
+					(card.assignedUsers && card.assignedUsers.some(user =>
 						user.participant.uid === currentUserId
 					))
 				)

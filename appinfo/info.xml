@@ -11,10 +11,10 @@
     This enhanced tool automatically converts incoming governmental and ministerial correspondence into actionable cards, 
     streamlining your administrative workflows while maintaining full tracking from mail reception to task completion. 
     Perfect for departments handling official communications, it enables seamless collaboration, document attachment, and progress monitoring for all mail-driven projects.</description>
-    <version>1.16.0</version>
+    <version>1.0</version>
     <licence>agpl</licence>
     <author>ATD</author>
-    <namespace>Deck</namespace>
+    <namespace>TaskDeck</namespace>
     <types>
         <dav/>
     </types>
