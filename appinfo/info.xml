@@ -12,7 +12,7 @@
 		C'est un outil performant pour les organisations qui traitent de nombreuses communications.
 
 </description>
-    <version>1.16.0</version>
+    <version>1.0.0</version>
     <licence>agpl</licence>
     <author>ATD</author>
     <namespace>TaskDeck</namespace>
