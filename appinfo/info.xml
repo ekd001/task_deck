@@ -4,7 +4,7 @@
   - SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
-    <id>task_deck</id>
+    <id>deck</id>
     <name>Task Deck</name>
     <summary>Task Deck est un outil d'organisation de type tableau ou Kanban basée sur l'application deck qui a pour objectif de transformer la correspondance en tâches actionnables</summary>
     <description>Task Deck  vous aide à mieux gérer les communications importantes.
