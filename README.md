@@ -43,6 +43,9 @@ Task Deck  vous aide à mieux gérer les communications importantes. Il reçoit 
 # Cloner le repôt
 git clone https://ada.gouv.tg/deklou/task_deck.git
 
+# Basculer sur la branche master
+git checkout master
+
 # Installer les dépendances PHP
 composer install --no-dev
 
