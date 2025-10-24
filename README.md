@@ -41,10 +41,7 @@ Task Deck  vous aide à mieux gérer les communications importantes. Il reçoit 
 #### 1. Préparation de l'Environnement
 ```bash
 # Cloner le repôt
-git clone https://ada.gouv.tg/deklou/task_deck.git
-
-# Basculer sur la branche master
-git checkout master
+git clone https://ada.gouv.tg/deklou/deck.git
 
 # Installer les dépendances PHP
 composer install --no-dev
@@ -69,7 +66,7 @@ npm run build
 #### 3. Installation dans Nextcloud
 ```bash
 # Copier l'application dans le dossier custom_apps de Nextcloud
-cp -r task_deck /chemin/vers/nextcloud/custom_apps/
+cp -r deck /chemin/vers/nextcloud/custom_apps/
 
 ```
 
