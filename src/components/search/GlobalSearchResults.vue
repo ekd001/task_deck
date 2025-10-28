@@ -6,7 +6,7 @@
 <template>
 	<div v-if="searchQuery!==''" class="global-search">
 		<h2>
-			<NcRichText :text="t('deck', 'Search for {searchQuery} in all boards')" :arguments="queryStringArgs" />
+			<NcRichText :text="t('task_deck', 'Search for {searchQuery} in all boards')" :arguments="queryStringArgs" />
 			<div v-if="loading" class="icon-loading-small" />
 		</h2>
 		<NcActions>
@@ -23,12 +23,12 @@
 					<div slot="spinner" />
 					<div slot="no-more" />
 					<div slot="no-results">
-						{{ t('deck', 'No results found') }}
+						{{ t('task_deck', 'No results found') }}
 					</div>
 				</InfiniteLoading>
 			</div>
 			<div v-else>
-				<p>{{ t('deck', 'No results found') }}</p>
+				<p>{{ t('task_deck', 'No results found') }}</p>
 			</div>
 		</div>
 	</div>
@@ -53,7 +53,7 @@ const createCancelToken = () => axios.CancelToken.source()
 function search({ query, cursor }) {
 	const cancelToken = createCancelToken()
 
-	const request = async () => axios.get(generateOcsUrl('apps/deck/api/v1.0/search'), {
+	const request = async () => axios.get(generateOcsUrl('apps/task_deck/api/v1.0/search'), {
 		cancelToken: cancelToken.token,
 		params: {
 			term: query,

@@ -26,7 +26,7 @@
 					key="title-edit"
 					dir="auto"
 					class="editable dragDisabled"
-					:aria-label="t('deck', 'Edit card title')">
+					:aria-label="t('task_deck', 'Edit card title')">
 					<span ref="titleContentEditable"
 						tabindex="0"
 						contenteditable="true"

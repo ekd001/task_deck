@@ -46,7 +46,7 @@ class DefaultBoardService {
 	}
 
 	/**
-	 * Return true if this is the first time a user is acessing their instance with deck enabled
+	 * Return true if this is the first time a user is acessing their instance with task_deck enabled
 	 *
 	 * @param $userId
 	 * @return bool

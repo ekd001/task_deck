@@ -30,7 +30,7 @@ class Calendar extends ExternalCalendar {
 	private $board;
 
 	public function __construct(string $principalUri, string $calendarUri, Board $board, DeckCalendarBackend $backend) {
-		parent::__construct('deck', $calendarUri);
+		parent::__construct('task_deck', $calendarUri);
 
 		$this->backend = $backend;
 		$this->board = $board;
@@ -44,7 +44,7 @@ class Calendar extends ExternalCalendar {
 
 	public function getACL() {
 		// the calendar should always have the read and the write-properties permissions
-		// write-properties is needed to allow the user to toggle the visibility of shared deck calendars
+		// write-properties is needed to allow the user to toggle the visibility of shared task_deck calendars
 		$acl = [
 			[
 				'privilege' => '{DAV:}read',

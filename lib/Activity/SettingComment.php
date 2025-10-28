@@ -14,7 +14,7 @@ class SettingComment extends SettingBase {
 	 * @since 11.0.0
 	 */
 	public function getIdentifier(): string {
-		return 'deck_comment';
+		return 'task_deck_comment';
 	}
 
 	/**

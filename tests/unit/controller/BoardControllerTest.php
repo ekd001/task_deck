@@ -77,7 +77,7 @@ class BoardControllerTest extends \Test\TestCase {
 			->willReturn($user);
 
 		$this->controller = new BoardController(
-			'deck',
+			'task_deck',
 			$this->request,
 			$this->boardService,
 			$this->permissionService,

@@ -14,7 +14,7 @@ class SettingDescription extends SettingBase {
 	 * @since 11.0.0
 	 */
 	public function getIdentifier(): string {
-		return 'deck_card_description';
+		return 'task_deck_card_description';
 	}
 
 	/**

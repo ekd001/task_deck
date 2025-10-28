@@ -6,7 +6,7 @@
 	<div>
 		<NcSelect v-if="canShare"
 			v-model="addAcl"
-			:input-label="t('deck', 'Share board with a user, group or team …')"
+			:input-label="t('task_deck', 'Share board with a user, group or team …')"
 			:options="formatedSharees"
 			:user-select="true"
 			label="displayName"
@@ -17,10 +17,10 @@
 			@input="clickAddAcl"
 			@search="(search, loading) => asyncFind(search, loading)">
 			<template #noOptions>
-				{{ isSearching ? t('deck', 'Searching for users, groups and teams …') : t('deck', 'No participants found') }}
+				{{ isSearching ? t('task_deck', 'Searching for users, groups and teams …') : t('task_deck', 'No participants found') }}
 			</template>
 			<template #noResult>
-				{{ isSearching ? t('deck', 'Searching for users, groups and teams …') : t('deck', 'No participants found') }}
+				{{ isSearching ? t('task_deck', 'Searching for users, groups and teams …') : t('task_deck', 'No participants found') }}
 			</template>
 		</NcSelect>
 
@@ -31,7 +31,7 @@
 				<span class="username">
 					{{ board.owner.displayname }}
 					<span v-if="!isCurrentUser(board.owner.uid)" class="board-owner-label">
-						{{ t('deck', 'Board owner') }}
+						{{ t('task_deck', 'Board owner') }}
 					</span>
 				</span>
 			</li>
@@ -42,16 +42,16 @@
 				<div v-if="acl.type===7" class="avatardiv icon icon-circles" />
 				<span class="username">
 					{{ acl.participant.displayname || acl.participant }}
-					<span v-if="acl.type===1">{{ t('deck', '(Group)') }}</span>
-					<span v-if="acl.type===7">{{ t('deck', '(Team)') }}</span>
-					<span v-if="acl.type===8" class="board-owner-label">{{ t('deck', 'Admin') }}</span>
+					<span v-if="acl.type===1">{{ t('task_deck', '(Group)') }}</span>
+					<span v-if="acl.type===7">{{ t('task_deck', '(Team)') }}</span>
+					<span v-if="acl.type===8" class="board-owner-label">{{ t('task_deck', 'Admin') }}</span>
 				</span>
 
 				<NcActionCheckbox v-if="!isCurrentUserParticipant(acl) && acl.type !== 8 && (canManage || (canEdit && canShare))"
 					:checked="acl.permissionEdit"
 					data-cy="action:permission-edit"
 					@change="clickEditAcl(acl)">
-					{{ t('deck', 'Can edit') }}
+					{{ t('task_deck', 'Can edit') }}
 				</NcActionCheckbox>
 
 				<NcActions v-if="!isCurrentUserParticipant(acl) && acl.type !== 8 && acl.type === 0" :force-menu="true">
@@ -59,38 +59,38 @@
 						:checked="acl.permissionShare"
 						data-cy="action:permission-share"
 						@change="clickShareAcl(acl)">
-						{{ t('deck', 'Can share') }}
+						{{ t('task_deck', 'Can share') }}
 					</NcActionCheckbox>
 					<NcActionCheckbox v-if="canManage"
 						:checked="acl.permissionManage"
 						data-cy="action:permission-manage"
 						@change="clickManageAcl(acl)">
-						{{ t('deck', 'Can manage') }}
+						{{ t('task_deck', 'Can manage') }}
 					</NcActionCheckbox>
 					<NcActionCheckbox v-if="acl.type === 0 && isCurrentUser(board.owner.uid)"
 						:checked="acl.owner"
 						data-cy="action:permission-owner"
 						@change="clickTransferOwner(acl.participant.uid)">
-						{{ t('deck', 'Owner') }}
+						{{ t('task_deck', 'Owner') }}
 					</NcActionCheckbox>
 					<NcActionButton v-if="canManage"
 						icon="icon-delete"
 						data-cy="action:acl-delete"
 						@click="clickDeleteAcl(acl)">
-						{{ t('deck', 'Delete') }}
+						{{ t('task_deck', 'Delete') }}
 					</NcActionButton>
 				</NcActions>
 			</li>
 		</ul>
 
 		<NcRelatedResourcesPanel v-if="board.id"
-			provider-id="deck"
+			provider-id="task_deck"
 			:item-id="board.id" />
 
 		<NcCollectionList v-if="projectsEnabled && board.id"
 			:id="`${board.id}`"
 			:name="board.title"
-			type="deck" />
+			type="task_deck" />
 	</div>
 </template>
 
@@ -225,7 +225,7 @@ export default {
 			try {
 				await this.$store.dispatch('addAclToCurrentBoard', this.addAclForAPI)
 			} catch (e) {
-				const errorMessage = t('deck', 'Failed to create share with {displayName}', { displayName: this.addAcl.displayName })
+				const errorMessage = t('task_deck', 'Failed to create share with {displayName}', { displayName: this.addAcl.displayName })
 				console.error(errorMessage, e)
 				showError(errorMessage)
 			}
@@ -252,13 +252,13 @@ export default {
 		},
 		clickTransferOwner(newOwner) {
 			OC.dialogs.confirmDestructive(
-				t('deck', 'Are you sure you want to transfer the board {title} to {user}?', { title: this.board.title, user: newOwner }),
-				t('deck', 'Transfer the board.'),
+				t('task_deck', 'Are you sure you want to transfer the board {title} to {user}?', { title: this.board.title, user: newOwner }),
+				t('task_deck', 'Transfer the board.'),
 				{
 					type: OC.dialogs.YES_NO_BUTTONS,
-					confirm: t('deck', 'Transfer'),
+					confirm: t('task_deck', 'Transfer'),
 					confirmClasses: 'error',
-					cancel: t('deck', 'Cancel'),
+					cancel: t('task_deck', 'Cancel'),
 				},
 				async (result) => {
 					if (result) {
@@ -268,11 +268,11 @@ export default {
 								boardId: this.board.id,
 								newOwner,
 							})
-							const successMessage = t('deck', 'The board has been transferred to {user}', { user: newOwner })
+							const successMessage = t('task_deck', 'The board has been transferred to {user}', { user: newOwner })
 							showSuccess(successMessage)
 							this.$router.push({ name: 'main' })
 						} catch (e) {
-							const errorMessage = t('deck', 'Failed to transfer the board to {user}', { user: newOwner.user })
+							const errorMessage = t('task_deck', 'Failed to transfer the board to {user}', { user: newOwner.user })
 							showError(errorMessage)
 						} finally {
 							this.isLoading = false

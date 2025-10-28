@@ -32,7 +32,7 @@
 					@blur="error = null"
 					@input="validate()" />
 			</At>
-			<input :title="t('deck', 'Save')"
+			<input :title="t('task_deck', 'Save')"
 				class="icon-confirm"
 				type="submit"
 				value=""
@@ -88,10 +88,10 @@ export default {
 			this.error = null
 			const content = this.contentEditableToParsed()
 			if (submit && content.length === 0) {
-				this.error = t('deck', 'The comment cannot be empty.')
+				this.error = t('task_deck', 'The comment cannot be empty.')
 			}
 			if (content.length > 1000) {
-				this.error = t('deck', 'The comment cannot be longer than 1000 characters.')
+				this.error = t('task_deck', 'The comment cannot be longer than 1000 characters.')
 			}
 			return this.error === null ? content : null
 		},

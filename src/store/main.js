@@ -42,16 +42,16 @@ export default new Vuex.Store({
 	strict: debug,
 	state: {
 		isFullApp: true,
-		config: loadState('deck', 'config', {}),
+		config: loadState('task_deck', 'config', {}),
 		showArchived: false,
-		navShown: localStorage.getItem('deck.navShown') === null || localStorage.getItem('deck.navShown') === 'true',
-		compactMode: localStorage.getItem('deck.compactMode') === 'true',
-		showCardCover: localStorage.getItem('deck.showCardCover') === 'true',
+		navShown: localStorage.getItem('task_deck.navShown') === null || localStorage.getItem('task_deck.navShown') === 'true',
+		compactMode: localStorage.getItem('task_deck.compactMode') === 'true',
+		showCardCover: localStorage.getItem('task_deck.showCardCover') === 'true',
 		sidebarShown: false,
 		currentBoard: null,
 		currentCard: null,
 		hasCardSaveError: false,
-		boards: loadState('deck', 'initialBoards', []),
+		boards: loadState('task_deck', 'initialBoards', []),
 		sharees: [],
 		assignableUsers: [],
 		boardFilter: BOARD_FILTERS.ALL,
@@ -217,18 +217,18 @@ export default new Vuex.Store({
 		},
 		toggleNav(state, navState) {
 			state.navShown = navState
-			localStorage.setItem('deck.navShown', navState)
+			localStorage.setItem('task_deck.navShown', navState)
 		},
 		toggleSidebar(state) {
 			state.sidebarShown = !state.sidebarShown
 		},
 		toggleCompactMode(state) {
 			state.compactMode = !state.compactMode
-			localStorage.setItem('deck.compactMode', state.compactMode)
+			localStorage.setItem('task_deck.compactMode', state.compactMode)
 		},
 		toggleShowCardCover(state) {
 			state.showCardCover = !state.showCardCover
-			localStorage.setItem('deck.showCardCover', state.showCardCover)
+			localStorage.setItem('task_deck.showCardCover', state.showCardCover)
 		},
 		setBoards(state, boards) {
 			state.boards = boards
@@ -314,7 +314,7 @@ export default new Vuex.Store({
 		async setConfig({ commit }, config) {
 			for (const key in config) {
 				try {
-					await axios.post(generateOcsUrl(`apps/deck/api/v1.0/config/${key}`), {
+					await axios.post(generateOcsUrl(`apps/task_deck/api/v1.0/config/${key}`), {
 						value: config[key],
 					})
 					commit('SET_CONFIG', { key, value: config[key] })
@@ -522,7 +522,7 @@ export default new Vuex.Store({
 				})
 		},
 		async transferOwnership({ commit }, { boardId, newOwner }) {
-			await axios.put(generateUrl(`apps/deck/boards/${boardId}/transferOwner`), {
+			await axios.put(generateUrl(`apps/task_deck/boards/${boardId}/transferOwner`), {
 				newOwner,
 			})
 		},

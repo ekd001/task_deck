@@ -262,7 +262,7 @@ class PermissionService {
 
 					foreach ($circle->getInheritedMembers() as $member) {
 						if ($member->getUserType() !== 1 || $member->getLevel() < Member::LEVEL_MEMBER) {
-							// deck currently only supports user members in circles
+							// task_deck currently only supports user members in circles
 							continue;
 						}
 						$user = $this->userManager->get($member->getUserId());
@@ -299,7 +299,7 @@ class PermissionService {
 	}
 
 	private function getGroupLimitList() {
-		$value = $this->config->getAppValue('deck', 'groupLimit', '');
+		$value = $this->config->getAppValue('task_deck', 'groupLimit', '');
 		$groups = explode(',', $value);
 		if ($value === '') {
 			return [];

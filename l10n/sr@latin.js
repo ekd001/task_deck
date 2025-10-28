@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "deck",
+    "task_deck",
     {
     "The file was uploaded" : "Fajl je otpremljen",
     "The uploaded file exceeds the upload_max_filesize directive in php.ini" : "Fajl za otpremljivanje premašuje upload_max_filesize direktivu u php.ini",

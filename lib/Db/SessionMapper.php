@@ -17,7 +17,7 @@ use OCP\IDBConnection;
 /** @template-extends QBMapper<Session> */
 class SessionMapper extends QBMapper {
 	public function __construct(IDBConnection $db) {
-		parent::__construct($db, 'deck_sessions', Session::class);
+		parent::__construct($db, 'task_deck_sessions', Session::class);
 	}
 
 	public function find(int $boardId, string $userId, string $token): Session {

@@ -47,8 +47,8 @@ class ActivityManager {
 	private StackMapper $stackMapper;
 	private IFactory $l10nFactory;
 
-	public const DECK_OBJECT_BOARD = 'deck_board';
-	public const DECK_OBJECT_CARD = 'deck_card';
+	public const DECK_OBJECT_BOARD = 'task_deck_board';
+	public const DECK_OBJECT_CARD = 'task_deck_card';
 
 	public const SUBJECT_BOARD_CREATE = 'board_create';
 	public const SUBJECT_BOARD_UPDATE = 'board_update';
@@ -314,7 +314,7 @@ class ActivityManager {
 		 * Automatically fetch related details for subject parameters
 		 * depending on the subject
 		 */
-		$eventType = 'deck';
+		$eventType = 'task_deck';
 		$subjectParams = [];
 		switch ($subject) {
 			// No need to enhance parameters since entity already contains the required data
@@ -327,7 +327,7 @@ class ActivityManager {
 				// case self::SUBJECT_BOARD_UPDATE_COLOR
 				break;
 			case self::SUBJECT_CARD_COMMENT_CREATE:
-				$eventType = 'deck_comment';
+				$eventType = 'task_deck_comment';
 				$subjectParams = $this->findDetailsForCard($entity->getId());
 				if (array_key_exists('comment', $additionalParams)) {
 					/** @var IComment $entity */
@@ -389,7 +389,7 @@ class ActivityManager {
 				return null;
 			}
 			$subjectParams['diff'] = true;
-			$eventType = 'deck_card_description';
+			$eventType = 'task_deck_card_description';
 		}
 		if ($subject === self::SUBJECT_CARD_UPDATE_STACKID) {
 			$subjectParams['stackBefore'] = $this->stackMapper->find($additionalParams['before']);
@@ -419,7 +419,7 @@ class ActivityManager {
 		}
 
 		$event = $this->manager->generateEvent();
-		$event->setApp('deck')
+		$event->setApp('task_deck')
 			->setType($eventType)
 			->setAuthor($subjectParams['author'])
 			->setObject($objectType, (int)$object->getId(), $object->getTitle())
@@ -428,7 +428,7 @@ class ActivityManager {
 
 		// FIXME: We currently require activities for comments even if they are disabled though settings
 		// Get rid of this once the frontend fetches comments/activity individually
-		if ($eventType === 'deck_comment') {
+		if ($eventType === 'task_deck_comment') {
 			$event->setAuthor(self::DECK_NOAUTHOR_COMMENT_SYSTEM_ENFORCED);
 		}
 

@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "deck",
+    "task_deck",
     {
     "The file was uploaded" : "Նիշքը վերբերռնված է",
     "The uploaded file exceeds the upload_max_filesize directive in php.ini" : "Վերբեռնած նիշքը գերազանցում է upload_max_filesize սահմանված php.ini֊ում",

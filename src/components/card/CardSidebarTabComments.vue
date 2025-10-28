@@ -32,7 +32,7 @@
 		<div v-else-if="isLoading" class="icon icon-loading" />
 		<div v-else class="emptycontent">
 			<div :class="{ 'icon-comment': !error, 'icon-error': error }" />
-			<p>{{ error || t('deck', 'No comments yet. Begin the discussion!') }}</p>
+			<p>{{ error || t('task_deck', 'No comments yet. Begin the discussion!') }}</p>
 		</div>
 	</div>
 </template>
@@ -105,7 +105,7 @@ export default {
 				}
 			} catch (e) {
 				console.error('Failed to fetch more comments during infinite loading', e)
-				this.error = t('deck', 'Failed to load comments')
+				this.error = t('task_deck', 'Failed to load comments')
 				$state.complete()
 			}
 		},
@@ -122,7 +122,7 @@ export default {
 			} catch (e) {
 				this.isLoading = false
 				console.error('Failed to fetch more comments during infinite loading', e)
-				this.error = t('deck', 'Failed to load comments')
+				this.error = t('task_deck', 'Failed to load comments')
 			}
 		},
 		async createComment(content) {

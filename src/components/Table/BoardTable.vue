@@ -8,14 +8,14 @@
 		<!-- En-tête avec actions -->
 		<div class="table-header-with-actions">
 			<div class="header-title">
-				{{ t('deck', 'Tâches') }}
+				{{ t('task_deck', 'Tâches') }}
 				<span class="task-count">({{ currentPageStart }}-{{ currentPageEnd }} sur {{ flattenedCards.length }})</span>
 				<span class="task-count">({{ flattenedCards.length }})</span>
 			</div>
 			<div class="header-actions">
 				<!-- Sélecteur d'éléments par page -->
 				<div class="per-page-selector">
-					<label for="per-page-select">{{ t('deck', 'Par page:') }}</label>
+					<label for="per-page-select">{{ t('task_deck', 'Par page:') }}</label>
 					<select id="per-page-select" v-model="perPage" @change="onPerPageChange">
 						<option value="20">20</option>
 						<option value="50">50</option>
@@ -29,7 +29,7 @@
 				<template #icon>
 					<PlusIcon :size="20" />
 				</template>
-				{{ t('deck', 'Ajouter une tâche') }}
+				{{ t('task_deck', 'Ajouter une tâche') }}
 			</NcButton>
 		</div>
 
@@ -40,15 +40,15 @@
 					<input v-model="newTaskTitle"
 						ref="newTaskInput"
 						type="text"
-						:placeholder="t('deck', 'Enter task title...')"
+						:placeholder="t('task_deck', 'Enter task title...')"
 						required
 						class="task-title-input" />
 					<div class="form-actions">
 						<NcButton type="primary" native-type="submit" :disabled="!newTaskTitle.trim()">
-							{{ t('deck', 'Ajouter une tâche') }}
+							{{ t('task_deck', 'Ajouter une tâche') }}
 						</NcButton>
 						<NcButton type="tertiary" @click="cancelAddTask">
-							{{ t('deck', 'Annuler') }}
+							{{ t('task_deck', 'Annuler') }}
 						</NcButton>
 					</div>
 				</form>
@@ -79,7 +79,7 @@
 
 		<!-- État vide avec CTA -->
 		<div v-if="isEmpty && !loading && !showAddTaskForm" class="table-empty-state">
-			<NcEmptyContent :description="t('deck', 'No tasks yet')">
+			<NcEmptyContent :description="t('task_deck', 'No tasks yet')">
 				<template #icon>
 					<DeckIcon />
 				</template>
@@ -88,7 +88,7 @@
 						<template #icon>
 							<PlusIcon :size="20" />
 						</template>
-						{{ t('deck', 'Create your first task') }}
+						{{ t('task_deck', 'Create your first task') }}
 					</NcButton>
 				</template>
 			</NcEmptyContent>

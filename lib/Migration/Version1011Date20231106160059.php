@@ -20,22 +20,22 @@ class Version1011Date20231106160059 extends SimpleMigrationStep {
 
 		$createIndex = false;
 
-		$table = $schema->getTable('deck_cards');
+		$table = $schema->getTable('task_deck_cards');
 
-		if (!$table->hasIndex('idx_last_editor')) {
+		if (!$table->hasIndex('idx_task_last_editor')) {
 			$createIndex = true;
 		}
 
 		if (!$createIndex) {
-			$index = $table->getIndex('idx_last_editor');
+			$index = $table->getIndex('idx_task_last_editor');
 			if (in_array('description_prev', $index->getColumns(), true)) {
-				$table->dropIndex('idx_last_editor');
+				$table->dropIndex('idx_task_last_editor');
 				$createIndex = true;
 			}
 		}
 
 		if ($createIndex) {
-			$table->addIndex(['last_editor'], 'idx_last_editor');
+			$table->addIndex(['last_editor'], 'idx_task_last_editor');
 			return $schema;
 		}
 

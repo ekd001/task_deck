@@ -9,7 +9,7 @@ import { generateUrl } from '@nextcloud/router'
 export class AttachmentApi {
 
 	url(url) {
-		return generateUrl(`/apps/deck${url}`)
+		return generateUrl(`/apps/task_deck${url}`)
 	}
 
 	async fetchAttachments(cardId) {

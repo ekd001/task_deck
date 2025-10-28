@@ -16,7 +16,7 @@ describe('Board', function() {
 
 	beforeEach(function() {
 		cy.login(user)
-		cy.visit('/apps/deck')
+		cy.visit('/apps/task_deck')
 	})
 
 	it('Can create a board', function() {
@@ -24,7 +24,7 @@ describe('Board', function() {
 
 		cy.intercept({
 			method: 'POST',
-			url: '/index.php/apps/deck/boards',
+			url: '/index.php/apps/task_deck/boards',
 		}).as('createBoardRequest')
 
 		// Click "Add board"
@@ -70,7 +70,7 @@ describe('Board cloning', function() {
 		const board = sampleBoard(boardName)
 		cy.createExampleBoard({ user, board }).then((board) => {
 			const boardId = board.id
-			cy.visit(`/apps/deck/board/${boardId}`)
+			cy.visit(`/apps/task_deck/board/${boardId}`)
 			cy.get('.app-navigation__list .app-navigation-entry:contains("' + boardName + '")')
 				.parent()
 				.find('button[aria-label="Actions"]')
@@ -99,7 +99,7 @@ describe('Board cloning', function() {
 		const board = sampleBoard(boardName)
 		cy.createExampleBoard({ user, board }).then((board) => {
 			const boardId = board.id
-			cy.visit(`/apps/deck/board/${boardId}`)
+			cy.visit(`/apps/task_deck/board/${boardId}`)
 			cy.get('.app-navigation__list .app-navigation-entry:contains("' + boardName + '")')
 				.parent()
 				.find('button[aria-label="Actions"]')
@@ -140,7 +140,7 @@ describe('Board export', function() {
 		const board = sampleBoard(boardName)
 		cy.createExampleBoard({ user, board }).then((board) => {
 			const boardId = board.id
-			cy.visit(`/apps/deck/board/${boardId}`)
+			cy.visit(`/apps/task_deck/board/${boardId}`)
 			cy.get('.app-navigation__list .app-navigation-entry:contains("' + boardName + '")')
 				.parent()
 				.find('button[aria-label="Actions"]')
@@ -162,7 +162,7 @@ describe('Board export', function() {
 		const board = sampleBoard(boardName)
 		cy.createExampleBoard({ user, board }).then((board) => {
 			const boardId = board.id
-			cy.visit(`/apps/deck/board/${boardId}`)
+			cy.visit(`/apps/task_deck/board/${boardId}`)
 			cy.get('.app-navigation__list .app-navigation-entry:contains("' + boardName + '")')
 				.parent()
 				.find('button[aria-label="Actions"]')
@@ -186,7 +186,7 @@ describe('Board import', function() {
 	})
 	beforeEach(function() {
 		cy.login(user)
-		cy.visit('/apps/deck')
+		cy.visit('/apps/task_deck')
 	})
 
 	it('Imports a board from JSON', function() {

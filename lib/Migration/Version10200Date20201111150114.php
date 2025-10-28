@@ -18,17 +18,17 @@ class Version10200Date20201111150114 extends SimpleMigrationStep {
 		$schema = $schemaClosure();
 
 		// Fix wrong index added in Version1000Date20200308073933
-		$table = $schema->getTable('deck_assigned_users');
-		if ($table->hasIndex('deck_assigned_users_idx_t')) {
-			$table->dropIndex('deck_assigned_users_idx_t');
-			if (!$table->hasIndex('deck_assigned_users_idx_ty')) {
-				$table->addIndex(['type'], 'deck_assigned_users_idx_ty');
+		$table = $schema->getTable('task_deck_assigned_users');
+		if ($table->hasIndex('task_deck_assigned_users_idx_t')) {
+			$table->dropIndex('task_deck_assigned_users_idx_t');
+			if (!$table->hasIndex('task_deck_assigned_users_idx_ty')) {
+				$table->addIndex(['type'], 'task_deck_assigned_users_idx_ty');
 			}
 		}
 
 		// Check consistency of the labels table when updating from a version < 0.6
 		// git commit for database.xml change at b0eaae6705dbfb9ce834d4047912d3e34eaa157f
-		$table = $schema->getTable('deck_labels');
+		$table = $schema->getTable('task_deck_labels');
 		if (!$table->hasColumn('last_modified')) {
 			$table->addColumn('last_modified', 'integer', [
 				'notnull' => false,
@@ -39,7 +39,7 @@ class Version10200Date20201111150114 extends SimpleMigrationStep {
 
 		// Check consistency of the cards table when updating from a version < 0.5.1
 		// git commit for database.xml change at dd104466d61e32f59552da183034522e04effe35
-		$table = $schema->getTable('deck_cards');
+		$table = $schema->getTable('task_deck_cards');
 		if (!$table->hasColumn('description_prev')) {
 			$table->addColumn('description_prev', 'text', [
 				'notnull' => false,
@@ -54,7 +54,7 @@ class Version10200Date20201111150114 extends SimpleMigrationStep {
 
 		// Check consistency of the cards table when updating from a version < 0.5.0
 		// git commit for database.xml change at a068d6e1c6588662f0ea131e57f974238538eda6
-		$table = $schema->getTable('deck_boards');
+		$table = $schema->getTable('task_deck_boards');
 		if (!$table->hasColumn('last_modified')) {
 			$table->addColumn('last_modified', 'integer', [
 				'notnull' => false,
@@ -62,7 +62,7 @@ class Version10200Date20201111150114 extends SimpleMigrationStep {
 				'unsigned' => true,
 			]);
 		}
-		$table = $schema->getTable('deck_stacks');
+		$table = $schema->getTable('task_deck_stacks');
 		if (!$table->hasColumn('last_modified')) {
 			$table->addColumn('last_modified', 'integer', [
 				'notnull' => false,
@@ -73,7 +73,7 @@ class Version10200Date20201111150114 extends SimpleMigrationStep {
 
 		// Check consistency of the cards table when updating from a version < 0.5.0
 		// git commit for database.xml change at ef4ce31c47a5ef70d1a4d00f2d4cd182ac067f2c
-		$table = $schema->getTable('deck_stacks');
+		$table = $schema->getTable('task_deck_stacks');
 		if (!$table->hasColumn('deleted_at')) {
 			$table->addColumn('deleted_at', 'bigint', [
 				'notnull' => false,
@@ -85,7 +85,7 @@ class Version10200Date20201111150114 extends SimpleMigrationStep {
 
 		// Check consistency of the cards table when updating from a version < 0.5.0
 		// git commit for database.xml change at 2ef4b55af427d90412544e77916e9449db7dbbcd
-		$table = $schema->getTable('deck_cards');
+		$table = $schema->getTable('task_deck_cards');
 		if (!$table->hasColumn('deleted_at')) {
 			$table->addColumn('deleted_at', 'bigint', [
 				'notnull' => false,
@@ -95,7 +95,7 @@ class Version10200Date20201111150114 extends SimpleMigrationStep {
 			]);
 		}
 
-		$table = $schema->getTable('deck_cards');
+		$table = $schema->getTable('task_deck_cards');
 		if ($table->getColumn('title')->getLength() !== 255) {
 			$table->changeColumn('title', [
 				'length' => 255

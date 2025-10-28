@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "deck",
+    "task_deck",
     {
     "The file was uploaded" : "Chaidh am faidhle a luchdadh suas",
     "The uploaded file exceeds the upload_max_filesize directive in php.ini" : "Tha am faidhle a luchdaich thu suas a’ dol thairis air an riaghailt upload_max_filesize ann am php.ini",

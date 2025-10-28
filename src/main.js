@@ -33,7 +33,7 @@ Vue.directive('focus', {
 
 Vue.config.errorHandler = (err, vm, info) => {
 	if (err.response && err.response.data.message) {
-		const errorMessage = t('deck', 'Something went wrong')
+		const errorMessage = t('task_deck', 'Something went wrong')
 		showError(`${errorMessage}: ${err.response.data.status} ${err.response.data.message}`)
 	}
 	console.error(err)
@@ -115,7 +115,7 @@ if (!window.OCA.Deck) {
  * @param {registerActionCallback} callback the callback function. This function will receive
  * the card as a parameter and be triggered by a click on the
  * action. The card parameter will be of the format of a rich object string
- * type "deck-card"
+ * type "task_deck-card"
  * @param {string} icon the action label. E.g. "icon-reply"
  */
 window.OCA.Deck.registerCardAction = ({ label, callback, icon }) => {

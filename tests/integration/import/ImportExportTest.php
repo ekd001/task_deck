@@ -98,7 +98,7 @@ class ImportExportTest extends \Test\TestCase {
 	}
 
 	public function testImportOcc() {
-		$this->importFromFile(__DIR__ . '/../../data/deck.json');
+		$this->importFromFile(__DIR__ . '/../../data/task_deck.json');
 		$this->assertDatabase();
 	}
 
@@ -109,15 +109,15 @@ class ImportExportTest extends \Test\TestCase {
 	 * In addition, it asserts that multiple import/export runs result in the same JSON
 	 */
 	public function testReimportOcc() {
-		$this->importFromFile(__DIR__ . '/../../data/deck.json');
+		$this->importFromFile(__DIR__ . '/../../data/task_deck.json');
 		$this->assertDatabase();
 
 		$tmpExportFile = $this->exportToTemp();
 
 		// Useful for double checking differences as there is no easy way to compare equal with skipping certain id keys, etag
-		// self::assertEquals(file_get_contents(__DIR__ . '/../../data/deck.json'), $jsonOutput);
+		// self::assertEquals(file_get_contents(__DIR__ . '/../../data/task_deck.json'), $jsonOutput);
 		self::assertEquals(
-			self::writeArrayStructure(array: json_decode(file_get_contents(__DIR__ . '/../../data/deck.json'), true)),
+			self::writeArrayStructure(array: json_decode(file_get_contents(__DIR__ . '/../../data/task_deck.json'), true)),
 			self::writeArrayStructure(array: json_decode(file_get_contents($tmpExportFile), true))
 		);
 
@@ -158,7 +158,7 @@ class ImportExportTest extends \Test\TestCase {
 	}
 
 	public function cleanDb(string $owner = 'admin'): void {
-		$this->connection->executeQuery('DELETE from oc_deck_boards;');
+		$this->connection->executeQuery('DELETE from oc_task_deck_boards;');
 	}
 
 	private function importFromFile(string $filePath): void {
@@ -179,7 +179,7 @@ class ImportExportTest extends \Test\TestCase {
 		$importer->run($input, $output);
 	}
 
-	/** Returns the path of a deck export json */
+	/** Returns the path of a task_deck export json */
 	private function exportToTemp(): string {
 		\OCP\Server::get(BoardMapper::class)->flushCache();
 		$application = new Application();
@@ -210,13 +210,13 @@ class ImportExportTest extends \Test\TestCase {
 
 	public function testImport() {
 		$importer = self::getFreshService(BoardImportService::class);
-		$deckJsonService = self::getFreshService(DeckJsonService::class);
-		$deckJsonService->setImportService($importer);
+		$task_deckJsonService = self::getFreshService(DeckJsonService::class);
+		$task_deckJsonService->setImportService($importer);
 
 		$importer->setSystem('DeckJson');
-		$importer->setImportSystem($deckJsonService);
+		$importer->setImportSystem($task_deckJsonService);
 		$importer->setConfigInstance(json_decode(file_get_contents(__DIR__ . '/../../data/config-trelloJson.json')));
-		$importer->setData(json_decode(file_get_contents(__DIR__ . '/../../data/deck.json')));
+		$importer->setData(json_decode(file_get_contents(__DIR__ . '/../../data/task_deck.json')));
 		$importer->import();
 
 		$this->assertDatabase();
@@ -224,15 +224,15 @@ class ImportExportTest extends \Test\TestCase {
 
 	public function testImportAsOtherUser() {
 		$importer = self::getFreshService(BoardImportService::class);
-		$deckJsonService = self::getFreshService(DeckJsonService::class);
-		$deckJsonService->setImportService($importer);
+		$task_deckJsonService = self::getFreshService(DeckJsonService::class);
+		$task_deckJsonService->setImportService($importer);
 
 		$importer->setSystem('DeckJson');
-		$importer->setImportSystem($deckJsonService);
+		$importer->setImportSystem($task_deckJsonService);
 		$importer->setConfigInstance((object)[
 			'owner' => self::TEST_USER1
 		]);
-		$importer->setData(json_decode(file_get_contents(__DIR__ . '/../../data/deck.json')));
+		$importer->setData(json_decode(file_get_contents(__DIR__ . '/../../data/task_deck.json')));
 		$importer->import();
 
 		$this->assertDatabase(self::TEST_USER1);
@@ -240,11 +240,11 @@ class ImportExportTest extends \Test\TestCase {
 
 	public function testImportWithRemap() {
 		$importer = self::getFreshService(BoardImportService::class);
-		$deckJsonService = self::getFreshService(DeckJsonService::class);
-		$deckJsonService->setImportService($importer);
+		$task_deckJsonService = self::getFreshService(DeckJsonService::class);
+		$task_deckJsonService->setImportService($importer);
 
 		$importer->setSystem('DeckJson');
-		$importer->setImportSystem($deckJsonService);
+		$importer->setImportSystem($task_deckJsonService);
 		$importer->setConfigInstance((object)[
 			'owner' => self::TEST_USER1,
 			'uidRelation' => (object)[
@@ -252,7 +252,7 @@ class ImportExportTest extends \Test\TestCase {
 				'jane' => self::TEST_USER3,
 			],
 		]);
-		$importer->setData(json_decode(file_get_contents(__DIR__ . '/../../data/deck.json')));
+		$importer->setData(json_decode(file_get_contents(__DIR__ . '/../../data/task_deck.json')));
 		$importer->import();
 
 		$this->assertDatabase(self::TEST_USER1);
@@ -266,7 +266,7 @@ class ImportExportTest extends \Test\TestCase {
 	 * @return T
 	 */
 	private function getFreshService(string $className): mixed {
-		$fresh = \OC::$server->getRegisteredAppContainer('deck')->resolve($className);
+		$fresh = \OC::$server->getRegisteredAppContainer('task_deck')->resolve($className);
 		self::overwriteService($className, $fresh);
 		return $fresh;
 	}

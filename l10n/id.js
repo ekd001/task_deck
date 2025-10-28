@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "deck",
+    "task_deck",
     {
     "You have created a new board {board}" : "Anda telah membuat papan {board} baru",
     "{user} has created a new board {board}" : "{user} telah membuat papan {board} baru",

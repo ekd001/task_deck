@@ -30,6 +30,6 @@ Also, a summary of the completed items will be visible at the bottom of the card
 
 ## Known Issues
 
-As per [issue #127](https://github.com/nextcloud/deck/issues/127) Due to a known limitation of the current script to support markdown, Links that contain the `")"` character will not display well, or will break.
+As per [issue #127](https://github.com/nextcloud/task_deck/issues/127) Due to a known limitation of the current script to support markdown, Links that contain the `")"` character will not display well, or will break.
 The recommended solution is to use `"<"` and `">"` to wrap those links. It should assure their integrity.
 If you come by another case of broken link, or broken display of links, please report it by opening a new issue.

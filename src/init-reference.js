@@ -29,7 +29,7 @@ const prepareVue = async (Component = null) => {
 	return Vue.extend(Component)
 }
 
-registerWidget('deck-card', async (el, { richObjectType, richObject, accessible }) => {
+registerWidget('task_deck-card', async (el, { richObjectType, richObject, accessible }) => {
 	const { default: CardReferenceWidget } = await import('./views/CardReferenceWidget.vue')
 	const Widget = await prepareVue(CardReferenceWidget)
 	// trick to change the wrapper element size, otherwise it always is 100%
@@ -47,7 +47,7 @@ registerWidget('deck-card', async (el, { richObjectType, richObject, accessible 
 })
 
 const boardWidgets = {}
-registerWidget('deck-board', async (el, { richObjectType, richObject, accessible, interactive }) => {
+registerWidget('task_deck-board', async (el, { richObjectType, richObject, accessible, interactive }) => {
 	const { default: BoardReferenceWidget } = await import('./views/BoardReferenceWidget.vue')
 	const Widget = await prepareVue(BoardReferenceWidget)
 	boardWidgets[el] = new Widget({
@@ -63,7 +63,7 @@ registerWidget('deck-board', async (el, { richObjectType, richObject, accessible
 	delete boardWidgets[el]
 })
 
-registerWidget('deck-comment', async (el, { richObjectType, richObject, accessible }) => {
+registerWidget('task_deck-comment', async (el, { richObjectType, richObject, accessible }) => {
 	const { default: CommentReferenceWidget } = await import('./views/CommentReferenceWidget.vue')
 	const Widget = await prepareVue(CommentReferenceWidget)
 
@@ -80,7 +80,7 @@ registerWidget('deck-comment', async (el, { richObjectType, richObject, accessib
 	}).$mount(el)
 })
 
-registerCustomPickerElement('create-new-deck-card', async (el, { providerId, accessible }) => {
+registerCustomPickerElement('create-new-task_deck-card', async (el, { providerId, accessible }) => {
 	const { default: CreateNewCardCustomPicker } = await import('./views/CreateNewCardCustomPicker.vue')
 	const Element = await prepareVue(CreateNewCardCustomPicker)
 	const vueElement = new Element({

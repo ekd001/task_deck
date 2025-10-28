@@ -7,20 +7,20 @@ import Vue from 'vue'
 import { createShare } from '../services/SharingApi.js'
 
 export default {
-	icon: 'icon-deck',
-	displayName: t('deck', 'Share with a Deck card'),
+	icon: 'icon-task_deck',
+	displayName: t('task_deck', 'Share with a Deck card'),
 	handler: async self => {
 
 		return new Promise((resolve, reject) => {
 			const container = document.createElement('div')
-			container.id = 'deck-board-select'
+			container.id = 'task_deck-board-select'
 			const body = document.getElementById('body-user')
 			body.append(container)
 			const CardSelector = () => import('./../CardSelector.vue')
 			const ComponentVM = new Vue({
 				render: (h) => h(CardSelector, {
-					title: t('deck', 'Share {file} with a Deck card', { file: decodeURIComponent(self.fileInfo.name) }),
-					action: t('deck', 'Share'),
+					title: t('task_deck', 'Share {file} with a Deck card', { file: decodeURIComponent(self.fileInfo.name) }),
+					action: t('task_deck', 'Share'),
 				}),
 			})
 			ComponentVM.$mount(container)
@@ -43,6 +43,6 @@ export default {
 		})
 	},
 	condition: self => {
-		return !!OC.appswebroots.deck
+		return !!OC.appswebroots.task_deck
 	},
 }

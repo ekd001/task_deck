@@ -17,8 +17,8 @@ class Version1000Date20200306161713 extends SimpleMigrationStep {
 		/** @var ISchemaWrapper $schema */
 		$schema = $schemaClosure();
 
-		if (!$schema->hasTable('deck_boards')) {
-			$table = $schema->createTable('deck_boards');
+		if (!$schema->hasTable('task_deck_boards')) {
+			$table = $schema->createTable('task_deck_boards');
 			$table->addColumn('id', 'integer', [
 				'autoincrement' => true,
 				'notnull' => true,
@@ -54,8 +54,8 @@ class Version1000Date20200306161713 extends SimpleMigrationStep {
 			$table->setPrimaryKey(['id']);
 		}
 
-		if (!$schema->hasTable('deck_stacks')) {
-			$table = $schema->createTable('deck_stacks');
+		if (!$schema->hasTable('task_deck_stacks')) {
+			$table = $schema->createTable('task_deck_stacks');
 			$table->addColumn('id', 'integer', [
 				'autoincrement' => true,
 				'notnull' => true,
@@ -85,12 +85,12 @@ class Version1000Date20200306161713 extends SimpleMigrationStep {
 				'unsigned' => true,
 			]);
 			$table->setPrimaryKey(['id']);
-			$table->addIndex(['board_id'], 'deck_stacks_board_id_index');
-			$table->addIndex(['order'], 'deck_stacks_order_index');
+			$table->addIndex(['board_id'], 'task_deck_stacks_board_id_index');
+			$table->addIndex(['order'], 'task_deck_stacks_order_index');
 		}
 
-		if (!$schema->hasTable('deck_cards')) {
-			$table = $schema->createTable('deck_cards');
+		if (!$schema->hasTable('task_deck_cards')) {
+			$table = $schema->createTable('task_deck_cards');
 			$table->addColumn('id', 'integer', [
 				'autoincrement' => true,
 				'notnull' => true,
@@ -155,13 +155,13 @@ class Version1000Date20200306161713 extends SimpleMigrationStep {
 				'unsigned' => true,
 			]);
 			$table->setPrimaryKey(['id']);
-			$table->addIndex(['stack_id'], 'deck_cards_stack_id_index');
-			$table->addIndex(['order'], 'deck_cards_order_index');
-			$table->addIndex(['archived'], 'deck_cards_archived_index');
+			$table->addIndex(['stack_id'], 'task_deck_cards_stack_id_index');
+			$table->addIndex(['order'], 'task_deck_cards_order_index');
+			$table->addIndex(['archived'], 'task_deck_cards_archived_index');
 		}
 
-		if (!$schema->hasTable('deck_attachment')) {
-			$table = $schema->createTable('deck_attachment');
+		if (!$schema->hasTable('task_deck_attachment')) {
+			$table = $schema->createTable('task_deck_attachment');
 			$table->addColumn('id', 'integer', [
 				'autoincrement' => true,
 				'notnull' => true,
@@ -203,8 +203,8 @@ class Version1000Date20200306161713 extends SimpleMigrationStep {
 			$table->setPrimaryKey(['id']);
 		}
 
-		if (!$schema->hasTable('deck_labels')) {
-			$table = $schema->createTable('deck_labels');
+		if (!$schema->hasTable('task_deck_labels')) {
+			$table = $schema->createTable('task_deck_labels');
 			$table->addColumn('id', 'integer', [
 				'autoincrement' => true,
 				'notnull' => true,
@@ -228,11 +228,11 @@ class Version1000Date20200306161713 extends SimpleMigrationStep {
 				'unsigned' => true,
 			]);
 			$table->setPrimaryKey(['id']);
-			$table->addIndex(['board_id'], 'deck_labels_board_id_index');
+			$table->addIndex(['board_id'], 'task_deck_labels_board_id_index');
 		}
 
-		if (!$schema->hasTable('deck_assigned_labels')) {
-			$table = $schema->createTable('deck_assigned_labels');
+		if (!$schema->hasTable('task_deck_assigned_labels')) {
+			$table = $schema->createTable('task_deck_assigned_labels');
 			$table->addColumn('id', 'integer', [
 				'autoincrement' => true,
 				'notnull' => true,
@@ -249,12 +249,12 @@ class Version1000Date20200306161713 extends SimpleMigrationStep {
 				'default' => 0,
 			]);
 			$table->setPrimaryKey(['id']);
-			$table->addIndex(['label_id'], 'deck_assigned_labels_idx_i');
-			$table->addIndex(['card_id'], 'deck_assigned_labels_idx_c');
+			$table->addIndex(['label_id'], 'task_deck_assigned_labels_idx_i');
+			$table->addIndex(['card_id'], 'task_deck_assigned_labels_idx_c');
 		}
 
-		if (!$schema->hasTable('deck_assigned_users')) {
-			$table = $schema->createTable('deck_assigned_users');
+		if (!$schema->hasTable('task_deck_assigned_users')) {
+			$table = $schema->createTable('task_deck_assigned_users');
 			$table->addColumn('id', 'integer', [
 				'autoincrement' => true,
 				'notnull' => true,
@@ -270,12 +270,12 @@ class Version1000Date20200306161713 extends SimpleMigrationStep {
 				'default' => 0,
 			]);
 			$table->setPrimaryKey(['id']);
-			$table->addIndex(['participant'], 'deck_assigned_users_idx_p');
-			//$table->addIndex(['card_id'], 'deck_assigned_users_idx_c');
+			$table->addIndex(['participant'], 'task_deck_assigned_users_idx_p');
+			//$table->addIndex(['card_id'], 'task_deck_assigned_users_idx_c');
 		}
 
-		if (!$schema->hasTable('deck_board_acl')) {
-			$table = $schema->createTable('deck_board_acl');
+		if (!$schema->hasTable('task_deck_board_acl')) {
+			$table = $schema->createTable('task_deck_board_acl');
 			$table->addColumn('id', 'integer', [
 				'autoincrement' => true,
 				'notnull' => true,
@@ -306,8 +306,8 @@ class Version1000Date20200306161713 extends SimpleMigrationStep {
 				'default' => false,
 			]);
 			$table->setPrimaryKey(['id']);
-			$table->addUniqueIndex(['board_id', 'type', 'participant'], 'deck_board_acl_uq_i');
-			//$table->addIndex(['board_id'], 'deck_board_acl_idx_i');
+			$table->addUniqueIndex(['board_id', 'type', 'participant'], 'task_deck_board_acl_uq_i');
+			//$table->addIndex(['board_id'], 'task_deck_board_acl_idx_i');
 		}
 		return $schema;
 	}

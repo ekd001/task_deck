@@ -16,18 +16,18 @@ describe('Deck dashboard', function() {
 	})
 
 	it('Can show the right title on the dashboard', function() {
-		cy.visit('/apps/deck')
+		cy.visit('/apps/task_deck')
 		cy.get('.board-title h2')
 			.should('have.length', 1).first()
 			.should($el => expect($el.text().trim()).to.equal('Upcoming cards'))
 	})
 
 	it('Can see the default "Welcome Board" created for user by default', function() {
-		cy.visit('/apps/deck')
+		cy.visit('/apps/task_deck')
 
 		const defaultBoard = 'Welcome to Nextcloud Deck!'
 
-		cy.get('.app-navigation-entry-wrapper[icon=icon-deck]')
+		cy.get('.app-navigation-entry-wrapper[icon=icon-task_deck]')
 			.find('ul.app-navigation-entry__children .app-navigation-entry:contains(' + defaultBoard + ')')
 			.first()
 			.contains(defaultBoard)
@@ -39,9 +39,9 @@ describe('Deck dashboard', function() {
 			user,
 			board: sampleBoard(),
 		}).then((board) => {
-			cy.visit(`/apps/deck/#/board/${board.id}`)
+			cy.visit(`/apps/task_deck/#/board/${board.id}`)
 
-			cy.intercept({ method: 'PUT', url: '**/apps/deck/cards/**' }).as('updateCard')
+			cy.intercept({ method: 'PUT', url: '**/apps/task_deck/cards/**' }).as('updateCard')
 
 			const newCardTitle = 'Hello world'
 			cy.get(`.card:contains("${newCardTitle}")`).should('be.visible').click()

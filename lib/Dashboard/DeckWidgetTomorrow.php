@@ -28,7 +28,7 @@ class DeckWidgetTomorrow implements IWidget {
 	 * @inheritDoc
 	 */
 	public function getId(): string {
-		return 'deckTomorrow';
+		return 'task_deckTomorrow';
 	}
 
 	/**
@@ -49,7 +49,7 @@ class DeckWidgetTomorrow implements IWidget {
 	 * @inheritDoc
 	 */
 	public function getIconClass(): string {
-		return 'icon-deck';
+		return 'icon-task_deck';
 	}
 
 	/**
@@ -63,6 +63,6 @@ class DeckWidgetTomorrow implements IWidget {
 	 * @inheritDoc
 	 */
 	public function load(): void {
-		\OCP\Util::addScript('deck', 'deck-dashboard');
+		\OCP\Util::addScript('task_deck', 'task_deck-dashboard');
 	}
 }

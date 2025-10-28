@@ -7,37 +7,37 @@
 	<div>
 		<NcActionButton v-if="!hideDetailsEntry" :close-after-click="true" @click="openCard">
 			<CardBulletedIcon slot="icon" :size="20" decorative />
-			{{ t('deck', 'Card details') }}
+			{{ t('task_deck', 'Card details') }}
 		</NcActionButton>
 		<NcActionButton v-if="canEdit" :close-after-click="true" @click="editTitle">
 			<template #icon>
 				<PencilIcon :size="20" decorative />
 			</template>
-			{{ t('deck', 'Edit title') }}
+			{{ t('task_deck', 'Edit title') }}
 		</NcActionButton>
 		<NcActionButton v-if="canEdit && !isCurrentUserAssigned"
 			icon="icon-user"
 			:close-after-click="true"
 			@click="assignCardToMe()">
-			{{ t('deck', 'Assign to me') }}
+			{{ t('task_deck', 'Assign to me') }}
 		</NcActionButton>
 		<NcActionButton v-if="canEdit && isCurrentUserAssigned"
 			icon="icon-user"
 			:close-after-click="true"
 			@click="unassignCardFromMe()">
-			{{ t('deck', 'Unassign myself') }}
+			{{ t('task_deck', 'Unassign myself') }}
 		</NcActionButton>
 		<NcActionButton v-if="canEdit"
 			icon="icon-checkmark"
 			:close-after-click="true"
 			@click="changeCardDoneStatus()">
-			{{ card.done ? t('deck', 'Mark as not done') : t('deck', 'Mark as done') }}
+			{{ card.done ? t('task_deck', 'Mark as not done') : t('task_deck', 'Mark as done') }}
 		</NcActionButton>
 		<NcActionButton v-if="canEdit"
 			icon="icon-external"
 			:close-after-click="true"
 			@click="openCardMoveDialog">
-			{{ t('deck', 'Move/copy card') }}
+			{{ t('task_deck', 'Move/copy card') }}
 		</NcActionButton>
 		<NcActionButton v-for="action in cardActions"
 			:key="action.label"
@@ -50,13 +50,13 @@
 			<template #icon>
 				<ArchiveIcon :size="20" decorative />
 			</template>
-			{{ card.archived ? t('deck', 'Unarchive card') : t('deck', 'Archive card') }}
+			{{ card.archived ? t('task_deck', 'Unarchive card') : t('task_deck', 'Archive card') }}
 		</NcActionButton>
 		<NcActionButton v-if="canEdit"
 			icon="icon-delete"
 			:close-after-click="true"
 			@click="deleteCard()">
-			{{ t('deck', 'Delete card') }}
+			{{ t('task_deck', 'Delete card') }}
 		</NcActionButton>
 	</div>
 </template>
@@ -129,7 +129,7 @@ export default {
 				name: this.card.title,
 				boardname: this.boardById(this.boardId)?.title,
 				stackname: this.stackById(this.card.stackId)?.title,
-				link: window.location.protocol + '//' + window.location.host + generateUrl('/apps/deck/') + `card/${this.card.id}`,
+				link: window.location.protocol + '//' + window.location.host + generateUrl('/apps/task_deck/') + `card/${this.card.id}`,
 			}
 		},
 	},
@@ -150,7 +150,7 @@ export default {
 		deleteCard() {
 			this.$store.dispatch('deleteCard', this.card)
 			const undoCard = { ...this.card, deletedAt: 0 }
-			showUndo(t('deck', 'Card deleted'), () => this.$store.dispatch('cardUndoDelete', undoCard))
+			showUndo(t('task_deck', 'Card deleted'), () => this.$store.dispatch('cardUndoDelete', undoCard))
 			if (this.$router.currentRoute.name === 'card') {
 				this.$router.push({ name: 'board' })
 			}
@@ -180,7 +180,7 @@ export default {
 			})
 		},
 		openCardMoveDialog() {
-			emit('deck:card:show-move-dialog', this.card)
+			emit('task_deck:card:show-move-dialog', this.card)
 		},
 	},
 }

@@ -37,7 +37,7 @@ export default {
 	},
 	computed: {
 		cardLink() {
-			return generateUrl('/apps/deck') + `#/board/${this.card.boardId}/card/${this.card.id}`
+			return generateUrl('/apps/task_deck') + `#/board/${this.card.boardId}/card/${this.card.id}`
 		},
 	},
 }

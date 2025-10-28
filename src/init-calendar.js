@@ -9,11 +9,11 @@ import { generateUrl } from '@nextcloud/router'
 import './shared-init.js'
 
 subscribe('calendar:handle-todo-click', ({ calendarId, taskId }) => {
-	const deckAppPrefix = 'app-generated--deck--board-'
-	if (calendarId.startsWith(deckAppPrefix)) {
-		const board = calendarId.slice(deckAppPrefix.length)
+	const task_deckAppPrefix = 'app-generated--task_deck--board-'
+	if (calendarId.startsWith(task_deckAppPrefix)) {
+		const board = calendarId.slice(task_deckAppPrefix.length)
 		const card = taskId.slice('card-'.length).replace('.ics', '')
-		console.debug('[deck] Clicked task matches deck calendar pattern')
-		window.location = generateUrl(`apps/deck/#/board/${board}/card/${card}`)
+		console.debug('[task_deck] Clicked task matches task_deck calendar pattern')
+		window.location = generateUrl(`apps/task_deck/#/board/${board}/card/${card}`)
 	}
 })

@@ -31,7 +31,7 @@ class AttachmentTest extends \Test\TestCase {
 		$attachment->setCardId(123);
 		$attachment->setData('blob');
 		$attachment->setCreatedBy('admin');
-		$attachment->setType('deck_file');
+		$attachment->setType('task_deck_file');
 		return $attachment;
 	}
 	public function testJsonSerialize() {
@@ -41,7 +41,7 @@ class AttachmentTest extends \Test\TestCase {
 			'cardId' => 123,
 			'lastModified' => 0,
 			'data' => 'blob',
-			'type' => 'deck_file',
+			'type' => 'task_deck_file',
 			'createdAt' => 0,
 			'createdBy' => 'admin',
 			'deletedAt' => 0,

@@ -25,7 +25,7 @@ class CalendarToggle extends Command {
 
 	protected function configure() {
 		$this
-			->setName('deck:calendar-toggle')
+			->setName('task_deck:calendar-toggle')
 			->setDescription('Enable or disable Deck calendar/tasks integration for all existing users. Users can still change their own setting afterwards. Only affects users that already exist at the time of execution.')
 			->addOption(
 				'on',
@@ -57,7 +57,7 @@ class CalendarToggle extends Command {
 		$count = 0;
 		foreach ($users as $user) {
 			$uid = $user->getUID();
-			$this->config->setUserValue($uid, 'deck', 'calendar', $value);
+			$this->config->setUserValue($uid, 'task_deck', 'calendar', $value);
 			$output->writeln("Set calendar integration to '" . ($enable ? 'on' : 'off') . "' for user: $uid");
 			$count++;
 		}

@@ -66,14 +66,14 @@ class CardReferenceProviderTest extends TestCase {
 	public static function dataUrl(): array {
 		return [
 			['https://nextcloud.com', null],
-			['https://localhost/apps/deck/#!/board/2/card/11', 11],
-			['https://localhost/index.php/apps/deck/#!/board/2/card/11', 11],
-			['https://localhost/apps/deck/#/board/2/card/11', 11],
-			['https://localhost/index.php/apps/deck/#/board/2/card/11', 11],
-			['https://localhost/apps/deck/board/2/card/11', 11],
-			['https://localhost/index.php/apps/deck/board/2/card/11', 11],
-			['https://localhost/apps/deck/card/11', 11],
-			['https://localhost/index.php/apps/deck/card/11', 11],
+			['https://localhost/apps/task_deck/#!/board/2/card/11', 11],
+			['https://localhost/index.php/apps/task_deck/#!/board/2/card/11', 11],
+			['https://localhost/apps/task_deck/#/board/2/card/11', 11],
+			['https://localhost/index.php/apps/task_deck/#/board/2/card/11', 11],
+			['https://localhost/apps/task_deck/board/2/card/11', 11],
+			['https://localhost/index.php/apps/task_deck/board/2/card/11', 11],
+			['https://localhost/apps/task_deck/card/11', 11],
+			['https://localhost/index.php/apps/task_deck/card/11', 11],
 		];
 	}
 

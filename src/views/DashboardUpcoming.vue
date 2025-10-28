@@ -6,9 +6,9 @@
 <template>
 	<div>
 		<NcDashboardWidget :items="cards"
-			empty-content-icon="icon-deck"
-			:empty-content-message="t('deck', 'No upcoming cards')"
-			:show-more-text="t('deck', 'upcoming cards')"
+			empty-content-icon="icon-task_deck"
+			:empty-content-message="t('task_deck', 'No upcoming cards')"
+			:show-more-text="t('task_deck', 'upcoming cards')"
 			:loading="loading"
 			@hide="() => {}"
 			@markDone="() => {}">
@@ -21,7 +21,7 @@
 				<template #icon>
 					<PlusIcon :size="20" />
 				</template>
-				{{ t('deck', 'New card') }}
+				{{ t('task_deck', 'New card') }}
 			</NcButton>
 			<NcModal v-if="showAddCardModal" class="card-selector" @close="toggleAddCardModel">
 				<CreateNewCardCustomPicker show-created-notice @cancel="toggleAddCardModel" />
@@ -70,7 +70,7 @@ export default {
 			return list.slice(0, 5)
 		},
 		showMoreUrl() {
-			return this.cards.length > 7 ? generateUrl('/apps/deck') : null
+			return this.cards.length > 7 ? generateUrl('/apps/task_deck') : null
 		},
 	},
 	beforeMount() {
@@ -95,7 +95,7 @@ export default {
 		margin-top: 10px;
 	}
 
-	#deck-widget-empty-content {
+	#task_deck-widget-empty-content {
 		text-align: center;
 		margin-top: 5vh;
 	}

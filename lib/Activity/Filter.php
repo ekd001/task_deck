@@ -27,7 +27,7 @@ class Filter implements \OCP\Activity\IFilter {
 	 * @since 11.0.0
 	 */
 	public function getIdentifier(): string {
-		return 'deck';
+		return 'task_deck';
 	}
 
 	/**
@@ -53,7 +53,7 @@ class Filter implements \OCP\Activity\IFilter {
 	 * @since 11.0.0
 	 */
 	public function getIcon(): string {
-		return $this->urlGenerator->imagePath('deck', 'deck-dark.svg');
+		return $this->urlGenerator->imagePath('task_deck', 'task_deck-dark.svg');
 	}
 
 	/**
@@ -62,7 +62,7 @@ class Filter implements \OCP\Activity\IFilter {
 	 * @since 11.0.0
 	 */
 	public function filterTypes(array $types): array {
-		return array_merge($types, ['deck_comment']);
+		return array_merge($types, ['task_deck_comment']);
 	}
 
 	/**
@@ -70,6 +70,6 @@ class Filter implements \OCP\Activity\IFilter {
 	 * @since 11.0.0
 	 */
 	public function allowedApps(): array {
-		return ['deck'];
+		return ['task_deck'];
 	}
 }

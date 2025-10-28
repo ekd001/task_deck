@@ -29,7 +29,7 @@ class Version1011Date20230901010840 extends SimpleMigrationStep {
 		/** @var ISchemaWrapper $schema */
 		$schema = $schemaClosure();
 
-		$table = $schema->getTable('deck_cards');
+		$table = $schema->getTable('task_deck_cards');
 		if (!$table->hasColumn('done')) {
 			$table->addColumn('done', Types::DATETIME, [
 				'default' => null,

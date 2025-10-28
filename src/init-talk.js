@@ -22,8 +22,8 @@ window.addEventListener('DOMContentLoaded', () => {
 	}
 
 	window.OCA.Talk.registerMessageAction({
-		label: t('deck', 'Create a card'),
-		icon: 'icon-deck',
+		label: t('task_deck', 'Create a card'),
+		icon: 'icon-task_deck',
 		async callback({ message: { message, messageParameters, actorDisplayName }, metadata: { name: conversationName, token: conversationToken } }) {
 			const parsedMessage = message.replace(/{[a-z0-9-_]+}/gi, function(parameter) {
 				const parameterName = parameter.substr(1, parameter.length - 2)
@@ -51,7 +51,7 @@ window.addEventListener('DOMContentLoaded', () => {
 					props: {
 						title: shortenedMessage,
 						description: parsedMessage + '\n\n' + '['
-							+ t('deck', 'Message from {author} in {conversationName}', {
+							+ t('task_deck', 'Message from {author} in {conversationName}', {
 								author: actorDisplayName,
 								conversationName,
 							})

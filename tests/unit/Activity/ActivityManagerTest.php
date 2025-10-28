@@ -95,7 +95,7 @@ class ActivityManagerTest extends TestCase {
 				return $s;
 			}));
 		$this->l10nFactory->method('get')
-			->with('deck', 'cz')
+			->with('task_deck', 'cz')
 			->willReturn($this->l10n);
 
 		foreach ($managerClass->getConstants() as $constant => $value) {

@@ -9,7 +9,7 @@ import { generateOcsUrl, generateUrl } from '@nextcloud/router'
 export class CardApi {
 
 	url(url) {
-		url = `/apps/deck${url}`
+		url = `/apps/task_deck${url}`
 		return generateUrl(url)
 	}
 
@@ -29,7 +29,7 @@ export class CardApi {
 	}
 
 	cloneCard(cardId, targetStackId) {
-		return axios.post(generateOcsUrl(`apps/deck/api/v1.0/cards/${cardId}/clone`), {
+		return axios.post(generateOcsUrl(`apps/task_deck/api/v1.0/cards/${cardId}/clone`), {
 			targetStackId,
 		})
 			.then(

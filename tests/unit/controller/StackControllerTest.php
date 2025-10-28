@@ -49,7 +49,7 @@ class StackControllerTest extends \Test\TestCase {
 			->disableOriginalConstructor()
 			->getMock();
 		$this->controller = new StackController(
-			'deck',
+			'task_deck',
 			$this->request,
 			$this->stackService,
 			$this->userId

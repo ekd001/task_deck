@@ -40,7 +40,7 @@ const getAsyncImports = async () => {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-	OCA.Dashboard.register('deck', async (el) => {
+	OCA.Dashboard.register('task_deck', async (el) => {
 		const { Vue, store } = await getAsyncImports()
 		const { default: DashboardUpcoming } = await import('./views/DashboardUpcoming.vue')
 
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		return vm
 	})
 
-	OCA.Dashboard.register('deckToday', async (el) => {
+	OCA.Dashboard.register('task_deckToday', async (el) => {
 		const { Vue, store } = await getAsyncImports()
 		const { default: DashboardToday } = await import('./views/DashboardToday.vue')
 		const View = Vue.extend(DashboardToday)
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		return vm
 	})
 
-	OCA.Dashboard.register('deckTomorrow', async (el) => {
+	OCA.Dashboard.register('task_deckTomorrow', async (el) => {
 		const { Vue, store } = await getAsyncImports()
 		const { default: DashboardTomorrow } = await import('./views/DashboardTomorrow.vue')
 		const View = Vue.extend(DashboardTomorrow)

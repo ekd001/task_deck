@@ -43,7 +43,7 @@ class SettingTest extends TestCase {
 	}
 
 	public function testGetIdentifier() {
-		$this->assertEquals('deck', $this->setting->getIdentifier());
+		$this->assertEquals('task_deck', $this->setting->getIdentifier());
 	}
 
 	public function testGetName() {

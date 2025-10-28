@@ -32,7 +32,7 @@ class CommentEventListener implements IEventListener {
 			return;
 		}
 
-		if ($event->getComment()->getObjectType() !== 'deckCard') {
+		if ($event->getComment()->getObjectType() !== 'task_deckCard') {
 			return;
 		}
 

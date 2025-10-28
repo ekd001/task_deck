@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "deck",
+    "task_deck",
     {
     "You have created a new board {board}" : "יצרת לוח חדש {board}",
     "{user} has created a new board {board}" : "נוצר לוח חדש {board} על ידי {user}",
@@ -80,7 +80,7 @@ OC.L10N.register(
     "Upcoming cards" : "כרטיסים עתידיים",
     "Load more" : "לטעון עוד",
     "The card \"%s\" on \"%s\" has been assigned to you by %s." : "הכרטיס \"%s\" שב־„%s” הוקצה אליך על ידי %s.",
-    "{user} has assigned the card {deck-card} on {deck-board} to you." : "{user} has assigned the card {deck-card} on {deck-board} to you.",
+    "{user} has assigned the card {task_deck-card} on {task_deck-board} to you." : "{user} has assigned the card {task_deck-card} on {task_deck-board} to you.",
     "The card \"%s\" on \"%s\" has reached its due date." : "הכרטיס „%s” שתחת „%s” הגיע למועד התפוגה שלו.",
     "%s has mentioned you in a comment on \"%s\"." : "אוזכרת על ידי %s בתגובה על „%s”.",
     "The board \"%s\" has been shared with you by %s." : "הלוח „%s” שותף אתך על ידי %s.",

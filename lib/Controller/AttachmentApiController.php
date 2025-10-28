@@ -31,7 +31,7 @@ class AttachmentApiController extends ApiController {
 		$attachment = $this->attachmentService->findAll($this->request->getParam('cardId'), true);
 		if ($apiVersion === '1.0') {
 			$attachment = array_filter($attachment, function ($attachment) {
-				return $attachment->getType() === 'deck_file';
+				return $attachment->getType() === 'task_deck_file';
 			});
 		}
 		return new DataResponse($attachment, HTTP::STATUS_OK);
@@ -43,7 +43,7 @@ class AttachmentApiController extends ApiController {
 	 * @NoCSRFRequired
 	 *
 	 */
-	public function display($cardId, $attachmentId, $type = 'deck_file') {
+	public function display($cardId, $attachmentId, $type = 'task_deck_file') {
 		return $this->attachmentService->display($cardId, $attachmentId, $type);
 	}
 
@@ -64,7 +64,7 @@ class AttachmentApiController extends ApiController {
 	 * @NoCSRFRequired
 	 *
 	 */
-	public function update($cardId, $attachmentId, $data, $type = 'deck_file') {
+	public function update($cardId, $attachmentId, $data, $type = 'task_deck_file') {
 		$attachment = $this->attachmentService->update($cardId, $attachmentId, $data, $type);
 		return new DataResponse($attachment, HTTP::STATUS_OK);
 	}
@@ -75,7 +75,7 @@ class AttachmentApiController extends ApiController {
 	 * @NoCSRFRequired
 	 *
 	 */
-	public function delete($cardId, $attachmentId, $type = 'deck_file') {
+	public function delete($cardId, $attachmentId, $type = 'task_deck_file') {
 		$attachment = $this->attachmentService->delete($cardId, $attachmentId, $type);
 		return new DataResponse($attachment, HTTP::STATUS_OK);
 	}
@@ -86,7 +86,7 @@ class AttachmentApiController extends ApiController {
 	 * @NoCSRFRequired
 	 *
 	 */
-	public function restore($cardId, $attachmentId, $type = 'deck_file') {
+	public function restore($cardId, $attachmentId, $type = 'task_deck_file') {
 		$attachment = $this->attachmentService->restore($cardId, $attachmentId, $type);
 		return new DataResponse($attachment, HTTP::STATUS_OK);
 	}

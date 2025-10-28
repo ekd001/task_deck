@@ -3,32 +3,32 @@
   - SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <template>
-	<NcDialog :name="t('deck', 'Export {boardTitle}', {boardTitle: boardTitle})" @update:open="close">
+	<NcDialog :name="t('task_deck', 'Export {boardTitle}', {boardTitle: boardTitle})" @update:open="close">
 		<div class="modal__content">
 			<NcCheckboxRadioSwitch :checked.sync="exportFormat"
 				value="json"
 				type="radio"
 				name="board_export_format">
-				{{ t('deck', 'Export as JSON') }}
+				{{ t('task_deck', 'Export as JSON') }}
 			</NcCheckboxRadioSwitch>
 			<NcCheckboxRadioSwitch :checked.sync="exportFormat"
 				value="csv"
 				type="radio"
 				name="board_export_format">
-				{{ t('deck', 'Export as CSV') }}
+				{{ t('task_deck', 'Export as CSV') }}
 			</NcCheckboxRadioSwitch>
 
 			<p class="note">
-				{{ t('deck', 'Note: Only the JSON format is supported for importing back into the Deck app.') }}
+				{{ t('task_deck', 'Note: Only the JSON format is supported for importing back into the Deck app.') }}
 			</p>
 		</div>
 
 		<template #actions>
 			<NcButton @click="close">
-				{{ t('deck', 'Cancel') }}
+				{{ t('task_deck', 'Cancel') }}
 			</NcButton>
 			<NcButton type="primary" @click="exportBoard">
-				{{ t('deck', 'Export') }}
+				{{ t('task_deck', 'Export') }}
 			</NcButton>
 		</template>
 	</NcDialog>

@@ -21,7 +21,7 @@
 				</div>
 
 				<div v-if="card.description && checkListCount > 0" class="icon-badge">
-					<CheckmarkIcon :size="16" :title="t('deck', 'Todo items')" />
+					<CheckmarkIcon :size="16" :title="t('task_deck', 'Todo items')" />
 					<span>{{ checkListCheckedCount }}/{{ checkListCount }}</span>
 				</div>
 
@@ -80,7 +80,7 @@ export default {
 		},
 		commentsHint() {
 			if (this.card.commentsUnread > 0) {
-				return t('deck', '{count} comments, {unread} unread', {
+				return t('task_deck', '{count} comments, {unread} unread', {
 					count: this.card.commentsCount,
 					unread: this.card.commentsUnread,
 				})

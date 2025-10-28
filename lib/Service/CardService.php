@@ -75,9 +75,9 @@ class CardService {
 			$card->setAttachmentCount($this->attachmentService->count($cardId));
 
 			// TODO We should find a better way just to get the comment count so we can save 1-3 queries per card here
-			$countComments = $this->commentsManager->getNumberOfCommentsForObject('deckCard', (string)$card->getId());
-			$lastRead = $countComments > 0 ? $this->commentsManager->getReadMark('deckCard', (string)$card->getId(), $user) : null;
-			$countUnreadComments = $lastRead ? $this->commentsManager->getNumberOfCommentsForObject('deckCard', (string)$card->getId(), $lastRead) : 0;
+			$countComments = $this->commentsManager->getNumberOfCommentsForObject('task_deckCard', (string)$card->getId());
+			$lastRead = $countComments > 0 ? $this->commentsManager->getReadMark('task_deckCard', (string)$card->getId(), $user) : null;
+			$countUnreadComments = $lastRead ? $this->commentsManager->getNumberOfCommentsForObject('task_deckCard', (string)$card->getId(), $lastRead) : 0;
 			$card->setCommentsUnread($countUnreadComments);
 			$card->setCommentsCount($countComments);
 
@@ -144,7 +144,7 @@ class CardService {
 		$attachments = $this->attachmentService->findAll($cardId, true);
 		if ($this->request->getParam('apiVersion') === '1.0') {
 			$attachments = array_filter($attachments, function ($attachment) {
-				return $attachment->getType() === 'deck_file';
+				return $attachment->getType() === 'task_deck_file';
 			});
 		}
 		$card->setAttachments($attachments);
@@ -665,10 +665,10 @@ class CardService {
 	public function getCardUrl(int $cardId): string {
 		$boardId = $this->cardMapper->findBoardId($cardId);
 
-		return $this->urlGenerator->linkToRouteAbsolute('deck.page.indexCard', ['boardId' => $boardId, 'cardId' => $cardId]);
+		return $this->urlGenerator->linkToRouteAbsolute('task_deck.page.indexCard', ['boardId' => $boardId, 'cardId' => $cardId]);
 	}
 
 	public function getRedirectUrlForCard(int $cardId): string {
-		return $this->urlGenerator->linkToRouteAbsolute('deck.page.redirectToCard', ['cardId' => $cardId]);
+		return $this->urlGenerator->linkToRouteAbsolute('task_deck.page.redirectToCard', ['cardId' => $cardId]);
 	}
 }

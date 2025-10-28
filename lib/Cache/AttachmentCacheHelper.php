@@ -18,7 +18,7 @@ class AttachmentCacheHelper {
 	private $cache;
 
 	public function __construct(ICacheFactory $cacheFactory) {
-		$this->cache = $cacheFactory->createDistributed('deck-attachments');
+		$this->cache = $cacheFactory->createDistributed('task_deck-attachments');
 	}
 
 	public function getAttachmentCount(int $cardId): ?int {

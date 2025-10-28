@@ -6,8 +6,8 @@
 <template>
 	<NcModal @close="close">
 		<div id="modal-inner" :class="{ 'icon-loading': loading }">
-			<h1>{{ t('deck', 'Select the board to link to a project') }}</h1>
-			<input v-model="filter" type="text" :placeholder="t('deck', 'Search by board title')">
+			<h1>{{ t('task_deck', 'Select the board to link to a project') }}</h1>
+			<input v-model="filter" type="text" :placeholder="t('task_deck', 'Search by board title')">
 			<ul v-if="!loading">
 				<li v-for="board in availableBoards"
 					:key="board.id"
@@ -18,7 +18,7 @@
 				</li>
 			</ul>
 			<button v-if="!loading" class="primary" @click="select">
-				{{ t('deck', 'Select board') }}
+				{{ t('task_deck', 'Select board') }}
 			</button>
 		</div>
 	</NcModal>
@@ -57,7 +57,7 @@ export default {
 	},
 	methods: {
 		fetchBoards() {
-			axios.get(generateUrl('/apps/deck/boards')).then((response) => {
+			axios.get(generateUrl('/apps/task_deck/boards')).then((response) => {
 				this.boards = response.data
 				this.loading = false
 			})

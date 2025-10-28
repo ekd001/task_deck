@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "deck",
+    "task_deck",
     {
     "You have created a new board {board}" : "Vi kreis novan tabulon {board}",
     "{user} has created a new board {board}" : "{user} kreis novan tabulon {board}",

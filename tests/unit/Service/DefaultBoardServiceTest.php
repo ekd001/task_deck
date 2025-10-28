@@ -87,7 +87,7 @@ class DefaultBoardServiceTest extends TestCase {
 	}
 
 	public function testCheckFirstRunCaseTrue() {
-		$appName = 'deck';
+		$appName = 'task_deck';
 		$userBoards = [];
 
 		$this->config->expects($this->once())
@@ -102,7 +102,7 @@ class DefaultBoardServiceTest extends TestCase {
 	}
 
 	public function testCheckFirstRunCaseFalse() {
-		$appName = 'deck';
+		$appName = 'task_deck';
 		$board = new Board();
 		$board->setTitle('Personal');
 		$board->setOwner($this->userId);

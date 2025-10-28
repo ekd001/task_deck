@@ -5,4 +5,4 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-script('deck', 'deck-main');
+script('task_deck', 'task_deck-main');

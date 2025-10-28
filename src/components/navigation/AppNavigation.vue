@@ -6,7 +6,7 @@
 <template>
 	<NcAppNavigation :class="{'icon-loading': loading}">
 		<template #list>
-			<NcAppNavigationItem :name="t('deck', 'Upcoming cards')"
+			<NcAppNavigationItem :name="t('task_deck', 'Upcoming cards')"
 				:exact="true"
 				to="/">
 				<template #icon>
@@ -14,29 +14,29 @@
 					<CalendarOutlineIcon v-else :size="20" />
 				</template>
 			</NcAppNavigationItem>
-			<AppNavigationBoardCategory id="deck-navigation-all"
+			<AppNavigationBoardCategory id="task_deck-navigation-all"
 				to="/board"
-				:text="t('deck', 'All boards')"
+				:text="t('task_deck', 'All boards')"
 				:boards="noneArchivedBoards"
 				:open-on-add-boards="true"
 				:default-open="true"
-				icon="icon-deck">
+				icon="icon-task_deck">
 				<template #icon>
 					<DeckIcon :size="16" />
 				</template>
 			</AppNavigationBoardCategory>
-			<AppNavigationBoardCategory id="deck-navigation-archived"
+			<AppNavigationBoardCategory id="task_deck-navigation-archived"
 				to="/board/archived"
-				:text="t('deck', 'Archived boards')"
+				:text="t('task_deck', 'Archived boards')"
 				:boards="archivedBoards">
 				<template #icon>
 					<ArchiveIcon v-if="$route.path === '/board/archived'" :size="20" decorative />
 					<ArchiveOutlineIcon v-else :size="20" decorative />
 				</template>
 			</AppNavigationBoardCategory>
-			<AppNavigationBoardCategory id="deck-navigation-shared"
+			<AppNavigationBoardCategory id="task_deck-navigation-shared"
 				to="/board/shared"
-				:text="t('deck', 'Shared with you')"
+				:text="t('task_deck', 'Shared with you')"
 				:boards="sharedBoards"
 				icon="icon-shared">
 				<template #icon>
@@ -47,9 +47,9 @@
 			<AppNavigationImportBoard v-if="canCreate" />
 		</template>
 		<template #footer>
-			<NcAppNavigationSettings :name="t('deck', 'Deck settings')">
+			<NcAppNavigationSettings :name="t('task_deck', 'Deck settings')">
 				<NcButton @click="showHelp = true">
-					{{ t('deck', 'Keyboard shortcuts') }}
+					{{ t('task_deck', 'Keyboard shortcuts') }}
 				</NcButton>
 				<HelpModal v-if="showHelp" @close="showHelp=false" />
 				<div>
@@ -59,7 +59,7 @@
 							type="checkbox"
 							class="checkbox">
 						<label for="toggle-modal">
-							{{ t('deck', 'Use bigger card view') }}
+							{{ t('task_deck', 'Use bigger card view') }}
 						</label>
 					</div>
 
@@ -69,7 +69,7 @@
 							type="checkbox"
 							class="checkbox">
 						<label for="toggle-idbadge">
-							{{ t('deck', 'Show card ID badge') }}
+							{{ t('task_deck', 'Show card ID badge') }}
 						</label>
 					</div>
 
@@ -79,7 +79,7 @@
 							type="checkbox"
 							class="checkbox">
 						<label for="toggle-calendar">
-							{{ t('deck', 'Show boards in calendar/tasks') }}
+							{{ t('task_deck', 'Show boards in calendar/tasks') }}
 						</label>
 					</div>
 
@@ -90,12 +90,12 @@
 						:options="groups"
 						:multiple="true"
 						:disabled="groupLimitDisabled"
-						:input-label="t('deck', 'Limit board creation to some groups')"
+						:input-label="t('task_deck', 'Limit board creation to some groups')"
 						label="displayname"
 						track-by="id"
 						@input="updateConfig" />
 					<p v-if="isAdmin">
-						{{ t('deck', 'Users outside of those groups will not be able to create their own boards, but will still be able to work on boards that have been shared with them.') }}
+						{{ t('task_deck', 'Users outside of those groups will not be able to create their own boards, but will still be able to work on boards that have been shared with them.') }}
 					</p>
 				</div>
 			</NcAppNavigationSettings>
@@ -123,7 +123,7 @@ import HelpModal from './../modals/HelpModal.vue'
 import { subscribe } from '@nextcloud/event-bus'
 import AppNavigationImportBoard from './AppNavigationImportBoard.vue'
 
-const canCreateState = loadState('deck', 'canCreate')
+const canCreateState = loadState('task_deck', 'canCreate')
 
 export default {
 	name: 'AppNavigation',
@@ -198,7 +198,7 @@ export default {
 		},
 	},
 	mounted() {
-		subscribe('deck:global:toggle-help-dialog', () => {
+		subscribe('task_deck:global:toggle-help-dialog', () => {
 			this.showHelp = !this.showHelp
 		})
 	},

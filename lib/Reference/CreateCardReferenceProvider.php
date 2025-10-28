@@ -26,14 +26,14 @@ class CreateCardReferenceProvider extends ADiscoverableReferenceProvider {
 	 * @inheritDoc
 	 */
 	public function getId(): string {
-		return 'create-new-deck-card';
+		return 'create-new-task_deck-card';
 	}
 
 	/**
 	 * @inheritDoc
 	 */
 	public function getTitle(): string {
-		return $this->l10n->t('Create a new deck card');
+		return $this->l10n->t('Create a new task_deck card');
 	}
 
 	/**
@@ -48,7 +48,7 @@ class CreateCardReferenceProvider extends ADiscoverableReferenceProvider {
 	 */
 	public function getIconUrl(): string {
 		return $this->urlGenerator->getAbsoluteURL(
-			$this->urlGenerator->imagePath(Application::APP_ID, 'deck-dark.svg')
+			$this->urlGenerator->imagePath(Application::APP_ID, 'task_deck-dark.svg')
 		);
 	}
 

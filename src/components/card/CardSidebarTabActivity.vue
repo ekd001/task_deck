@@ -8,8 +8,8 @@
 		:key="card.id"
 		filter="filter"
 		:object-id="card.id"
-		object-type="deck_card"
-		type="deck" />
+		object-type="task_deck_card"
+		type="task_deck" />
 </template>
 
 <script>

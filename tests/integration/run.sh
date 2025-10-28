@@ -13,7 +13,7 @@ HIDE_OC_LOGS=$2
 INSTALLED=$($OCC status | grep installed: | cut -d " " -f 5)
 
 if [ "$INSTALLED" == "true" ]; then
-    $OCC app:enable deck
+    $OCC app:enable task_deck
 else
 	echo "Nextcloud instance needs to be installed" >&2
 	exit 1

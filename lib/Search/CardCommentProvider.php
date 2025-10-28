@@ -33,7 +33,7 @@ class CardCommentProvider implements IProvider {
 	}
 
 	public function getId(): string {
-		return 'search-deck-comment';
+		return 'search-task_deck-comment';
 	}
 
 	public function getName(): string {
@@ -58,9 +58,9 @@ class CardCommentProvider implements IProvider {
 	}
 
 	public function getOrder(string $route, array $routeParameters): int {
-		// Negative value to force showing deck providers on first position if the app is opened
+		// Negative value to force showing task_deck providers on first position if the app is opened
 		// This provider always has an order 1 higher than the default DeckProvider
-		if ($route === 'deck.Page.index') {
+		if ($route === 'task_deck.Page.index') {
 			return -4;
 		}
 		return 11;

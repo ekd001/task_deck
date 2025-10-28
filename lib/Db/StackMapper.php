@@ -27,10 +27,10 @@ class StackMapper extends DeckMapper implements IPermissionMapper {
 		CardMapper $cardMapper,
 		ICacheFactory $cacheFactory,
 	) {
-		parent::__construct($db, 'deck_stacks', Stack::class);
+		parent::__construct($db, 'task_deck_stacks', Stack::class);
 		$this->cardMapper = $cardMapper;
 		$this->stackCache = new CappedMemoryCache();
-		$this->cache = $cacheFactory->createDistributed('deck-stackMapper');
+		$this->cache = $cacheFactory->createDistributed('task_deck-stackMapper');
 	}
 
 
@@ -64,7 +64,7 @@ class StackMapper extends DeckMapper implements IPermissionMapper {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('s.*')
 			->from($this->getTableName(), 's')
-			->innerJoin('s', 'deck_cards', 'c', 's.id = c.stack_id')
+			->innerJoin('s', 'task_deck_cards', 'c', 's.id = c.stack_id')
 			->where($qb->expr()->eq('c.id', $qb->createNamedParameter($cardId, IQueryBuilder::PARAM_INT)));
 
 		try {
@@ -136,7 +136,7 @@ class StackMapper extends DeckMapper implements IPermissionMapper {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('s.id')
 			->from($this->getTableName(), 's')
-			->innerJoin('s', 'deck_boards', 'b', 'b.id = s.board_id')
+			->innerJoin('s', 'task_deck_boards', 'b', 'b.id = s.board_id')
 			->where($qb->expr()->eq('s.id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('owner', $qb->createNamedParameter($userId, IQueryBuilder::PARAM_STR)));
 

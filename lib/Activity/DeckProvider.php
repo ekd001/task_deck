@@ -60,7 +60,7 @@ class DeckProvider implements IProvider {
 	 * @since 11.0.0
 	 */
 	public function parse($language, IEvent $event, ?IEvent $previousEvent = null): IEvent {
-		if ($event->getApp() !== 'deck') {
+		if ($event->getApp() !== 'task_deck') {
 			throw new \InvalidArgumentException();
 		}
 
@@ -111,10 +111,10 @@ class DeckProvider implements IProvider {
 				'type' => 'highlight',
 				'id' => (string)$event->getObjectId(),
 				'name' => $event->getObjectName(),
-				'link' => $this->deckUrl('/board/' . $event->getObjectId()),
+				'link' => $this->task_deckUrl('/board/' . $event->getObjectId()),
 			];
 			$params['board'] = $board;
-			$event->setLink($this->deckUrl('/board/' . $event->getObjectId()));
+			$event->setLink($this->task_deckUrl('/board/' . $event->getObjectId()));
 		}
 
 		if (isset($subjectParams['card']) && $event->getObjectType() === ActivityManager::DECK_OBJECT_CARD) {
@@ -181,7 +181,7 @@ class DeckProvider implements IProvider {
 	}
 
 	private function getIcon(IEvent $event) {
-		$event->setIcon($this->urlGenerator->getAbsoluteURL($this->urlGenerator->imagePath('deck', 'deck-dark.svg')));
+		$event->setIcon($this->urlGenerator->getAbsoluteURL($this->urlGenerator->imagePath('task_deck', 'task_deck-dark.svg')));
 		if (str_contains($event->getSubject(), '_update')) {
 			$event->setIcon($this->urlGenerator->getAbsoluteURL($this->urlGenerator->imagePath('files', 'change.svg')));
 		}
@@ -192,7 +192,7 @@ class DeckProvider implements IProvider {
 			$event->setIcon($this->urlGenerator->getAbsoluteURL($this->urlGenerator->imagePath('files', 'delete-color.svg')));
 		}
 		if (str_contains($event->getSubject(), 'archive')) {
-			$event->setIcon($this->urlGenerator->getAbsoluteURL($this->urlGenerator->imagePath('deck', 'archive.svg')));
+			$event->setIcon($this->urlGenerator->getAbsoluteURL($this->urlGenerator->imagePath('task_deck', 'archive.svg')));
 		}
 		if (str_contains($event->getSubject(), '_restore')) {
 			$event->setIcon($this->urlGenerator->getAbsoluteURL($this->urlGenerator->imagePath('core', 'actions/history.svg')));
@@ -215,7 +215,7 @@ class DeckProvider implements IProvider {
 				'type' => 'highlight',
 				'id' => (string)$subjectParams[$paramName]['id'],
 				'name' => $subjectParams[$paramName]['title'],
-				'link' => $this->deckUrl('/board/' . $subjectParams[$paramName]['id'] . '/'),
+				'link' => $this->task_deckUrl('/board/' . $subjectParams[$paramName]['id'] . '/'),
 			];
 		}
 		return $params;
@@ -237,7 +237,7 @@ class DeckProvider implements IProvider {
 				'type' => 'highlight',
 				'id' => (string)$subjectParams[$paramName]['id'],
 				'name' => $subjectParams[$paramName]['data'],
-				'link' => $this->urlGenerator->linkToRoute('deck.attachment.display', ['cardId' => $subjectParams['card']['id'], 'attachmentId' => $subjectParams['attachment']['id']]),
+				'link' => $this->urlGenerator->linkToRoute('task_deck.attachment.display', ['cardId' => $subjectParams['card']['id'], 'attachmentId' => $subjectParams['attachment']['id']]),
 			];
 		}
 		return $params;
@@ -307,7 +307,7 @@ class DeckProvider implements IProvider {
 		if (array_key_exists('after', $subjectParams) && $event->getSubject() === ActivityManager::SUBJECT_CARD_UPDATE_DUEDATE) {
 			$userLanguage = $this->config->getUserValue($event->getAuthor(), 'core', 'lang', $this->l10nFactory->findLanguage());
 			$userLocale = $this->config->getUserValue($event->getAuthor(), 'core', 'locale', $this->l10nFactory->findLocale());
-			$l10n = $this->l10nFactory->get('deck', $userLanguage, $userLocale);
+			$l10n = $this->l10nFactory->get('task_deck', $userLanguage, $userLocale);
 			if (is_array($subjectParams['after'])) {
 				// Unluckily there was a time when we stored jsonSerialized date objects in the database
 				// Broken in 1.8.0 and fixed again in 1.8.1
@@ -364,7 +364,7 @@ class DeckProvider implements IProvider {
 		return $params;
 	}
 
-	public function deckUrl($endpoint) {
-		return $this->urlGenerator->linkToRouteAbsolute('deck.page.index') . trim($endpoint, '/');
+	public function task_deckUrl($endpoint) {
+		return $this->urlGenerator->linkToRouteAbsolute('task_deck.page.index') . trim($endpoint, '/');
 	}
 }

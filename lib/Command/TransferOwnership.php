@@ -34,8 +34,8 @@ final class TransferOwnership extends Command {
 
 	protected function configure() {
 		$this
-			->setName('deck:transfer-ownership')
-			->setDescription('Change owner of deck boards')
+			->setName('task_deck:transfer-ownership')
+			->setDescription('Change owner of task_deck boards')
 			->addArgument(
 				'owner',
 				InputArgument::REQUIRED,

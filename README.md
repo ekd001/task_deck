@@ -4,7 +4,7 @@
 -->
 # TASK DECK
 
-Task Deck est un outil d'organisation de type tableau ou Kanban  basée sur l'application deck qui a pour objectif de transformer la correspondance en tâches actionnables.
+Task Deck est un outil d'organisation de type tableau ou Kanban  basée sur l'application task_deck qui a pour objectif de transformer la correspondance en tâches actionnables.
 
 ## PRÉSENTATION
 Task Deck  vous aide à mieux gérer les communications importantes. Il reçoit les informations des courriers Maarch et la correspondance administrative, puis les transforme en tâches structurées pour simplifier votre travail. C'est un outil performant pour les organisations qui traitent de nombreuses communications.
@@ -41,7 +41,7 @@ Task Deck  vous aide à mieux gérer les communications importantes. Il reçoit 
 #### 1. Préparation de l'Environnement
 ```bash
 # Cloner le repôt
-git clone https://ada.gouv.tg/deklou/deck.git
+git clone https://ada.gouv.tg/deklou/task_deck.git
 
 # Installer les dépendances PHP
 composer install --no-dev
@@ -66,7 +66,7 @@ npm run build
 #### 3. Installation dans Nextcloud
 ```bash
 # Copier l'application dans le dossier custom_apps de Nextcloud
-cp -r deck /chemin/vers/nextcloud/custom_apps/
+cp -r task_deck /chemin/vers/nextcloud/custom_apps/
 
 ```
 

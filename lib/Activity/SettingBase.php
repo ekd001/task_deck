@@ -23,7 +23,7 @@ abstract class SettingBase extends ActivitySettings {
 	}
 
 	public function getGroupIdentifier() {
-		return 'deck';
+		return 'task_deck';
 	}
 
 	public function getGroupName() {
@@ -35,7 +35,7 @@ abstract class SettingBase extends ActivitySettings {
 	 * @since 11.0.0
 	 */
 	public function getIdentifier(): string {
-		return 'deck';
+		return 'task_deck';
 	}
 
 	/**

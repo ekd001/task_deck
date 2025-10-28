@@ -125,7 +125,7 @@ class TrelloJsonService extends ABoardImportService {
 				if (mb_strlen($message, 'UTF-8') > IComment::MAX_MESSAGE_LENGTH) {
 					$attachment = new Attachment();
 					$attachment->setCardId($cardId);
-					$attachment->setType('deck_file');
+					$attachment->setType('task_deck_file');
 					$attachment->setCreatedBy($actor);
 					$attachment->setLastModified(time());
 					$attachment->setCreatedAt(time());
@@ -133,7 +133,7 @@ class TrelloJsonService extends ABoardImportService {
 					$attachment = $this->getImportService()->insertAttachment($attachment, $message);
 
 					$urlToDownloadAttachment = $this->urlGenerator->linkToRouteAbsolute(
-						'deck.attachment.display',
+						'task_deck.attachment.display',
 						[
 							'cardId' => $cardId,
 							'attachmentId' => $attachment->getId()

@@ -48,12 +48,12 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 		$databaseType = 'sqlite3',
 		$database4ByteSupport = true,
 	) {
-		parent::__construct($db, 'deck_cards', Card::class);
+		parent::__construct($db, 'task_deck_cards', Card::class);
 		$this->labelMapper = $labelMapper;
 		$this->userManager = $userManager;
 		$this->groupManager = $groupManager;
 		$this->notificationManager = $notificationManager;
-		$this->cache = $cacheFactory->createDistributed('deck-cardMapper');
+		$this->cache = $cacheFactory->createDistributed('task_deck-cardMapper');
 		$this->databaseType = $databaseType;
 		$this->database4ByteSupport = $database4ByteSupport;
 	}
@@ -94,7 +94,7 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 				// remove pending notifications
 				$notification = $this->notificationManager->createNotification();
 				$notification
-					->setApp('deck')
+					->setApp('task_deck')
 					->setObject('card', $entity->getId());
 				$this->notificationManager->markProcessed($notification);
 			} catch (Exception $e) {
@@ -117,7 +117,7 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	public function find($id, bool $enhance = true): Card {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('*')
-			->from('deck_cards')
+			->from('task_deck_cards')
 			->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))
 			->orderBy('order')
 			->addOrderBy('id');
@@ -134,7 +134,7 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	public function findAll($stackId, $limit = null, $offset = null, $since = -1) {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('*')
-			->from('deck_cards')
+			->from('task_deck_cards')
 			->where($qb->expr()->eq('stack_id', $qb->createNamedParameter($stackId, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('archived', $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL)))
 			->andWhere($qb->expr()->eq('deleted_at', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT)))
@@ -149,8 +149,8 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	public function queryCardsByBoard(int $boardId): IQueryBuilder {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('c.*')
-			->from('deck_cards', 'c')
-			->innerJoin('c', 'deck_stacks', 's', 'c.stack_id = s.id')
+			->from('task_deck_cards', 'c')
+			->innerJoin('c', 'task_deck_stacks', 's', 'c.stack_id = s.id')
 			->where($qb->expr()->eq('s.board_id', $qb->createNamedParameter($boardId, IQueryBuilder::PARAM_INT)));
 		return $qb;
 	}
@@ -158,8 +158,8 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	public function queryCardsByBoards(array $boardIds): IQueryBuilder {
 		$qb = $this->db->getQueryBuilder();
 		$qb->selectDistinct('c.*')
-			->from('deck_cards', 'c')
-			->innerJoin('c', 'deck_stacks', 's', $qb->expr()->eq('s.id', 'c.stack_id'))
+			->from('task_deck_cards', 'c')
+			->innerJoin('c', 'task_deck_stacks', 's', $qb->expr()->eq('s.id', 'c.stack_id'))
 			->andWhere($qb->expr()->in('s.board_id', $qb->createNamedParameter($boardIds, IQueryBuilder::PARAM_INT_ARRAY)));
 		return $qb;
 	}
@@ -167,7 +167,7 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	public function findToDelete($timeLimit, $limit = null) {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('id', 'title', 'owner', 'archived', 'deleted_at', 'last_modified')
-			->from('deck_cards')
+			->from('task_deck_cards')
 			->where($qb->expr()->gt('deleted_at', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->lt('deleted_at', $qb->createNamedParameter($timeLimit, IQueryBuilder::PARAM_INT)))
 			->orderBy('deleted_at')
@@ -188,8 +188,8 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	public function findCalendarEntries($boardId, $limit = null, $offset = null) {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('c.*')
-			->from('deck_cards', 'c')
-			->join('c', 'deck_stacks', 's', 's.id = c.stack_id')
+			->from('task_deck_cards', 'c')
+			->join('c', 'task_deck_stacks', 's', 's.id = c.stack_id')
 			->where($qb->expr()->eq('s.board_id', $qb->createNamedParameter($boardId)))
 			->andWhere($qb->expr()->eq('c.archived', $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL)))
 			->andWhere($qb->expr()->eq('c.deleted_at', $qb->createNamedParameter('0')))
@@ -202,7 +202,7 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	public function findAllArchived($stackId, $limit = null, $offset = null) {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('*')
-			->from('deck_cards')
+			->from('task_deck_cards')
 			->where($qb->expr()->eq('stack_id', $qb->createNamedParameter($stackId, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('archived', $qb->createNamedParameter(true, IQueryBuilder::PARAM_BOOL)))
 			->andWhere($qb->expr()->eq('deleted_at', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT)))
@@ -215,7 +215,7 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	public function findAllByStack($stackId, $limit = null, $offset = null) {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('*')
-			->from('deck_cards')
+			->from('task_deck_cards')
 			->where($qb->expr()->eq('stack_id', $qb->createNamedParameter($stackId, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('archived', $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL)))
 			->setMaxResults($limit)
@@ -228,9 +228,9 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	public function findAllByBoardId(int $boardId, ?int $limit = null, ?int $offset = null): array {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('c.*')
-			->from('deck_cards', 'c')
-			->innerJoin('c', 'deck_stacks', 's', 's.id = c.stack_id')
-			->innerJoin('s', 'deck_boards', 'b', 'b.id = s.board_id')
+			->from('task_deck_cards', 'c')
+			->innerJoin('c', 'task_deck_stacks', 's', 's.id = c.stack_id')
+			->innerJoin('s', 'task_deck_boards', 'b', 'b.id = s.board_id')
 			->where($qb->expr()->eq('board_id', $qb->createNamedParameter($boardId, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('archived', $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL)))
 			->setMaxResults($limit)
@@ -243,9 +243,9 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	public function findAllWithDue(array $boardIds) {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('c.*')
-			->from('deck_cards', 'c')
-			->innerJoin('c', 'deck_stacks', 's', 's.id = c.stack_id')
-			->innerJoin('s', 'deck_boards', 'b', 'b.id = s.board_id')
+			->from('task_deck_cards', 'c')
+			->innerJoin('c', 'task_deck_stacks', 's', 's.id = c.stack_id')
+			->innerJoin('s', 'task_deck_boards', 'b', 'b.id = s.board_id')
 			->where($qb->expr()->in('s.board_id', $qb->createNamedParameter($boardIds, IQueryBuilder::PARAM_INT_ARRAY)))
 			->andWhere($qb->expr()->isNotNull('c.duedate'))
 			->andWhere($qb->expr()->eq('c.archived', $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL)))
@@ -260,10 +260,10 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	public function findToMeOrNotAssignedCards(array $boardIds, string $username) {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('c.*')
-			->from('deck_cards', 'c')
-			->innerJoin('c', 'deck_stacks', 's', 's.id = c.stack_id')
-			->innerJoin('s', 'deck_boards', 'b', 'b.id = s.board_id')
-			->leftJoin('c', 'deck_assigned_users', 'u', 'c.id = u.card_id')
+			->from('task_deck_cards', 'c')
+			->innerJoin('c', 'task_deck_stacks', 's', 's.id = c.stack_id')
+			->innerJoin('s', 'task_deck_boards', 'b', 'b.id = s.board_id')
+			->leftJoin('c', 'task_deck_assigned_users', 'u', 'c.id = u.card_id')
 			->where($qb->expr()->in('s.board_id', $qb->createNamedParameter($boardIds, IQueryBuilder::PARAM_INT_ARRAY)))
 			->andWhere($qb->expr()->orX(
 				$qb->expr()->eq('u.participant', $qb->createNamedParameter($username, IQueryBuilder::PARAM_STR)),
@@ -282,7 +282,7 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	public function findOverdue() {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('id', 'title', 'duedate', 'notified')
-			->from('deck_cards')
+			->from('task_deck_cards')
 			->where($qb->expr()->lt('duedate', $qb->createFunction('NOW()')))
 			->andWhere($qb->expr()->eq('notified', $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL)))
 			->andWhere($qb->expr()->eq('archived', $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL)))
@@ -294,7 +294,7 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	public function findUnexposedDescriptionChances() {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('id', 'title', 'duedate', 'notified', 'description_prev', 'last_editor', 'description')
-			->from('deck_cards')
+			->from('task_deck_cards')
 			->where($qb->expr()->isNotNull('last_editor'));
 		return $this->findEntities($qb);
 	}
@@ -385,7 +385,7 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	private function extendQueryByFilter(IQueryBuilder $qb, SearchQuery $query) {
 		$qb->andWhere($qb->expr()->eq('c.deleted_at', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT)));
 		$qb->andWhere($qb->expr()->eq('s.deleted_at', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT)));
-		$qb->innerJoin('s', 'deck_boards', 'b', $qb->expr()->eq('b.id', 's.board_id'));
+		$qb->innerJoin('s', 'task_deck_boards', 'b', $qb->expr()->eq('b.id', 's.board_id'));
 		$qb->andWhere($qb->expr()->eq('b.deleted_at', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT)));
 
 		foreach ($query->getTitle() as $title) {
@@ -402,8 +402,8 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 
 		if (count($query->getTag())) {
 			foreach ($query->getTag() as $index => $tag) {
-				$qb->innerJoin('c', 'deck_assigned_labels', 'al' . $index, $qb->expr()->eq('c.id', 'al' . $index . '.card_id'));
-				$qb->innerJoin('al' . $index, 'deck_labels', 'l' . $index, $qb->expr()->eq('al' . $index . '.label_id', 'l' . $index . '.id'));
+				$qb->innerJoin('c', 'task_deck_assigned_labels', 'al' . $index, $qb->expr()->eq('c.id', 'al' . $index . '.card_id'));
+				$qb->innerJoin('al' . $index, 'task_deck_labels', 'l' . $index, $qb->expr()->eq('al' . $index . '.label_id', 'l' . $index . '.id'));
 				$qb->andWhere($qb->expr()->iLike('l' . $index . '.title', $qb->createNamedParameter('%' . $this->db->escapeLikeParameter($tag->getValue()) . '%', IQueryBuilder::PARAM_STR)));
 			}
 		}
@@ -460,7 +460,7 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 
 		if (count($query->getAssigned()) > 0) {
 			foreach ($query->getAssigned() as $index => $assignment) {
-				$qb->innerJoin('c', 'deck_assigned_users', 'au' . $index, $qb->expr()->eq('c.id', 'au' . $index . '.card_id'));
+				$qb->innerJoin('c', 'task_deck_assigned_users', 'au' . $index, $qb->expr()->eq('c.id', 'au' . $index . '.card_id'));
 				$assignedQueryValue = $assignment->getValue();
 				if ($assignedQueryValue === '') {
 					$qb->andWhere($qb->expr()->isNotNull('au' . $index . '.participant'));
@@ -546,7 +546,7 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 
 	public function assignLabel($card, $label) {
 		$qb = $this->db->getQueryBuilder();
-		$qb->insert('deck_assigned_labels')
+		$qb->insert('task_deck_assigned_labels')
 			->values([
 				'label_id' => $qb->createNamedParameter($label, IQueryBuilder::PARAM_INT),
 				'card_id' => $qb->createNamedParameter($card, IQueryBuilder::PARAM_INT),
@@ -556,7 +556,7 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 
 	public function removeLabel($card, $label) {
 		$qb = $this->db->getQueryBuilder();
-		$qb->delete('deck_assigned_labels')
+		$qb->delete('task_deck_assigned_labels')
 			->where($qb->expr()->eq('card_id', $qb->createNamedParameter($card, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('label_id', $qb->createNamedParameter($label, IQueryBuilder::PARAM_INT)));
 		$qb->execute();
@@ -566,8 +566,8 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('c.id')
 			->from($this->getTableName(), 'c')
-			->innerJoin('c', 'deck_stacks', 's', 'c.stack_id = s.id')
-			->innerJoin('s', 'deck_boards', 'b', 'b.id = s.board_id')
+			->innerJoin('c', 'task_deck_stacks', 's', 'c.stack_id = s.id')
+			->innerJoin('s', 'task_deck_boards', 'b', 'b.id = s.board_id')
 			->where($qb->expr()->eq('c.id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('b.owner', $qb->createNamedParameter($userId, IQueryBuilder::PARAM_STR)));
 
@@ -580,8 +580,8 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 			try {
 				$qb = $this->db->getQueryBuilder();
 				$qb->select('board_id')
-					->from('deck_stacks', 's')
-					->innerJoin('s', 'deck_cards', 'c', 'c.stack_id = s.id')
+					->from('task_deck_stacks', 's')
+					->innerJoin('s', 'task_deck_cards', 'c', 'c.stack_id = s.id')
 					->where($qb->expr()->eq('c.id', $qb->createNamedParameter($id)));
 				$queryResult = $qb->executeQuery();
 				$result = $queryResult->fetchOne();
@@ -616,14 +616,14 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	public function remapCardOwner(int $boardId, string $userId, string $newUserId): void {
 		$subQuery = $this->db->getQueryBuilder();
 		$subQuery->selectAlias('c.id', 'id')
-			->from('deck_cards', 'c')
-			->innerJoin('c', 'deck_stacks', 's', 's.id = c.stack_id')
+			->from('task_deck_cards', 'c')
+			->innerJoin('c', 'task_deck_stacks', 's', 's.id = c.stack_id')
 			->where($subQuery->expr()->eq('c.owner', $subQuery->createNamedParameter($userId, IQueryBuilder::PARAM_STR)))
 			->andWhere($subQuery->expr()->eq('s.board_id', $subQuery->createNamedParameter($boardId, IQueryBuilder::PARAM_INT)))
 			->setMaxResults(1000);
 
 		$qb = $this->db->getQueryBuilder();
-		$qb->update('deck_cards')
+		$qb->update('task_deck_cards')
 			->set('owner', $qb->createParameter('owner'))
 			->where($qb->expr()->in('id', $qb->createParameter('ids')));
 
@@ -649,7 +649,7 @@ class CardMapper extends QBMapper implements IPermissionMapper {
 	public function getAllCardIds(): array {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('id')
-			->from('deck_cards');
+			->from('task_deck_cards');
 		$result = $qb->executeQuery();
 		$ids = [];
 		while ($row = $result->fetch()) {

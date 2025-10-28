@@ -106,7 +106,7 @@ class NotificationHelper {
 			if ($shouldNotify) {
 				$notification = $this->notificationManager->createNotification();
 				$notification
-					->setApp('deck')
+					->setApp('task_deck')
 					->setUser((string)$user->getUID())
 					->setObject('card', (string)$card->getId())
 					->setSubject('card-overdue', [
@@ -122,7 +122,7 @@ class NotificationHelper {
 	public function markDuedateAsRead(Card $card): void {
 		$notification = $this->notificationManager->createNotification();
 		$notification
-			->setApp('deck')
+			->setApp('task_deck')
 			->setObject('card', (string)$card->getId())
 			->setSubject('card-overdue', []);
 		$this->notificationManager->markProcessed($notification);
@@ -138,7 +138,7 @@ class NotificationHelper {
 
 		$notification = $this->notificationManager->createNotification();
 		$notification
-			->setApp('deck')
+			->setApp('task_deck')
 			->setUser($userId)
 			->setDateTime(new DateTime())
 			->setObject('card', (string)$card->getId())
@@ -153,7 +153,7 @@ class NotificationHelper {
 	public function markCardAssignedAsRead(Card $card, string $userId): void {
 		$notification = $this->notificationManager->createNotification();
 		$notification
-			->setApp('deck')
+			->setApp('task_deck')
 			->setUser($userId)
 			->setObject('card', (string)$card->getId())
 			->setSubject('card-assigned', []);
@@ -205,7 +205,7 @@ class NotificationHelper {
 			$boardId = $this->cardMapper->findBoardId($card->getId());
 			$notification = $this->notificationManager->createNotification();
 			$notification
-				->setApp('deck')
+				->setApp('task_deck')
 				->setUser((string)$mention['id'])
 				->setDateTime(new DateTime())
 				->setObject('card', (string)$card->getId())
@@ -229,7 +229,7 @@ class NotificationHelper {
 	private function generateBoardShared(Board $board, string $userId): INotification {
 		$notification = $this->notificationManager->createNotification();
 		$notification
-			->setApp('deck')
+			->setApp('task_deck')
 			->setUser($userId)
 			->setObject('board', (string)$board->getId())
 			->setSubject('board-shared', [$board->getTitle(), $this->currentUser]);

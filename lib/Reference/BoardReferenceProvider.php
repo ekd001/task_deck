@@ -39,7 +39,7 @@ class BoardReferenceProvider implements IReferenceProvider {
 		$start = $this->urlGenerator->getAbsoluteURL('/apps/' . Application::APP_ID);
 		$startIndex = $this->urlGenerator->getAbsoluteURL('/index.php/apps/' . Application::APP_ID);
 
-		// link example: https://nextcloud.local/index.php/apps/deck/#/board/2
+		// link example: https://nextcloud.local/index.php/apps/task_deck/#/board/2
 		$noIndexMatch = preg_match('/^' . preg_quote($start, '/') . '(?:\/#!?)?\/board\/[0-9]+$/', $referenceText) === 1;
 		$indexMatch = preg_match('/^' . preg_quote($startIndex, '/') . '(?:\/#!?)?\/board\/[0-9]+$/', $referenceText) === 1;
 
@@ -66,7 +66,7 @@ class BoardReferenceProvider implements IReferenceProvider {
 				$ownerDisplayName = $board['owner']['displayname'] ?? $board['owner']['uid'] ?? '???';
 				$reference->setDescription($this->l10n->t('Owned by %1$s', [$ownerDisplayName]));
 				$imageUrl = $this->urlGenerator->getAbsoluteURL(
-					$this->urlGenerator->imagePath(Application::APP_ID, 'deck-dark.svg')
+					$this->urlGenerator->imagePath(Application::APP_ID, 'task_deck-dark.svg')
 				);
 				$reference->setImageUrl($imageUrl);
 				$reference->setRichObject(Application::APP_ID . '-board', [

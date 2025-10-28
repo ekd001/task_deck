@@ -24,20 +24,20 @@
 			</div>
 		</transition>
 
-		<NcModal v-if="modalShow" :name="t('deck', 'File already exists')" @close="modalShow=false">
+		<NcModal v-if="modalShow" :name="t('task_deck', 'File already exists')" @close="modalShow=false">
 			<div class="modal__content">
-				<h2>{{ t('deck', 'File already exists') }}</h2>
+				<h2>{{ t('task_deck', 'File already exists') }}</h2>
 				<p>
-					{{ t('deck', 'A file with the name {filename} already exists.', {filename: file.name}) }}
+					{{ t('task_deck', 'A file with the name {filename} already exists.', {filename: file.name}) }}
 				</p>
 				<p>
-					{{ t('deck', 'Do you want to overwrite it?') }}
+					{{ t('task_deck', 'Do you want to overwrite it?') }}
 				</p>
 				<button class="primary" @click="overrideAttachment">
-					{{ t('deck', 'Overwrite file') }}
+					{{ t('task_deck', 'Overwrite file') }}
 				</button>
 				<button @click="modalShow=false">
-					{{ t('deck', 'Keep existing file') }}
+					{{ t('task_deck', 'Keep existing file') }}
 				</button>
 			</div>
 		</NcModal>
@@ -49,7 +49,7 @@ import { NcModal } from '@nextcloud/vue'
 import attachmentUpload from '../mixins/attachmentUpload.js'
 import { loadState } from '@nextcloud/initial-state'
 
-const maxUploadSizeState = loadState('deck', 'maxUploadSize', -1)
+const maxUploadSizeState = loadState('task_deck', 'maxUploadSize', -1)
 
 export default {
 	name: 'AttachmentDragAndDrop',
@@ -76,9 +76,9 @@ export default {
 		},
 		dropHintText() {
 			if (this.isReadOnly) {
-				return t('deck', 'This board is read only')
+				return t('task_deck', 'This board is read only')
 			} else {
-				return t('deck', 'Drop your files to upload')
+				return t('task_deck', 'Drop your files to upload')
 			}
 		},
 	},

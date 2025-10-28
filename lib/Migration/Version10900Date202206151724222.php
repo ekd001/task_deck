@@ -20,8 +20,8 @@ class Version10900Date202206151724222 extends SimpleMigrationStep {
 	public function changeSchema(IOutput $output, Closure $schemaClosure, array $options): ?ISchemaWrapper {
 		$schema = $schemaClosure();
 
-		if (!$schema->hasTable('deck_sessions')) {
-			$table = $schema->createTable('deck_sessions');
+		if (!$schema->hasTable('task_deck_sessions')) {
+			$table = $schema->createTable('task_deck_sessions');
 			$table->addColumn('id', Types::INTEGER, [
 				'autoincrement' => true,
 				'notnull' => true,
@@ -44,9 +44,9 @@ class Version10900Date202206151724222 extends SimpleMigrationStep {
 				'unsigned' => true,
 			]);
 			$table->setPrimaryKey(['id']);
-			$table->addIndex(['board_id'], 'deck_session_board_id_idx');
-			$table->addIndex(['token'], 'deck_session_token_idx');
-			$table->addIndex(['last_contact'], 'deck_session_last_contact_idx');
+			$table->addIndex(['board_id'], 'task_deck_session_board_id_idx');
+			$table->addIndex(['token'], 'task_deck_session_token_idx');
+			$table->addIndex(['last_contact'], 'task_deck_session_last_contact_idx');
 		}
 		return $schema;
 	}

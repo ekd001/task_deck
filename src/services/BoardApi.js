@@ -13,7 +13,7 @@ import '../models/index.js'
 export class BoardApi {
 
 	url(url) {
-		url = `/apps/deck${url}`
+		url = `/apps/task_deck${url}`
 		return generateUrl(url)
 	}
 
@@ -162,7 +162,7 @@ export class BoardApi {
 						return Promise.resolve()
 					}
 
-					const fields = { title: t('deck', 'Card title'), description: t('deck', 'Description'), stackId: t('deck', 'List name'), labels: t('deck', 'Tags'), assignedUsers: t('deck', 'Assigned users'), duedate: t('deck', 'Due date'), createdAt: t('deck', 'Created'), lastModified: t('deck', 'Modified') }
+					const fields = { title: t('task_deck', 'Card title'), description: t('task_deck', 'Description'), stackId: t('task_deck', 'List name'), labels: t('task_deck', 'Tags'), assignedUsers: t('task_deck', 'Assigned users'), duedate: t('task_deck', 'Due date'), createdAt: t('task_deck', 'Created'), lastModified: t('task_deck', 'Modified') }
 					let row = ''
 					Object.keys(fields).forEach(field => {
 						row += '"' + fields[field] + '"' + '\t'

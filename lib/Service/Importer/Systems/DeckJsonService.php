@@ -39,7 +39,7 @@ class DeckJsonService extends ABoardImportService {
 			__DIR__,
 			'..',
 			'fixtures',
-			'config-deckJson-schema.json',
+			'config-task_deckJson-schema.json',
 		]);
 	}
 

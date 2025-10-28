@@ -8,7 +8,7 @@
 		<NcCollectionList v-if="boardId"
 			:id="boardId"
 			:name="boardTitle"
-			type="deck" />
+			type="task_deck" />
 	</div>
 </template>
 

@@ -23,7 +23,7 @@ Cypress.Commands.add('openLeftSidebar', () => {
 	cy.get('.app-navigation button.app-navigation-toggle').click()
 })
 
-Cypress.Commands.add('deckCreateBoard', ({ user, password }, title) => {
+Cypress.Commands.add('task_deckCreateBoard', ({ user, password }, title) => {
 	cy.login(user, password)
 
 	cy.get('.app-navigation button.app-navigation-toggle').click()
@@ -40,7 +40,7 @@ Cypress.Commands.add('deckCreateBoard', ({ user, password }, title) => {
 		.click({ force: true })
 })
 
-Cypress.Commands.add('deckCreateList', ({ user, password }, title) => {
+Cypress.Commands.add('task_deckCreateList', ({ user, password }, title) => {
 	cy.login(user, password)
 
 	cy.get('.app-navigation button.app-navigation-toggle').click()
@@ -62,7 +62,7 @@ Cypress.Commands.add('createExampleBoard', ({ user, board }) => {
 	}
 	cy.request({
 		method: 'POST',
-		url: `${Cypress.env('baseUrl')}/index.php/apps/deck/api/v1.0/boards`,
+		url: `${Cypress.env('baseUrl')}/index.php/apps/task_deck/api/v1.0/boards`,
 		auth,
 		body: { title: board.title, color: board.color ?? 'ff0000' },
 	}).then((boardResponse) => {
@@ -72,7 +72,7 @@ Cypress.Commands.add('createExampleBoard', ({ user, board }) => {
 			const stack = board.stacks[stackIndex]
 			cy.request({
 				method: 'POST',
-				url: `${Cypress.env('baseUrl')}/index.php/apps/deck/api/v1.0/boards/${boardData.id}/stacks`,
+				url: `${Cypress.env('baseUrl')}/index.php/apps/task_deck/api/v1.0/boards/${boardData.id}/stacks`,
 				auth,
 				body: { title: stack.title, order: 0 },
 			}).then((stackResponse) => {
@@ -81,7 +81,7 @@ Cypress.Commands.add('createExampleBoard', ({ user, board }) => {
 					const card = stack.cards[cardIndex]
 					cy.request({
 						method: 'POST',
-						url: `${Cypress.env('baseUrl')}/index.php/apps/deck/api/v1.0/boards/${boardData.id}/stacks/${stackData.id}/cards`,
+						url: `${Cypress.env('baseUrl')}/index.php/apps/task_deck/api/v1.0/boards/${boardData.id}/stacks/${stackData.id}/cards`,
 						auth,
 						body: { title: card.title, description: card.description ?? '' },
 					})
@@ -93,7 +93,7 @@ Cypress.Commands.add('createExampleBoard', ({ user, board }) => {
 })
 
 Cypress.Commands.add('getNavigationEntry', (boardTitle) => {
-	return cy.get('.app-navigation-entry-wrapper[icon=icon-deck]')
+	return cy.get('.app-navigation-entry-wrapper[icon=icon-task_deck]')
 		.find('ul.app-navigation-entry__children .app-navigation-entry:contains(' + boardTitle + ')')
 		.find('a.app-navigation-entry-link')
 })

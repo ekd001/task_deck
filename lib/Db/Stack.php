@@ -47,7 +47,7 @@ class Stack extends RelationalEntity {
 	public function getCalendarObject(): VCalendar {
 		$calendar = new VCalendar();
 		$event = $calendar->createComponent('VTODO');
-		$event->UID = 'deck-stack-' . $this->getId();
+		$event->UID = 'task_deck-stack-' . $this->getId();
 		$event->SUMMARY = 'List : ' . $this->getTitle();
 		$calendar->add($event);
 		return $calendar;

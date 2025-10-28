@@ -17,7 +17,7 @@ import Overview from './components/overview/Overview.vue'
 Vue.use(Router)
 
 // We apply a dynamic base URL depending on the URL used in the browser
-const baseUrl = generateUrl('/apps/deck/')
+const baseUrl = generateUrl('/apps/task_deck/')
 const webRootWithIndexPHP = getRootUrl() + '/index.php'
 const doesURLContainIndexPHP = window.location.pathname.startsWith(webRootWithIndexPHP)
 const currentBaseUrl = doesURLContainIndexPHP ? baseUrl : baseUrl.replace('/index.php/', '/')

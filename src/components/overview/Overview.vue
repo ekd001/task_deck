@@ -9,48 +9,48 @@
 
 		<div v-if="loading" key="loading" class="emptycontent">
 			<div class="icon icon-loading" />
-			<h2>{{ t('deck', 'Loading filtered view') }}</h2>
+			<h2>{{ t('task_deck', 'Loading filtered view') }}</h2>
 			<p />
 		</div>
 
 		<div v-else-if="isValidFilter" class="overview">
 			<div class="dashboard-column">
-				<h3>{{ t('deck', 'Overdue') }}</h3>
+				<h3>{{ t('task_deck', 'Overdue') }}</h3>
 				<div v-for="card in sortCards('overdue')" :key="card.id">
 					<CardItem :id="card.id" />
 				</div>
 			</div>
 
 			<div class="dashboard-column">
-				<h3>{{ t('deck', 'Today') }}</h3>
+				<h3>{{ t('task_deck', 'Today') }}</h3>
 				<div v-for="card in sortCards('today')" :key="card.id">
 					<CardItem :id="card.id" />
 				</div>
 			</div>
 
 			<div class="dashboard-column">
-				<h3>{{ t('deck', 'Tomorrow') }}</h3>
+				<h3>{{ t('task_deck', 'Tomorrow') }}</h3>
 				<div v-for="card in sortCards('tomorrow')" :key="card.id">
 					<CardItem :id="card.id" />
 				</div>
 			</div>
 
 			<div class="dashboard-column">
-				<h3>{{ t('deck', 'Next 7 days') }}</h3>
+				<h3>{{ t('task_deck', 'Next 7 days') }}</h3>
 				<div v-for="card in sortCards('nextSevenDays')" :key="card.id">
 					<CardItem :id="card.id" />
 				</div>
 			</div>
 
 			<div class="dashboard-column">
-				<h3>{{ t('deck', 'Later') }}</h3>
+				<h3>{{ t('task_deck', 'Later') }}</h3>
 				<div v-for="card in sortCards('later')" :key="card.id">
 					<CardItem :id="card.id" />
 				</div>
 			</div>
 
 			<div class="dashboard-column">
-				<h3>{{ t('deck', 'No due') }}</h3>
+				<h3>{{ t('task_deck', 'No due') }}</h3>
 				<div v-for="card in assignedCardsDashboard.nodue" :key="card.id">
 					<CardItem :id="card.id" />
 				</div>
@@ -98,7 +98,7 @@ export default {
 		filterDisplayName() {
 			switch (this.filter) {
 			case FILTER_UPCOMING:
-				return t('deck', 'Upcoming cards')
+				return t('task_deck', 'Upcoming cards')
 			default:
 				return ''
 			}

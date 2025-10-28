@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "deck",
+    "task_deck",
     {
     "copy" : "ចម្លង",
     "Done" : "Done",

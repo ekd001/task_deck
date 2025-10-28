@@ -4,7 +4,7 @@
 -->
 <template>
 	<div>
-		<NcAppNavigationItem :name="t('deck', 'Import board')" icon="icon-upload" @click.prevent.stop="startImportBoard" />
+		<NcAppNavigationItem :name="t('task_deck', 'Import board')" icon="icon-upload" @click.prevent.stop="startImportBoard" />
 		<input ref="fileInput"
 			type="file"
 			accept="application/json"
@@ -40,13 +40,13 @@ export default {
 		async doImportBoard(event) {
 			const file = event.target.files[0]
 			if (file) {
-				const loadingToast = showLoading(t('deck', 'Importing board...'))
+				const loadingToast = showLoading(t('task_deck', 'Importing board...'))
 				const result = await this.$store.dispatch('importBoard', file)
 				loadingToast.hideToast()
 				if (result?.message) {
 					showError(result)
 				} else {
-					showSuccess(t('deck', 'Board imported successfully'))
+					showSuccess(t('task_deck', 'Board imported successfully'))
 				}
 			}
 		},

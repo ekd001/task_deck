@@ -86,7 +86,7 @@ class FullTextSearchEventListener implements IEventListener {
 		} catch (FullTextSearchAppNotAvailableException $e) {
 			// Skip silently if no full text search app is available
 		} catch (\Exception $e) {
-			$this->logger->error('Error when handling deck full text search event', ['exception' => $e]);
+			$this->logger->error('Error when handling task_deck full text search event', ['exception' => $e]);
 		}
 	}
 }

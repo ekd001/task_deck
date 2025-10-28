@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "deck",
+    "task_deck",
     {
     "Deck" : "Tarxeteru",
     "The file was uploaded" : "Xubióse'l ficheru",

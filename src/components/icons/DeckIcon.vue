@@ -5,7 +5,7 @@
 <template>
 	<span :aria-hidden="!title"
 		:aria-label="title"
-		class="material-design-icon deck-icon"
+		class="material-design-icon task_deck-icon"
 		role="img"
 		v-bind="$attrs"
 		@click="$emit('click', $event)">

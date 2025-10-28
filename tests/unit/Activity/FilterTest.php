@@ -47,7 +47,7 @@ class FilterTest extends TestCase {
 	}
 
 	public function testGetIdentifier() {
-		$this->assertEquals('deck', $this->filter->getIdentifier());
+		$this->assertEquals('task_deck', $this->filter->getIdentifier());
 	}
 
 	public function testGetName() {
@@ -65,17 +65,17 @@ class FilterTest extends TestCase {
 	public function testGetIcon() {
 		$this->urlGenerator->expects($this->once())
 			->method('imagePath')
-			->with('deck', 'deck-dark.svg')
-			->willReturn('http://localhost/apps/deck/img/deck-dark.svg');
-		$this->assertEquals('http://localhost/apps/deck/img/deck-dark.svg', $this->filter->getIcon());
+			->with('task_deck', 'task_deck-dark.svg')
+			->willReturn('http://localhost/apps/task_deck/img/task_deck-dark.svg');
+		$this->assertEquals('http://localhost/apps/task_deck/img/task_deck-dark.svg', $this->filter->getIcon());
 	}
 
 	public function testFilterTypes() {
-		$data = ['deck_board', 'deck_card'];
-		$this->assertEquals(array_merge($data, ['deck_comment']), $this->filter->filterTypes($data));
+		$data = ['task_deck_board', 'task_deck_card'];
+		$this->assertEquals(array_merge($data, ['task_deck_comment']), $this->filter->filterTypes($data));
 	}
 
 	public function testAllowedApps() {
-		$this->assertEquals(['deck'], $this->filter->allowedApps());
+		$this->assertEquals(['task_deck'], $this->filter->allowedApps());
 	}
 }

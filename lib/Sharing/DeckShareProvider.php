@@ -44,10 +44,11 @@ interface IShareProviderBackend {
 }
 
 class DeckShareProvider implements \OCP\Share\IShareProvider {
-	public const DECK_FOLDER = '/Deck';
-	public const DECK_FOLDER_PLACEHOLDER = '/{DECK_PLACEHOLDER}';
+	public const DECK_FOLDER = '/TaskDeck';
+	public const DECK_FOLDER_PLACEHOLDER = '/{TASKDECK_PLACEHOLDER}';
 
 	public const SHARE_TYPE_DECK_USER = IShare::TYPE_DECK_USER;
+	public const SHARE_TYPE_DECK = IShare::TYPE_DECK;
 
 	private IDBConnection $dbConnection;
 	private IManager $shareManager;
@@ -126,7 +127,7 @@ class DeckShareProvider implements \OCP\Share\IShareProvider {
 			}
 		}
 
-		// Skipping token generation since we don't have public sharing in deck yet
+		// Skipping token generation since we don't have public sharing in task_deck yet
 		/*$share->setToken(
 			$this->secureRandom->generate(
 				15, // \OC\Share\Constants::TOKEN_LENGTH
@@ -179,7 +180,7 @@ class DeckShareProvider implements \OCP\Share\IShareProvider {
 	): int {
 		$qb = $this->dbConnection->getQueryBuilder();
 		$qb->insert('share')
-			->setValue('share_type', $qb->createNamedParameter(IShare::TYPE_DECK))
+			->setValue('share_type', $qb->createNamedParameter(self::SHARE_TYPE_DECK))
 			->setValue('share_with', $qb->createNamedParameter($shareWith))
 			->setValue('uid_initiator', $qb->createNamedParameter($sharedBy))
 			->setValue('uid_owner', $qb->createNamedParameter($shareOwner))
@@ -344,7 +345,7 @@ class DeckShareProvider implements \OCP\Share\IShareProvider {
 	 * @inheritDoc
 	 */
 	public function deleteFromSelf(IShare $share, $recipient) {
-		// Check if there is a deck_user share
+		// Check if there is a task_deck_user share
 		$qb = $this->dbConnection->getQueryBuilder();
 		$stmt = $qb->select(['id', 'permissions'])
 			->from('share')
@@ -423,7 +424,7 @@ class DeckShareProvider implements \OCP\Share\IShareProvider {
 	 * @inheritDoc
 	 */
 	public function move(IShare $share, $recipient) {
-		// Check if there is a deck user share
+		// Check if there is a task_deck user share
 		$qb = $this->dbConnection->getQueryBuilder();
 		$stmt = $qb->select('id')
 			->from('share')
@@ -441,7 +442,7 @@ class DeckShareProvider implements \OCP\Share\IShareProvider {
 		$stmt->closeCursor();
 
 		if ($data === false) {
-			// No deck user share yet. Create one.
+			// No task_deck user share yet. Create one.
 			$qb = $this->dbConnection->getQueryBuilder();
 			$qb->insert('share')
 				->values([
@@ -482,7 +483,7 @@ class DeckShareProvider implements \OCP\Share\IShareProvider {
 				$qb->expr()->eq('s.item_type', $qb->createNamedParameter('folder'))
 			))
 			->andWhere(
-				$qb->expr()->eq('s.share_type', $qb->createNamedParameter(IShare::TYPE_DECK))
+				$qb->expr()->eq('s.share_type', $qb->createNamedParameter(self::SHARE_TYPE_DECK))
 			);
 
 		/**
@@ -527,7 +528,7 @@ class DeckShareProvider implements \OCP\Share\IShareProvider {
 		$qb->select('*')
 			->from('share');
 
-		$qb->andWhere($qb->expr()->eq('share_type', $qb->createNamedParameter(IShare::TYPE_DECK)));
+		$qb->andWhere($qb->expr()->eq('share_type', $qb->createNamedParameter(self::SHARE_TYPE_DECK)));
 
 		/**
 		 * Reshares for this user are shares where they are the owner.
@@ -580,7 +581,7 @@ class DeckShareProvider implements \OCP\Share\IShareProvider {
 			->leftJoin('s', 'filecache', 'f', $qb->expr()->eq('s.file_source', 'f.fileid'))
 			->leftJoin('f', 'storages', 'st', $qb->expr()->eq('f.storage', 'st.numeric_id'))
 			->where($qb->expr()->eq('s.id', $qb->createNamedParameter($id)))
-			->andWhere($qb->expr()->eq('s.share_type', $qb->createNamedParameter(IShare::TYPE_DECK)));
+			->andWhere($qb->expr()->eq('s.share_type', $qb->createNamedParameter(self::SHARE_TYPE_DECK)));
 
 		$cursor = $qb->execute();
 		$data = $cursor->fetch();
@@ -676,7 +677,7 @@ class DeckShareProvider implements \OCP\Share\IShareProvider {
 		$cursor = $qb->select('*')
 			->from('share')
 			->andWhere($qb->expr()->eq('file_source', $qb->createNamedParameter($path->getId())))
-			->andWhere($qb->expr()->eq('share_type', $qb->createNamedParameter(IShare::TYPE_DECK)))
+			->andWhere($qb->expr()->eq('share_type', $qb->createNamedParameter(self::SHARE_TYPE_DECK)))
 			->execute();
 
 		$shares = [];
@@ -724,9 +725,9 @@ class DeckShareProvider implements \OCP\Share\IShareProvider {
 				->orderBy('s.id')
 				->leftJoin('s', 'filecache', 'f', $qb->expr()->eq('s.file_source', 'f.fileid'))
 				->leftJoin('f', 'storages', 'st', $qb->expr()->eq('f.storage', 'st.numeric_id'))
-				->leftJoin('s', 'deck_cards', 'dc', $qb->expr()->eq($qb->expr()->castColumn('dc.id', IQueryBuilder::PARAM_STR), 's.share_with'))
-				->leftJoin('dc', 'deck_stacks', 'ds', $qb->expr()->eq('dc.stack_id', 'ds.id'))
-				->leftJoin('ds', 'deck_boards', 'db', $qb->expr()->eq('ds.board_id', 'db.id'));
+				->leftJoin('s', 'task_deck_cards', 'dc', $qb->expr()->eq($qb->expr()->castColumn('dc.id', IQueryBuilder::PARAM_STR), 's.share_with'))
+				->leftJoin('dc', 'task_deck_stacks', 'ds', $qb->expr()->eq('dc.stack_id', 'ds.id'))
+				->leftJoin('ds', 'task_deck_boards', 'db', $qb->expr()->eq('ds.board_id', 'db.id'));
 
 			if ($limit !== -1) {
 				$qb->setMaxResults($limit);
@@ -737,7 +738,7 @@ class DeckShareProvider implements \OCP\Share\IShareProvider {
 				$qb->andWhere($qb->expr()->eq('s.file_source', $qb->createNamedParameter($node->getId())));
 			}
 
-			$qb->andWhere($qb->expr()->eq('s.share_type', $qb->createNamedParameter(IShare::TYPE_DECK)))
+			$qb->andWhere($qb->expr()->eq('s.share_type', $qb->createNamedParameter(self::SHARE_TYPE_DECK)))
 				->andWhere($qb->expr()->in('db.id', $qb->createNamedParameter(
 					$boards,
 					IQueryBuilder::PARAM_STR_ARRAY
@@ -793,13 +794,13 @@ class DeckShareProvider implements \OCP\Share\IShareProvider {
 			->orderBy('s.id')
 			->leftJoin('s', 'filecache', 'f', $qb->expr()->eq('s.file_source', 'f.fileid'))
 			->leftJoin('f', 'storages', 'st', $qb->expr()->eq('f.storage', 'st.numeric_id'))
-			->leftJoin('s', 'deck_cards', 'dc', $qb->expr()->eq($qb->expr()->castColumn('dc.id', IQueryBuilder::PARAM_STR), 's.share_with'));
+			->leftJoin('s', 'task_deck_cards', 'dc', $qb->expr()->eq($qb->expr()->castColumn('dc.id', IQueryBuilder::PARAM_STR), 's.share_with'));
 
 		if ($limit !== -1) {
 			$qb->setMaxResults($limit);
 		}
 
-		$qb->andWhere($qb->expr()->eq('s.share_type', $qb->createNamedParameter(IShare::TYPE_DECK)))
+		$qb->andWhere($qb->expr()->eq('s.share_type', $qb->createNamedParameter(self::SHARE_TYPE_DECK)))
 			->andWhere($qb->expr()->eq('s.share_with', $qb->createNamedParameter($cardId)))
 			->andWhere($qb->expr()->orX(
 				$qb->expr()->eq('s.item_type', $qb->createNamedParameter('file')),
@@ -1012,7 +1013,7 @@ class DeckShareProvider implements \OCP\Share\IShareProvider {
 		$qb->select('*')
 			->from('share')
 			->where($qb->expr()->eq('parent', $qb->createNamedParameter($parent->getId())))
-			->andWhere($qb->expr()->eq('share_type', $qb->createNamedParameter(IShare::TYPE_DECK)))
+			->andWhere($qb->expr()->eq('share_type', $qb->createNamedParameter(self::SHARE_TYPE_DECK)))
 			->orderBy('id');
 
 		$cursor = $qb->execute();
@@ -1034,7 +1035,7 @@ class DeckShareProvider implements \OCP\Share\IShareProvider {
 			->from('share')
 			->where(
 				$qb->expr()->orX(
-					$qb->expr()->eq('share_type', $qb->createNamedParameter(IShare::TYPE_DECK))
+					$qb->expr()->eq('share_type', $qb->createNamedParameter(self::SHARE_TYPE_DECK))
 				)
 			);
 
@@ -1052,7 +1053,7 @@ class DeckShareProvider implements \OCP\Share\IShareProvider {
 		$qb = $this->dbConnection->getQueryBuilder();
 		$qb->select('*')
 			->from('share', 's')
-			->where($qb->expr()->eq('s.share_type', $qb->createNamedParameter(IShare::TYPE_DECK)))
+			->where($qb->expr()->eq('s.share_type', $qb->createNamedParameter(self::SHARE_TYPE_DECK)))
 			->andWhere($qb->expr()->notIn('s.share_with', $qb->createNamedParameter($allCardIds, IQueryBuilder::PARAM_STR_ARRAY)));
 
 		$cursor = $qb->execute();

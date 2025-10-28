@@ -88,7 +88,7 @@ class ExceptionMiddlewareTest extends \Test\TestCase {
 		$this->request->expects($this->any())->method('getId')->willReturn('abc123');
 		// BoardService $boardService, PermissionService $permissionService, $userId
 		$boardController = new BoardController(
-			'deck',
+			'task_deck',
 			$this->createMock(IRequest::class),
 			$this->createMock(BoardService::class),
 			$this->createMock(PermissionService::class),

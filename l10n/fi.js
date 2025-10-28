@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "deck",
+    "task_deck",
     {
     "You have created a new board {board}" : "Loit uuden taulun {board}",
     "{user} has created a new board {board}" : "{user} loi uuden taulun {board}",
@@ -70,9 +70,9 @@ OC.L10N.register(
     "The card \"%s\" on \"%s\" has reached its due date." : "Kortin \"%s\" on \"%s\" eräpäivä on tullut vastaan.",
     "%s has mentioned you in a comment on \"%s\"." : "%s mainitsi sinut kommentissa kortilla \"%s\".",
     "The board \"%s\" has been shared with you by %s." : "Taulu \"%s\" on jaettu kanssasi käyttäjän %s toimesta.",
-    "{user} has shared {deck-board} with you." : "{user} on jakanut taulun {deck-board} kanssasi.",
+    "{user} has shared {task_deck-board} with you." : "{user} on jakanut taulun {task_deck-board} kanssasi.",
     "Deck board" : "Deck-taulu",
-    "Create a new deck card" : "Luo uusi kortti",
+    "Create a new task_deck card" : "Luo uusi kortti",
     "Card comments" : "Kortin kommentit",
     "Finished" : "Valmistunut",
     "To review" : "Arvosteltavana",

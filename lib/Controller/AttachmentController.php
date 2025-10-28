@@ -37,7 +37,7 @@ class AttachmentController extends Controller {
 	 */
 	public function display($cardId, $attachmentId) {
 		if (!str_contains($attachmentId, ':')) {
-			$type = 'deck_file';
+			$type = 'task_deck_file';
 		} else {
 			[$type, $attachmentId] = explode(':', $attachmentId);
 		}
@@ -60,7 +60,7 @@ class AttachmentController extends Controller {
 	 */
 	public function update($cardId, $attachmentId) {
 		if (!str_contains($attachmentId, ':')) {
-			$type = 'deck_file';
+			$type = 'task_deck_file';
 		} else {
 			[$type, $attachmentId] = explode(':', $attachmentId);
 		}
@@ -72,7 +72,7 @@ class AttachmentController extends Controller {
 	 */
 	public function delete($cardId, $attachmentId) {
 		if (!str_contains($attachmentId, ':')) {
-			$type = 'deck_file';
+			$type = 'task_deck_file';
 		} else {
 			[$type, $attachmentId] = explode(':', $attachmentId);
 		}
@@ -84,7 +84,7 @@ class AttachmentController extends Controller {
 	 */
 	public function restore($cardId, $attachmentId) {
 		if (!str_contains($attachmentId, ':')) {
-			$type = 'deck_file';
+			$type = 'task_deck_file';
 		} else {
 			[$type, $attachmentId] = explode(':', $attachmentId);
 		}

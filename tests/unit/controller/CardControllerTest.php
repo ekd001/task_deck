@@ -49,7 +49,7 @@ class CardControllerTest extends TestCase {
 		$this->cardService = $this->createMock(CardService::class);
 		$this->assignmentService = $this->createMock(AssignmentService::class);
 		$this->controller = new CardController(
-			'deck',
+			'task_deck',
 			$this->request,
 			$this->cardService,
 			$this->assignmentService,

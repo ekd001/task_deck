@@ -1,7 +1,7 @@
 {
-  "name": "deck",
+  "name": "task_deck",
   "description": "",
-  "version": "1.16.0",
+  "version": "1.0.0",
   "authors": [
     {
       "name": "Julius Härtl",

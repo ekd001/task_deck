@@ -10,7 +10,7 @@ import '../models/index.js'
 export class StackApi {
 
 	url(url) {
-		url = `/apps/deck${url}`
+		url = `/apps/task_deck${url}`
 		return generateUrl(url)
 	}
 

@@ -16,7 +16,7 @@ use OCP\IDBConnection;
 /** @template-extends DeckMapper<Label> */
 class LabelMapper extends DeckMapper implements IPermissionMapper {
 	public function __construct(IDBConnection $db) {
-		parent::__construct($db, 'deck_labels', Label::class);
+		parent::__construct($db, 'task_deck_labels', Label::class);
 	}
 
 	/**
@@ -54,7 +54,7 @@ class LabelMapper extends DeckMapper implements IPermissionMapper {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('l.*', 'card_id')
 			->from($this->getTableName(), 'l')
-			->innerJoin('l', 'deck_assigned_labels', 'al', 'l.id = al.label_id')
+			->innerJoin('l', 'task_deck_assigned_labels', 'al', 'l.id = al.label_id')
 			->where($qb->expr()->eq('card_id', $qb->createNamedParameter($cardId, IQueryBuilder::PARAM_INT)))
 			->orderBy('l.id')
 			->setMaxResults($limit)
@@ -67,7 +67,7 @@ class LabelMapper extends DeckMapper implements IPermissionMapper {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('l.*', 'card_id')
 			->from($this->getTableName(), 'l')
-			->innerJoin('l', 'deck_assigned_labels', 'al', 'l.id = al.label_id')
+			->innerJoin('l', 'task_deck_assigned_labels', 'al', 'l.id = al.label_id')
 			->where($qb->expr()->in('card_id', $qb->createNamedParameter($cardIds, IQueryBuilder::PARAM_INT_ARRAY)))
 			->orderBy('l.id')
 			->setMaxResults($limit)
@@ -88,8 +88,8 @@ class LabelMapper extends DeckMapper implements IPermissionMapper {
 		$qb->select('l.id as id', 'l.title as title', 'l.color as color')
 			->selectAlias('c.id', 'card_id')
 			->from($this->getTableName(), 'l')
-			->innerJoin('l', 'deck_assigned_labels', 'al', 'al.label_id = l.id')
-			->innerJoin('l', 'deck_cards', 'c', 'al.card_id = c.id')
+			->innerJoin('l', 'task_deck_assigned_labels', 'al', 'al.label_id = l.id')
+			->innerJoin('l', 'task_deck_cards', 'c', 'al.card_id = c.id')
 			->where($qb->expr()->eq('board_id', $qb->createNamedParameter($boardId, IQueryBuilder::PARAM_INT)))
 			->orderBy('l.id')
 			->setMaxResults($limit)
@@ -136,7 +136,7 @@ class LabelMapper extends DeckMapper implements IPermissionMapper {
 	 */
 	public function deleteLabelAssignments($labelId) {
 		$qb = $this->db->getQueryBuilder();
-		$qb->delete('deck_assigned_labels')
+		$qb->delete('task_deck_assigned_labels')
 			->where($qb->expr()->eq('label_id', $qb->createNamedParameter($labelId, IQueryBuilder::PARAM_INT)));
 		$qb->executeStatement();
 	}
@@ -148,7 +148,7 @@ class LabelMapper extends DeckMapper implements IPermissionMapper {
 	 */
 	public function deleteLabelAssignmentsForCard($cardId) {
 		$qb = $this->db->getQueryBuilder();
-		$qb->delete('deck_assigned_labels')
+		$qb->delete('task_deck_assigned_labels')
 			->where($qb->expr()->eq('card_id', $qb->createNamedParameter($cardId, IQueryBuilder::PARAM_INT)));
 		$qb->executeStatement();
 	}
@@ -163,7 +163,7 @@ class LabelMapper extends DeckMapper implements IPermissionMapper {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('l.id')
 			->from($this->getTableName(), 'l')
-			->innerJoin('l', 'deck_boards', 'b', 'l.board_id = b.id')
+			->innerJoin('l', 'task_deck_boards', 'b', 'l.board_id = b.id')
 			->where($qb->expr()->eq('l.id', $qb->createNamedParameter($labelId, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('b.owner', $qb->createNamedParameter($userId, IQueryBuilder::PARAM_STR)));
 

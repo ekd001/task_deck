@@ -30,13 +30,13 @@
 				<NcActionButton icon="icon-info"
 					:close-after-click="true"
 					@click="actionDetails">
-					{{ t('deck', 'Board details') }}
+					{{ t('task_deck', 'Board details') }}
 				</NcActionButton>
 				<NcActionButton v-if="canManage && !board.archived"
 					icon="icon-rename"
 					:close-after-click="true"
 					@click="actionEdit">
-					{{ t('deck', 'Edit board') }}
+					{{ t('task_deck', 'Edit board') }}
 				</NcActionButton>
 				<NcActionButton v-if="canCreate && !board.archived"
 					:close-after-click="true"
@@ -44,7 +44,7 @@
 					<template #icon>
 						<CloneIcon :size="20" decorative />
 					</template>
-					{{ t('deck', 'Clone board') }}
+					{{ t('task_deck', 'Clone board') }}
 				</NcActionButton>
 				<NcActionButton v-if="canManage && board.archived"
 					:close-after-click="true"
@@ -52,7 +52,7 @@
 					<template #icon>
 						<ArchiveIcon :size="20" decorative />
 					</template>
-					{{ t('deck', 'Unarchive board') }}
+					{{ t('task_deck', 'Unarchive board') }}
 				</NcActionButton>
 				<NcActionButton v-else-if="canManage && !board.archived"
 					:close-after-click="true"
@@ -60,16 +60,16 @@
 					<template #icon>
 						<ArchiveIcon :size="20" decorative />
 					</template>
-					{{ t('deck', 'Archive board') }}
+					{{ t('task_deck', 'Archive board') }}
 				</NcActionButton>
 				<NcActionButton v-if="canManage && !board.archived"
 					icon="icon-download"
 					:close-after-click="true"
 					@click="actionExport">
-					{{ t('deck', 'Export board') }}
+					{{ t('task_deck', 'Export board') }}
 				</NcActionButton>
 				<NcActionButton v-if="!board.archived && board.acl.length === 0" :icon="board.settings['notify-due'] === 'off' ? 'icon-sound' : 'icon-sound-off'" @click="board.settings['notify-due'] === 'off' ? updateSetting('notify-due', 'all') : updateSetting('notify-due', 'off')">
-					{{ board.settings['notify-due'] === 'off' ? t('deck', 'Turn on due date reminders') : t('deck', 'Turn off due date reminders') }}
+					{{ board.settings['notify-due'] === 'off' ? t('task_deck', 'Turn on due date reminders') : t('task_deck', 'Turn off due date reminders') }}
 				</NcActionButton>
 			</template>
 
@@ -78,7 +78,7 @@
 				<NcActionButton :icon="updateDueSetting ? 'icon-loading-small' : 'icon-view-previous'"
 					:disabled="updateDueSetting"
 					@click="isDueSubmenuActive=false">
-					{{ t('deck', 'Due date reminders') }}
+					{{ t('task_deck', 'Due date reminders') }}
 				</NcActionButton>
 
 				<NcActionButton name="notification"
@@ -86,25 +86,25 @@
 					:disabled="updateDueSetting"
 					:class="{ 'forced-active': board.settings['notify-due'] === 'all' }"
 					@click="updateSetting('notify-due', 'all')">
-					{{ t('deck', 'All cards') }}
+					{{ t('task_deck', 'All cards') }}
 				</NcActionButton>
 				<NcActionButton name="notification"
 					icon="icon-user"
 					:disabled="updateDueSetting"
 					:class="{ 'forced-active': board.settings['notify-due'] === 'assigned' }"
 					@click="updateSetting('notify-due', 'assigned')">
-					{{ t('deck', 'Assigned cards') }}
+					{{ t('task_deck', 'Assigned cards') }}
 				</NcActionButton>
 				<NcActionButton name="notification"
 					icon="icon-sound-off"
 					:disabled="updateDueSetting"
 					:class="{ 'forced-active': board.settings['notify-due'] === 'off' }"
 					@click="updateSetting('notify-due', 'off')">
-					{{ t('deck', 'No notifications') }}
+					{{ t('task_deck', 'No notifications') }}
 				</NcActionButton>
 			</template>
 			<NcActionButton v-else-if="!board.archived && board.acl.length > 0"
-				:name="t('deck', 'Due date reminders')"
+				:name="t('task_deck', 'Due date reminders')"
 				:icon="dueDateReminderIcon"
 				@click="isDueSubmenuActive=true">
 				{{ dueDateReminderText }}
@@ -114,7 +114,7 @@
 				icon="icon-delete"
 				:close-after-click="true"
 				@click="actionDelete">
-				{{ t('deck', 'Delete board') }}
+				{{ t('task_deck', 'Delete board') }}
 			</NcActionButton>
 		</template>
 	</NcAppNavigationItem>
@@ -126,13 +126,13 @@
 			<NcTextField ref="inputField"
 				:disable="loading"
 				:value.sync="editTitle"
-				:placeholder="t('deck', 'Board name')"
+				:placeholder="t('task_deck', 'Board name')"
 				type="text"
 				required />
 			<NcButton type="tertiary"
 				:disabled="loading"
 				native-type="submit"
-				:title="t('deck', 'Cancel edit')"
+				:title="t('task_deck', 'Cancel edit')"
 				@click.stop.prevent="cancelEdit">
 				<template #icon>
 					<CloseIcon :size="20" />
@@ -141,7 +141,7 @@
 			<NcButton type="tertiary"
 				native-type="submit"
 				:disabled="loading"
-				:title="t('deck', 'Save board')">
+				:title="t('task_deck', 'Save board')">
 				<template #icon>
 					<CheckIcon v-if="!loading" :size="20" />
 					<NcLoadingIcon v-else :size="20" />
@@ -168,7 +168,7 @@ import BoardCloneModal from './BoardCloneModal.vue'
 import BoardExportModal from './BoardExportModal.vue'
 import { showLoading } from '@nextcloud/dialogs'
 
-const canCreateState = loadState('deck', 'canCreate')
+const canCreateState = loadState('task_deck', 'canCreate')
 
 export default {
 	name: 'AppNavigationBoard',
@@ -225,7 +225,7 @@ export default {
 			return this.board.color
 		},
 		undoText() {
-			return t('deck', 'Board {0} deleted', [this.board.title])
+			return t('task_deck', 'Board {0} deleted', [this.board.title])
 		},
 		routeTo() {
 			return {
@@ -248,11 +248,11 @@ export default {
 		},
 		dueDateReminderText() {
 			if (this.board.settings['notify-due'] === 'all') {
-				return t('deck', 'All cards')
+				return t('task_deck', 'All cards')
 			} else if (this.board.settings['notify-due'] === 'assigned') {
-				return t('deck', 'Only assigned cards')
+				return t('task_deck', 'Only assigned cards')
 			} else if (this.board.settings['notify-due'] === 'off') {
-				return t('deck', 'No reminder')
+				return t('task_deck', 'No reminder')
 			}
 			return ''
 		},
@@ -288,7 +288,7 @@ export default {
 				}
 				this.$router.push({ name: 'board', params: { id: newBoard.id } })
 			} catch (e) {
-				OC.Notification.showTemporary(t('deck', 'An error occurred'))
+				OC.Notification.showTemporary(t('task_deck', 'An error occurred'))
 				console.error(e)
 			}
 		},
@@ -302,13 +302,13 @@ export default {
 		},
 		actionDelete() {
 			OC.dialogs.confirmDestructive(
-				t('deck', 'Are you sure you want to delete the board {title}? This will delete all the data of this board including archived cards.', { title: this.board.title }),
-				t('deck', 'Delete the board?'),
+				t('task_deck', 'Are you sure you want to delete the board {title}? This will delete all the data of this board including archived cards.', { title: this.board.title }),
+				t('task_deck', 'Delete the board?'),
 				{
 					type: OC.dialogs.YES_NO_BUTTONS,
-					confirm: t('deck', 'Delete'),
+					confirm: t('task_deck', 'Delete'),
 					confirmClasses: 'error',
-					cancel: t('deck', 'Cancel'),
+					cancel: t('task_deck', 'Cancel'),
 				},
 				(result) => {
 					if (result) {
@@ -358,7 +358,7 @@ export default {
 		},
 		async onExportBoard(format) {
 			this.exportModalOpen = false
-			const loadingToast = showLoading(t('deck', 'Exporting board...'))
+			const loadingToast = showLoading(t('task_deck', 'Exporting board...'))
 			await this.boardApi.exportBoard(this.board, format)
 			loadingToast.hideToast()
 		},
@@ -387,7 +387,7 @@ export default {
 					this.loading = false
 					this.$router.push({ name: 'board', params: { id: newBoard.id } })
 				} catch (e) {
-					OC.Notification.showTemporary(t('deck', 'An error occurred'))
+					OC.Notification.showTemporary(t('task_deck', 'An error occurred'))
 					console.error(e)
 				}
 			}

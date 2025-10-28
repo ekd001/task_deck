@@ -20,15 +20,15 @@ let syncRunning = false
  * @param token
  */
 function isOurSessionToken(token) {
-	if (axios.defaults.headers['x-nc-deck-session']
-		&& axios.defaults.headers['x-nc-deck-session'].startsWith(token)) {
+	if (axios.defaults.headers['x-nc-task_deck-session']
+		&& axios.defaults.headers['x-nc-task_deck-session'].startsWith(token)) {
 		return true
 	} else {
 		return false
 	}
 }
 
-hasPush = listen('deck_board_update', (name, body) => {
+hasPush = listen('task_deck_board_update', (name, body) => {
 	// ignore update events which we have triggered ourselves
 	if (isOurSessionToken(body._causingSessionToken)) return
 
@@ -39,7 +39,7 @@ hasPush = listen('deck_board_update', (name, body) => {
 	store.dispatch('refreshBoard', currentBoardId)
 })
 
-listen('deck_card_update', (name, body) => {
+listen('task_deck_card_update', (name, body) => {
 
 	// ignore update events which we have triggered ourselves
 	if (isOurSessionToken(body._causingSessionToken)) return
@@ -80,7 +80,7 @@ export function createSession(boardId) {
 		tokenPromise = sessionApi.createSession(boardId).then(res => res.token)
 		tokenPromise.then((t) => {
 			token = t
-			axios.defaults.headers['x-nc-deck-session'] = t
+			axios.defaults.headers['x-nc-task_deck-session'] = t
 		})
 	}
 	create()
@@ -104,7 +104,7 @@ export function createSession(boardId) {
 				// create a fresh session
 				create()
 			} else {
-				console.error('Failed to sync deck session', err)
+				console.error('Failed to sync task_deck session', err)
 			}
 		} finally {
 			syncRunning = false
@@ -120,7 +120,7 @@ export function createSession(boardId) {
 			sessionApi.closeSessionViaBeacon(boardId, token)
 			tokenPromise = null
 			token = null
-			delete axios.defaults.headers['x-nc-deck-session']
+			delete axios.defaults.headers['x-nc-task_deck-session']
 
 			// stop session refresh interval
 			clearInterval(interval)
@@ -147,7 +147,7 @@ export function createSession(boardId) {
 				await sessionApi.closeSession(boardId, token)
 				tokenPromise = null
 				token = null
-				delete axios.defaults.headers['x-nc-deck-session']
+				delete axios.defaults.headers['x-nc-task_deck-session']
 			}
 		},
 	}

@@ -26,7 +26,7 @@
 			<NcCollectionList v-if="card.id"
 				:id="`${card.id}`"
 				:name="card.title"
-				type="deck-card" />
+				type="task_deck-card" />
 		</div>
 
 		<Description :key="card.id"
@@ -115,8 +115,8 @@ export default {
 			}
 
 			this.copiedCard = JSON.parse(JSON.stringify(this.card))
-			localStorage.setItem('deck.selectedBoardId', this.currentBoard.id)
-			localStorage.setItem('deck.selectedStackId', this.card.stackId)
+			localStorage.setItem('task_deck.selectedBoardId', this.currentBoard.id)
+			localStorage.setItem('task_deck.selectedStackId', this.card.stackId)
 		},
 
 		assignUserToCard(user) {

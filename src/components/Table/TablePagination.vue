@@ -11,12 +11,12 @@
 				<template #icon>
 					<ChevronLeftIcon :size="20" />
 				</template>
-				{{ t('deck', 'Précédent') }}
+				{{ t('task_deck', 'Précédent') }}
 			</NcButton>
 
 			<!-- Informations de page -->
 			<div class="pagination-info">
-				{{ t('deck', 'Page {current} sur {total}', { current: currentPage, total: totalPages }) }}
+				{{ t('task_deck', 'Page {current} sur {total}', { current: currentPage, total: totalPages }) }}
 			</div>
 
 			<!-- Bouton suivant -->
@@ -25,7 +25,7 @@
 				@click="goToPage(currentPage + 1)"
 				type="tertiary"
 				class="pagination-btn">
-				{{ t('deck', 'Suivant') }}
+				{{ t('task_deck', 'Suivant') }}
 				<template #icon>
 					<ChevronRightIcon :size="20" />
 				</template>
@@ -34,7 +34,7 @@
 
 		<!-- Sélecteur de page rapide -->
 		<div v-if="totalPages > 1" class="page-jump">
-			<label for="page-select">{{ t('deck', 'Aller à:') }}</label>
+			<label for="page-select">{{ t('task_deck', 'Aller à:') }}</label>
 			<select id="page-select" :value="currentPage" @change="onPageSelect($event.target.value)">
 				<option v-for="page in totalPages" :key="page" :value="page">
 					{{ page }}

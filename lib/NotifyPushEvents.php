@@ -10,6 +10,6 @@ declare(strict_types=1);
 namespace OCA\TaskDeck;
 
 class NotifyPushEvents {
-	public const DeckBoardUpdate = 'deck_board_update';
-	public const DeckCardUpdate = 'deck_card_update';
+	public const DeckBoardUpdate = 'task_deck_board_update';
+	public const DeckCardUpdate = 'task_deck_card_update';
 }

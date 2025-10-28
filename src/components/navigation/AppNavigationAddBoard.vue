@@ -4,7 +4,7 @@
 -->
 <template>
 	<NcAppNavigationItem v-if="!editing"
-		:name="t('deck', 'Add board')"
+		:name="t('task_deck', 'Add board')"
 		icon="icon-add"
 		@click.prevent.stop="startCreateBoard" />
 	<div v-else class="board-create">
@@ -15,12 +15,12 @@
 			<NcTextField ref="inputField"
 				:disable="loading"
 				:value.sync="value"
-				:placeholder="t('deck', 'Board name')"
+				:placeholder="t('task_deck', 'Board name')"
 				type="text"
 				required />
 			<NcButton type="tertiary"
 				:disabled="loading"
-				:title="t('deck', 'Cancel edit')"
+				:title="t('task_deck', 'Cancel edit')"
 				@click.stop.prevent="cancelEdit">
 				<template #icon>
 					<CloseIcon :size="20" />
@@ -29,7 +29,7 @@
 			<NcButton type="tertiary"
 				native-type="submit"
 				:disabled="loading"
-				:title="t('deck', 'Save board')">
+				:title="t('task_deck', 'Save board')">
 				<template #icon>
 					<CheckIcon v-if="!loading" :size="20" />
 					<NcLoadingIcon v-else :size="20" />

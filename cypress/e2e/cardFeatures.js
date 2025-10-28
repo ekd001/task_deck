@@ -17,7 +17,7 @@ const auth = {
 const useModal = (useModal) => {
 	return cy.request({
 		method: 'POST',
-		url: `${Cypress.env('baseUrl')}/ocs/v2.php/apps/deck/api/v1.0/config/cardDetailsInModal?format=json`,
+		url: `${Cypress.env('baseUrl')}/ocs/v2.php/apps/task_deck/api/v1.0/config/cardDetailsInModal?format=json`,
 		auth,
 		body: { value: useModal },
 	}).then((response) => {
@@ -43,7 +43,7 @@ describe('Card', function () {
 	})
 
 	it('Can add a card', function () {
-		cy.visit(`/apps/deck/#/board/${boardId}`)
+		cy.visit(`/apps/task_deck/#/board/${boardId}`)
 		const newCardTitle = 'Write some cypress tests'
 
 		cy.getNavigationEntry(boardData.title)
@@ -64,10 +64,10 @@ describe('Card', function () {
 	})
 
 	it('Create card from overview', function () {
-		cy.visit(`/apps/deck/#/`)
+		cy.visit(`/apps/task_deck/#/`)
 		const newCardTitle = 'Test create from overview'
-		cy.intercept({ method: 'POST', url: '**/apps/deck/cards' }).as('save')
-		cy.intercept({ method: 'GET', url: '**/apps/deck/boards/*' }).as('getBoard')
+		cy.intercept({ method: 'POST', url: '**/apps/task_deck/cards' }).as('save')
+		cy.intercept({ method: 'GET', url: '**/apps/task_deck/boards/*' }).as('getBoard')
 
 		cy.get('.button-vue[aria-label*="Add card"]')
 			.first().click()
@@ -88,14 +88,14 @@ describe('Card', function () {
 		cy.wait('@save', { timeout: 7000 })
 
 		cy.reload()
-		cy.visit(`/apps/deck/#/board/${boardId}`)
+		cy.visit(`/apps/task_deck/#/board/${boardId}`)
 		cy.get('.board .stack').eq(0).within(() => {
 			cy.get(`.card:contains("${newCardTitle}")`).should('be.visible')
 		})
 	})
 
 	it('Card with link reference', () => {
-		cy.visit(`/apps/deck/#/board/${boardId}`)
+		cy.visit(`/apps/task_deck/#/board/${boardId}`)
 		const absoluteUrl = `https://example.com`
 		cy.get('.board .stack').eq(0).within(() => {
 			cy.get('.button-vue[aria-label*="Add card"]')
@@ -116,7 +116,7 @@ describe('Card', function () {
 	})
 
 	it('Rename card with link', () => {
-		cy.visit(`/apps/deck/#/board/${boardId}`)
+		cy.visit(`/apps/task_deck/#/board/${boardId}`)
 		const absoluteUrl = `https://example.com`
 		const plainTitle = 'New title'
 		cy.get('.board .stack').eq(0).within(() => {
@@ -161,7 +161,7 @@ describe('Card', function () {
 		beforeEach(function () {
 			cy.login(user)
 			useModal(true).then(() => {
-				cy.visit(`/apps/deck/#/board/${boardId}`)
+				cy.visit(`/apps/task_deck/#/board/${boardId}`)
 			})
 		})
 
@@ -194,7 +194,7 @@ describe('Card', function () {
 
 		it('Shows the modal with the editor', () => {
 			cy.get('.card:contains("Hello world")').should('be.visible').click()
-			cy.intercept({ method: 'PUT', url: '**/apps/deck/cards/*' }).as('save')
+			cy.intercept({ method: 'PUT', url: '**/apps/task_deck/cards/*' }).as('save')
 			cy.get('.modal__card').should('be.visible')
 			cy.get('.app-sidebar-header__mainname').contains('Hello world')
 			cy.get('.modal__card .ProseMirror h1').contains('Hello world').should('be.visible')
@@ -213,14 +213,14 @@ describe('Card', function () {
 
 		it('Smart picker', () => {
 			const newCardTitle = 'Test smart picker'
-			cy.intercept({ method: 'POST', url: '**/apps/deck/cards' }).as('save')
-			cy.intercept({ method: 'GET', url: '**/apps/deck/boards/*' }).as('getBoard')
+			cy.intercept({ method: 'POST', url: '**/apps/task_deck/cards' }).as('save')
+			cy.intercept({ method: 'GET', url: '**/apps/task_deck/boards/*' }).as('getBoard')
 			cy.get('.card:contains("Hello world")').should('be.visible').click()
 			cy.get('.modal__card').should('be.visible')
 			cy.get('.modal__card .ProseMirror h1')
 				.click()
 				.type('{enter}/create')
-			cy.get('.suggestion-list__item.is-selected').should('be.visible').contains('Create a new deck card')
+			cy.get('.suggestion-list__item.is-selected').should('be.visible').contains('Create a new task_deck card')
 			cy.get('.suggestion-list__item.is-selected .link-picker__item').click()
 			cy.get('.reference-picker-modal--content .reference-picker').should('be.visible')
 			cy.get('.reference-picker-modal--content .reference-picker').contains('Create a new card')
@@ -229,9 +229,9 @@ describe('Card', function () {
 			cy.get('.reference-picker-modal--content .reference-picker .multiselect-list').should('be.visible').contains(boardData.stacks[0].title)
 			cy.get('.reference-picker-modal--content .reference-picker button.button-vue--vue-primary').should('be.visible').click()
 			cy.wait('@save', { timeout: 7000 })
-			cy.get('.modal__card .ProseMirror').contains('/index.php/apps/deck/card/').should('have.length', 1)
+			cy.get('.modal__card .ProseMirror').contains('/index.php/apps/task_deck/card/').should('have.length', 1)
 
-			cy.visit(`/apps/deck/board/${boardId}`)
+			cy.visit(`/apps/task_deck/board/${boardId}`)
 			cy.reload()
 			cy.get('.board .stack').eq(0).within(() => {
 				cy.get(`.card:contains("${newCardTitle}")`).should('be.visible')
@@ -243,7 +243,7 @@ describe('Card', function () {
 		beforeEach(function () {
 			cy.login(user)
 			useModal(false).then(() => {
-				cy.visit(`/apps/deck/#/board/${boardId}`)
+				cy.visit(`/apps/task_deck/#/board/${boardId}`)
 			})
 		})
 
@@ -326,7 +326,7 @@ describe('Card', function () {
 		beforeEach(function () {
 			cy.login(user)
 			useModal(false).then(() => {
-				cy.visit(`/apps/deck/#/board/${boardId}`)
+				cy.visit(`/apps/task_deck/#/board/${boardId}`)
 			})
 		})
 
@@ -371,7 +371,7 @@ describe('Card', function () {
 		})
 
 		it('clone card', () => {
-			cy.intercept({ method: 'POST', url: '**/apps/deck/**/cards/*/clone' }).as('clone')
+			cy.intercept({ method: 'POST', url: '**/apps/task_deck/**/cards/*/clone' }).as('clone')
 			cy.get('.card:contains("Hello world")').should('be.visible').click()
 			cy.get('#app-sidebar-vue')
 				.find('.ProseMirror h1').contains('Hello world').should('be.visible')

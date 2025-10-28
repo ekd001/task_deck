@@ -4,10 +4,10 @@
 -->
 
 <template>
-	<div v-if="interactive" class="deck-board-reference-interactive">
+	<div v-if="interactive" class="task_deck-board-reference-interactive">
 		<Board :id="board.id" />
 	</div>
-	<div v-else class="deck-board-reference">
+	<div v-else class="task_deck-board-reference">
 		<div class="line">
 			<DeckIcon :size="20" class="title-icon" />
 			<strong>
@@ -20,7 +20,7 @@
 			</strong>
 		</div>
 		<div class="line">
-			{{ t('deck', 'Owner') + ': ' }}
+			{{ t('task_deck', 'Owner') + ': ' }}
 			<NcUserBubble :user="boardOwnerUserId"
 				:display-name="boardOwnerDisplayName" />
 		</div>
@@ -81,10 +81,10 @@ export default {
 			return this.richObject.board
 		},
 		boardLink() {
-			return generateUrl('/apps/deck/#/board/{boardId}', { boardId: this.board.id })
+			return generateUrl('/apps/task_deck/#/board/{boardId}', { boardId: this.board.id })
 		},
 		boardTooltip() {
-			return t('deck', 'Deck board {name}\n* Last modified on {lastMod}', {
+			return t('task_deck', 'Deck board {name}\n* Last modified on {lastMod}', {
 				name: this.board.title,
 				lastMod: moment.unix(this.board.lastModified).format('LLL'),
 			})
@@ -105,7 +105,7 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.deck-board-reference {
+.task_deck-board-reference {
 	width: 100%;
 	// needed for the specific case of Text
 	.editor__content & {
@@ -132,7 +132,7 @@ export default {
 	}
 }
 
-.deck-board-reference-interactive {
+.task_deck-board-reference-interactive {
 	width: 100%;
 	min-height: min(50vh, calc(100vh - 100px));
 	max-height: calc(100vh - 120px);

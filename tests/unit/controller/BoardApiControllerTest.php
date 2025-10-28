@@ -31,7 +31,7 @@ use OCP\AppFramework\Http\DataResponse;
 use OCP\IRequest;
 
 class BoardApiControllerTest extends \Test\TestCase {
-	private $appName = 'deck';
+	private $appName = 'task_deck';
 	private $request;
 	private $userId = 'admin';
 	private $controller;

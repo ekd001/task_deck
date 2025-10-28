@@ -4,9 +4,9 @@
   - SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
-    <id>deck</id>
+    <id>task_deck</id>
     <name>Task Deck</name>
-    <summary>Task Deck est un outil d'organisation de type tableau ou Kanban basée sur l'application deck qui a pour objectif de transformer la correspondance en tâches actionnables</summary>
+    <summary>Task Deck est un outil d'organisation de type tableau ou Kanban basée sur l'application task_deck qui a pour objectif de transformer la correspondance en tâches actionnables</summary>
     <description>Task Deck  vous aide à mieux gérer les communications importantes.
 		Il reçoit les informations des courriers Maarch et la correspondance administrative, puis les transforme en tâches structurées pour simplifier votre travail.
 		C'est un outil performant pour les organisations qui traitent de nombreuses communications.
@@ -20,16 +20,16 @@
         <dav/>
     </types>
     <documentation>
-        <user>https://deck.readthedocs.io/en/latest/User_documentation_en/</user>
-        <developer>https://deck.readthedocs.io/en/latest/API/</developer>
+        <user>https://task_deck.readthedocs.io/en/latest/User_documentation_en/</user>
+        <developer>https://task_deck.readthedocs.io/en/latest/API/</developer>
     </documentation>
     <category>organization</category>
     <category>office</category>
-    <website>https://github.com/nextcloud/deck</website>
-    <bugs>https://github.com/nextcloud/deck/issues</bugs>
-    <repository type="git">https://github.com/nextcloud/deck.git</repository>
-    <screenshot>https://download.bitgrid.net/nextcloud/deck/screenshots/1.0/Deck-1.png</screenshot>
-    <screenshot>https://download.bitgrid.net/nextcloud/deck/screenshots/1.0/Deck-2.png</screenshot>
+    <website>https://github.com/nextcloud/task_deck</website>
+    <bugs>https://github.com/nextcloud/task_deck/issues</bugs>
+    <repository type="git">https://github.com/nextcloud/task_deck.git</repository>
+    <screenshot>https://download.bitgrid.net/nextcloud/task_deck/screenshots/1.0/Deck-1.png</screenshot>
+    <screenshot>https://download.bitgrid.net/nextcloud/task_deck/screenshots/1.0/Deck-2.png</screenshot>
     <dependencies>
         <database min-version="9.4">pgsql</database>
         <database>sqlite</database>
@@ -75,8 +75,8 @@
     <navigations>
         <navigation>
             <name>Task Deck</name>
-            <route>deck.page.index</route>
-            <icon>deck.svg</icon>
+            <route>task_deck.page.index</route>
+            <icon>task_deck.svg</icon>
             <order>10</order>
         </navigation>
     </navigations>

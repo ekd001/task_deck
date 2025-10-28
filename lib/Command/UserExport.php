@@ -36,7 +36,7 @@ class UserExport extends Command {
 
 	protected function configure() {
 		$this
-			->setName('deck:export')
+			->setName('task_deck:export')
 			->setDescription('Export a JSON dump of user data')
 			->addArgument(
 				'user-id',
@@ -90,7 +90,7 @@ class UserExport extends Command {
 		}
 		$output->writeln(json_encode(
 			$legacyFormat ? $data : [
-				'version' => $this->appManager->getAppVersion('deck'),
+				'version' => $this->appManager->getAppVersion('task_deck'),
 				'boards' => $data
 			],
 			JSON_PRETTY_PRINT));

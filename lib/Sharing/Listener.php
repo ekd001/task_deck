@@ -48,7 +48,7 @@ class Listener {
 	public function overwriteShareTarget(BeforeShareCreatedEvent $event): void {
 		$share = $event->getShare();
 
-		if ($share->getShareType() !== IShare::TYPE_DECK
+		if ($share->getShareType() !== DeckShareProvider::SHARE_TYPE_DECK
 			&& $share->getShareType() !== DeckShareProvider::SHARE_TYPE_DECK_USER) {
 			return;
 		}
@@ -62,7 +62,7 @@ class Listener {
 		$share = $event->getShare();
 		$view = $event->getView();
 
-		if ($share->getShareType() !== IShare::TYPE_DECK
+		if ($share->getShareType() !== DeckShareProvider::SHARE_TYPE_DECK
 			&& $share->getShareType() !== DeckShareProvider::SHARE_TYPE_DECK_USER) {
 			return;
 		}

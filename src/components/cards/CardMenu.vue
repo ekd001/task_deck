@@ -7,7 +7,7 @@
 	<div v-if="card" class="card-menu" @click.stop.prevent>
 		<NcButton v-if="card.referenceData"
 			type="tertiary"
-			:title="t('deck','Open link')"
+			:title="t('task_deck','Open link')"
 			@click="openLink">
 			<template #icon>
 				<LinkIcon :size="20" />

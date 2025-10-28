@@ -24,7 +24,7 @@
 							<NcActionButton :disabled="!editLabelObjValidated"
 								icon="icon-close"
 								@click="editingLabelId = null">
-								{{ t('deck', 'Cancel') }}
+								{{ t('task_deck', 'Cancel') }}
 							</NcActionButton>
 						</NcActions>
 					</form>
@@ -42,12 +42,12 @@
 
 					<NcActions v-if="canManage && !isArchived">
 						<NcActionButton icon="icon-rename" @click="clickEdit(label)">
-							{{ t('deck', 'Edit') }}
+							{{ t('task_deck', 'Edit') }}
 						</NcActionButton>
 					</NcActions>
 					<NcActions v-if="canManage && !isArchived">
 						<NcActionButton icon="icon-delete" @click="deleteLabel(label.id)">
-							{{ t('deck', 'Delete') }}
+							{{ t('task_deck', 'Delete') }}
 						</NcActionButton>
 					</NcActions>
 				</template>
@@ -69,7 +69,7 @@
 						class="icon-confirm">
 					<NcActions>
 						<NcActionButton icon="icon-close" @click="addLabel=false">
-							{{ t('deck', 'Cancel') }}
+							{{ t('task_deck', 'Cancel') }}
 						</NcActionButton>
 					</NcActions>
 				</form>
@@ -78,7 +78,7 @@
 				</p>
 			</li>
 			<button v-if="canManage && !isArchived" @click="clickShowAddLabel()">
-				<span class="icon-add" />{{ t('deck', 'Add a new tag') }}
+				<span class="icon-add" />{{ t('task_deck', 'Add a new tag') }}
 			</button>
 		</ul>
 	</div>
@@ -104,7 +104,7 @@ export default {
 			editingLabel: null,
 			addLabelObj: null,
 			addLabel: false,
-			missingDataLabel: t('deck', 'title and color value must be provided'),
+			missingDataLabel: t('task_deck', 'title and color value must be provided'),
 			defaultColors: ['31CC7C', '17CCC', 'FF7A66', 'F1DB50', '7C31CC', 'CC317C', '3A3B3D', 'CACBCD'],
 		}
 	},

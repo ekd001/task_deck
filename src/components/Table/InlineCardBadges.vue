@@ -30,7 +30,7 @@
 				</div>
 
 				<!-- Checklist -->
-				<div v-if="card.description && checkListCount > 0" class="badge-item" :title="t('deck', 'Todo items')">
+				<div v-if="card.description && checkListCount > 0" class="badge-item" :title="t('task_deck', 'Todo items')">
 					<CheckmarkIcon :size="14" />
 					<span class="badge-count">{{ checkListCheckedCount }}/{{ checkListCount }}</span>
 				</div>
@@ -141,7 +141,7 @@ export default {
 		},
 		commentsHint() {
 			if (this.card.commentsUnread > 0) {
-				return t('deck', '{count} comments, {unread} unread', {
+				return t('task_deck', '{count} comments, {unread} unread', {
 					count: this.card.commentsCount,
 					unread: this.card.commentsUnread,
 				})
@@ -179,7 +179,7 @@ export default {
 		otherAvatars() {
 			if (this.card.assignedUsers.length <= 1) return ''
 			const others = this.card.assignedUsers.slice(1).map(user => user.participant.displayname)
-			return t('deck', 'Also assigned to: {users}', { 
+			return t('task_deck', 'Also assigned to: {users}', { 
 				users: others.join(', ') 
 			})
 		},

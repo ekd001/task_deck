@@ -22,14 +22,14 @@
 							<NcAvatar v-if="user.type === 1"
 								:user="user.participant.uid"
 								:display-name="user.participant.displayname"
-								:tooltip-message="user.participant.displayname + ' ' + t('deck', '(Group)')"
+								:tooltip-message="user.participant.displayname + ' ' + t('task_deck', '(Group)')"
 								:is-no-user="true"
 								:disable-="true"
 								:size="32" />
 							<NcAvatar v-if="user.type === 7"
 								:user="user.participant.uid"
 								:display-name="user.participant.displayname"
-								:tooltip-message="user.participant.displayname + ' ' + t('deck', '(Team)')"
+								:tooltip-message="user.participant.displayname + ' ' + t('task_deck', '(Team)')"
 								:is-no-user="true"
 								:disable-="true"
 								:size="32" />
@@ -121,7 +121,7 @@ export default {
 					return {
 						href: '#',
 						icon: this.avatarUrl(session),
-						text: session.participant.displayname + (session.type === 1 ? ' ' + t('deck', '(group)') : ''),
+						text: session.participant.displayname + (session.type === 1 ? ' ' + t('task_deck', '(group)') : ''),
 					}
 				}),
 			]

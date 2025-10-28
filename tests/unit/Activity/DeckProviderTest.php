@@ -88,7 +88,7 @@ class DeckProviderTest extends TestCase {
 	private function mockEvent($objectType, $objectId, $objectName, $subject, $subjectParameters = []) {
 		$data = [];
 		$event = $this->createMock(IEvent::class);
-		$event->expects($this->any())->method('getApp')->willReturn('deck');
+		$event->expects($this->any())->method('getApp')->willReturn('task_deck');
 		$event->expects($this->any())->method('getSubject')->willReturn($subject);
 		$event->expects($this->any())->method('getSubjectParameters')->willReturn($subjectParameters);
 		$event->expects($this->any())->method('getObjectType')->willReturn($objectType);
@@ -119,7 +119,7 @@ class DeckProviderTest extends TestCase {
 	public function testParseFailureApp() {
 		$this->expectException(\InvalidArgumentException::class);
 		$event = $this->createMock(IEvent::class);
-		$event->expects($this->once())->method('getApp')->willReturn('notdeck');
+		$event->expects($this->once())->method('getApp')->willReturn('nottask_deck');
 		$this->provider->parse('en_US', $event, $event);
 	}
 
@@ -129,7 +129,7 @@ class DeckProviderTest extends TestCase {
 			[ActivityManager::SUBJECT_CARD_CREATE, 'files', 'add-color.svg'],
 			[ActivityManager::SUBJECT_CARD_UPDATE, 'files', 'change.svg'],
 			[ActivityManager::SUBJECT_CARD_DELETE, 'files', 'delete-color.svg'],
-			[ActivityManager::SUBJECT_CARD_UPDATE_ARCHIVE, 'deck', 'archive.svg'],
+			[ActivityManager::SUBJECT_CARD_UPDATE_ARCHIVE, 'task_deck', 'archive.svg'],
 			[ActivityManager::SUBJECT_CARD_RESTORE, 'core', 'actions/history.svg'],
 			[ActivityManager::SUBJECT_ATTACHMENT_UPDATE, 'core', 'places/files.svg'],
 		];
@@ -163,11 +163,11 @@ class DeckProviderTest extends TestCase {
 	public function testDeckUrl() {
 		$this->urlGenerator->expects($this->once())
 			->method('linkToRouteAbsolute')
-			->with('deck.page.index')
-			->willReturn('http://localhost/index.php/apps/deck/');
+			->with('task_deck.page.index')
+			->willReturn('http://localhost/index.php/apps/task_deck/');
 		$this->assertEquals(
-			'http://localhost/index.php/apps/deck/board/1/card/1',
-			$this->provider->deckUrl('board/1/card/1')
+			'http://localhost/index.php/apps/task_deck/board/1/card/1',
+			$this->provider->task_deckUrl('board/1/card/1')
 		);
 	}
 
@@ -190,7 +190,7 @@ class DeckProviderTest extends TestCase {
 		$richTextFormater = $this->createMock(IRichTextFormatter::class);
 		$event = new Event($richValidator, $richTextFormater);
 
-		$event->setApp('deck');
+		$event->setApp('task_deck');
 		$event->setSubject(ActivityManager::SUBJECT_BOARD_CREATE);
 		$event->setAffectedUser($this->userId);
 		$event->setAuthor($this->userId);
@@ -232,7 +232,7 @@ class DeckProviderTest extends TestCase {
 		$richTextFormater = $this->createMock(IRichTextFormatter::class);
 		$event = new Event($richValidator, $richTextFormater);
 
-		$event->setApp('deck');
+		$event->setApp('task_deck');
 		$event->setSubject(ActivityManager::SUBJECT_CARD_CREATE, ['card' => new Card()]);
 		$event->setAffectedUser($this->userId);
 		$event->setAuthor($this->userId);
@@ -276,7 +276,7 @@ class DeckProviderTest extends TestCase {
 		$richTextFormater = $this->createMock(IRichTextFormatter::class);
 		$event = new Event($richValidator, $richTextFormater);
 
-		$event->setApp('deck');
+		$event->setApp('task_deck');
 		$event->setSubject(ActivityManager::SUBJECT_CARD_UPDATE_DESCRIPTION, [
 			'before' => 'ABC',
 			'after' => 'BCD',

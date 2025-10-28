@@ -33,7 +33,7 @@
 						dir="auto"
 						type="text"
 						required="required">
-					<input title="t('deck', 'Edit list title')"
+					<input title="t('task_deck', 'Edit list title')"
 						class="icon-confirm"
 						type="submit"
 						value="">
@@ -44,21 +44,21 @@
 					<template #icon>
 						<ArchiveIcon decorative />
 					</template>
-					{{ t('deck', 'Archive all cards') }}
+					{{ t('task_deck', 'Archive all cards') }}
 				</NcActionButton>
 				<NcActionButton v-if="showArchived" @click="modalArchivAllCardsShow=true">
 					<template #icon>
 						<ArchiveIcon decorative />
 					</template>
-					{{ t('deck', 'Unarchive all cards') }}
+					{{ t('task_deck', 'Unarchive all cards') }}
 				</NcActionButton>
 				<NcActionButton icon="icon-delete" @click="deleteStack(stack)">
-					{{ t('deck', 'Delete list') }}
+					{{ t('task_deck', 'Delete list') }}
 				</NcActionButton>
 			</NcActions>
 			<NcActions v-if="canEdit && !showArchived && !isArchived">
 				<NcActionButton data-cy="action:add-card" @click.stop="showAddCard=true">
-					{{ t('deck', 'Add card') }}
+					{{ t('task_deck', 'Add card') }}
 					<template #icon>
 						<CardPlusOutline :size="20" />
 					</template>
@@ -69,21 +69,21 @@
 		<NcModal v-if="modalArchivAllCardsShow" @close="modalArchivAllCardsShow=false">
 			<div class="modal__content">
 				<h3 v-if="!showArchived">
-					{{ t('deck', 'Archive all cards in this list') }}
+					{{ t('task_deck', 'Archive all cards in this list') }}
 				</h3>
 				<h3 v-else>
-					{{ t('deck', 'Unarchive all cards in this list') }}
+					{{ t('task_deck', 'Unarchive all cards in this list') }}
 				</h3>
 
 				<progress :value="stackTransfer.current" :max="stackTransfer.total" />
 				<button v-if="!showArchived" class="primary" @click="setArchivedToAllCardsFromStack(stack, !showArchived)">
-					{{ t('deck', 'Archive all cards') }}
+					{{ t('task_deck', 'Archive all cards') }}
 				</button>
 				<button v-else class="primary" @click="setArchivedToAllCardsFromStack(stack, !showArchived)">
-					{{ t('deck', 'Unarchive all cards') }}
+					{{ t('task_deck', 'Unarchive all cards') }}
 				</button>
 				<button @click="modalArchivAllCardsShow=false">
-					{{ t('deck', 'Cancel') }}
+					{{ t('task_deck', 'Cancel') }}
 				</button>
 			</div>
 		</NcModal>
@@ -111,14 +111,14 @@
 			<div v-show="showAddCard" class="stack__card-add">
 				<form :class="{ 'icon-loading-small': stateCardCreating }"
 					@submit.prevent.stop="clickAddCard()">
-					<label for="new-stack-input-main" class="hidden-visually">{{ t('deck', 'Add a new card') }}</label>
+					<label for="new-stack-input-main" class="hidden-visually">{{ t('task_deck', 'Add a new card') }}</label>
 					<input id="new-stack-input-main"
 						ref="newCardInput"
 						v-model="newCardTitle"
 						type="text"
 						class="no-close"
 						:disabled="stateCardCreating"
-						:placeholder="t('deck', 'Card name')"
+						:placeholder="t('task_deck', 'Card name')"
 						required
 						pattern=".*\S+.*"
 						@focus="onCreateCardFocus"
@@ -268,7 +268,7 @@ export default {
 		},
 		deleteStack(stack) {
 			this.$store.dispatch('deleteStack', stack)
-			showUndo(t('deck', 'List deleted'), () => this.$store.dispatch('stackUndoDelete', stack))
+			showUndo(t('task_deck', 'List deleted'), () => this.$store.dispatch('stackUndoDelete', stack))
 		},
 		setArchivedToAllCardsFromStack(stack, isArchived) {
 

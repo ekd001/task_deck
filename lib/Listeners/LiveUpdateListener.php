@@ -63,7 +63,7 @@ class LiveUpdateListener implements IEventListener {
 			// the web frontend is adding the Session-ID as a header
 			// TODO: verify the token! this currently allows to spoof a token from someone
 			// else, preventing this person from getting updates
-			$causingSessionToken = $this->request->getHeader('x-nc-deck-session');
+			$causingSessionToken = $this->request->getHeader('x-nc-task_deck-session');
 			if (
 				$event instanceof SessionCreatedEvent ||
 				$event instanceof SessionClosedEvent ||

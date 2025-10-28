@@ -3,33 +3,33 @@
   - SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <template>
-	<NcDialog :name="t('deck', 'Clone {boardTitle}', {boardTitle: boardTitle})" :show="true" @close="close(false)">
+	<NcDialog :name="t('task_deck', 'Clone {boardTitle}', {boardTitle: boardTitle})" :show="true" @close="close(false)">
 		<div class="modal__content">
 			<NcCheckboxRadioSwitch :checked.sync="withCards">
-				{{ t('deck', 'Clone cards') }}
+				{{ t('task_deck', 'Clone cards') }}
 			</NcCheckboxRadioSwitch>
 			<NcCheckboxRadioSwitch v-if="withCards" :checked.sync="withAssignments">
-				{{ t('deck', 'Clone assignments') }}
+				{{ t('task_deck', 'Clone assignments') }}
 			</NcCheckboxRadioSwitch>
 			<NcCheckboxRadioSwitch v-if="withCards" :checked.sync="withLabels">
-				{{ t('deck', 'Clone labels') }}
+				{{ t('task_deck', 'Clone labels') }}
 			</NcCheckboxRadioSwitch>
 			<NcCheckboxRadioSwitch v-if="withCards" :checked.sync="withDueDate">
-				{{ t('deck', 'Clone due dates') }}
+				{{ t('task_deck', 'Clone due dates') }}
 			</NcCheckboxRadioSwitch>
 			<div v-if="withCards" class="accordion" :class="{ 'is-open': accordionOpen }">
 				<div class="accordion__toggle" @click="accordionOpen = !accordionOpen">
 					<span class="accordion__toggle__icon">
 						‣
 					</span>
-					{{ t('deck', 'Advanced options') }}
+					{{ t('task_deck', 'Advanced options') }}
 				</div>
 				<div v-if="accordionOpen" class="accordion__content">
 					<NcCheckboxRadioSwitch v-if="withCards" :checked.sync="moveCardsToLeftStack">
-						{{ t('deck', 'Move all cards to the first list') }}
+						{{ t('task_deck', 'Move all cards to the first list') }}
 					</NcCheckboxRadioSwitch>
 					<NcCheckboxRadioSwitch v-if="withCards" :checked.sync="restoreArchivedCards">
-						{{ t('deck', 'Restore archived cards') }}
+						{{ t('task_deck', 'Restore archived cards') }}
 					</NcCheckboxRadioSwitch>
 				</div>
 			</div>
@@ -37,10 +37,10 @@
 
 		<template #actions>
 			<NcButton @click="cancel">
-				{{ t('deck', 'Cancel') }}
+				{{ t('task_deck', 'Cancel') }}
 			</NcButton>
 			<NcButton type="primary" @click="save">
-				{{ t('deck', 'Clone') }}
+				{{ t('task_deck', 'Clone') }}
 			</NcButton>
 		</template>
 	</NcDialog>

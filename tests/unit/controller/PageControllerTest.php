@@ -73,7 +73,7 @@ class PageControllerTest extends TestCase {
 		$this->config = $this->createMock(IConfig::class);
 
 		$this->controller = new PageController(
-			'deck',
+			'task_deck',
 			$this->request,
 			$this->permissionService,
 			$this->initialState,

@@ -36,7 +36,7 @@ class DeckProvider implements IProvider {
 	}
 
 	public function getId(): string {
-		return 'search-deck-card-board';
+		return 'search-task_deck-card-board';
 	}
 
 	public function getName(): string {
@@ -94,7 +94,7 @@ class DeckProvider implements IProvider {
 	}
 
 	public function getOrder(string $route, array $routeParameters): int {
-		if ($route === 'deck.Page.index') {
+		if ($route === 'task_deck.Page.index') {
 			return -5;
 		}
 		return 10;

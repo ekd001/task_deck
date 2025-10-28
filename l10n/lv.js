@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "deck",
+    "task_deck",
     {
     "You have renamed the board {before} to {board}" : "Tu pārdēvēji dēli {before} par {board}",
     "{user} has renamed the board {before} to {board}" : "{user} pārdēvēja dēli {before} par {board}",

@@ -30,7 +30,7 @@ use OCP\IURLGenerator;
  * @package OCA\Deck\Provider
  */
 class DeckProvider implements IFullTextSearchProvider {
-	public const DECK_PROVIDER_ID = 'deck';
+	public const DECK_PROVIDER_ID = 'task_deck';
 
 	private IL10N $l10n;
 	private IUrlGenerator $urlGenerator;
@@ -67,7 +67,7 @@ class DeckProvider implements IFullTextSearchProvider {
 	 * return name of the provider
 	 */
 	public function getName(): string {
-		return 'Deck';
+		return 'TaskDeck';
 	}
 
 
@@ -97,7 +97,7 @@ class DeckProvider implements IFullTextSearchProvider {
 
 	public function getSearchTemplate(): ISearchTemplate {
 		/** @psalm-var ISearchTemplate */
-		$template = new SearchTemplate('icon-deck', 'icons');
+		$template = new SearchTemplate('icon-task_deck', 'icons');
 
 		return $template;
 	}
@@ -220,7 +220,7 @@ class DeckProvider implements IFullTextSearchProvider {
 				$board =
 					$this->fullTextSearchService->getBoardFromCardId((int)$document->getId());
 				$path = '/board/' . $board->getId() . '/card/' . $document->getId();
-				$document->setLink($this->urlGenerator->linkToRoute('deck.page.index') . $path);
+				$document->setLink($this->urlGenerator->linkToRoute('task_deck.page.index') . $path);
 			} catch (DoesNotExistException $e) {
 			} catch (MultipleObjectsReturnedException $e) {
 			}

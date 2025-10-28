@@ -4,7 +4,7 @@
 -->
 
 <template>
-	<NcContent app-name="deck" :class="{ 'nav-hidden': !navShown, 'sidebar-hidden': !sidebarRouterView }">
+	<NcContent app-name="task_deck" :class="{ 'nav-hidden': !navShown, 'sidebar-hidden': !sidebarRouterView }">
 		<AppNavigation />
 		<NcAppContent :allow-swipe-navigation="false">
 			<router-view />
@@ -12,7 +12,7 @@
 
 		<div v-if="$route.params.id || $route.params.cardId">
 			<NcModal v-if="cardDetailsInModal && $route.params.cardId"
-				:name="t('deck', 'Card details')"
+				:name="t('task_deck', 'Card details')"
 				:clear-view-delay="0"
 				:close-button-contained="true"
 				size="large"
@@ -62,9 +62,9 @@ export default {
 			addButton: {
 				icon: 'icon-add',
 				classes: [],
-				text: t('deck', 'Add board'),
+				text: t('task_deck', 'Add board'),
 				edit: {
-					text: t('deck', 'Add board'),
+					text: t('task_deck', 'Add board'),
 					action: () => {
 					},
 					reset: () => {
@@ -100,7 +100,7 @@ export default {
 		},
 	},
 	created() {
-		const initialState = loadState('deck', 'initialBoards', null)
+		const initialState = loadState('task_deck', 'initialBoards', null)
 		if (initialState !== null) {
 			this.$store.dispatch('loadBoards')
 		}

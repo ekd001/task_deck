@@ -25,7 +25,7 @@ class CommentContext implements Context {
 	 */
 	public function postACommentWithContentOnTheCard($content) {
 		$card = $this->boardContext->getLastUsedCard();
-		$this->requestContext->sendOCSRequest('POST', '/apps/deck/api/v1.0/cards/' . $card['id'] . '/comments', [
+		$this->requestContext->sendOCSRequest('POST', '/apps/task_deck/api/v1.0/cards/' . $card['id'] . '/comments', [
 			'message' => $content,
 			'parentId' => null
 		]);
@@ -37,7 +37,7 @@ class CommentContext implements Context {
 	 */
 	public function getCommentsOnTheCard() {
 		$card = $this->boardContext->getLastUsedCard();
-		$this->requestContext->sendOCSRequest('GET', '/apps/deck/api/v1.0/cards/' . $card['id'] . '/comments');
+		$this->requestContext->sendOCSRequest('GET', '/apps/task_deck/api/v1.0/cards/' . $card['id'] . '/comments');
 	}
 
 	/**
@@ -45,7 +45,7 @@ class CommentContext implements Context {
 	 */
 	public function updateACommentWithContentOnTheCard($content) {
 		$card = $this->boardContext->getLastUsedCard();
-		$this->requestContext->sendOCSRequest('PUT', '/apps/deck/api/v1.0/cards/' . $card['id'] . '/comments/' . $this->lastComment['id'], [
+		$this->requestContext->sendOCSRequest('PUT', '/apps/task_deck/api/v1.0/cards/' . $card['id'] . '/comments/' . $this->lastComment['id'], [
 			'message' => $content,
 			'parentId' => null
 		]);
@@ -56,7 +56,7 @@ class CommentContext implements Context {
 	 */
 	public function deleteTheCommentOnTheCard() {
 		$card = $this->boardContext->getLastUsedCard();
-		$this->requestContext->sendOCSRequest('DELETE', '/apps/deck/api/v1.0/cards/' . $card['id'] . '/comments/' . $this->lastComment['id']);
+		$this->requestContext->sendOCSRequest('DELETE', '/apps/task_deck/api/v1.0/cards/' . $card['id'] . '/comments/' . $this->lastComment['id']);
 	}
 
 }

@@ -2,13 +2,13 @@
  * SPDX-FileCopyrightText: 2016 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-.icon-deck {
-	background-image: url(../img/deck-dark.svg);
+.icon-task_deck {
+	background-image: url(../img/task_deck-dark.svg);
 	filter: var(--background-invert-if-dark);
 }
 
-.icon-deck-white, .icon-deck.icon-white {
-	background-image: url(../img/deck.svg);
+.icon-task_deck-white, .icon-task_deck.icon-white {
+	background-image: url(../img/task_deck.svg);
 	filter: var(--background-invert-if-dark);
 }
 

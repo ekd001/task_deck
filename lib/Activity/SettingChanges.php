@@ -13,7 +13,7 @@ class SettingChanges extends SettingBase {
 	 * @since 11.0.0
 	 */
 	public function getIdentifier(): string {
-		return 'deck';
+		return 'task_deck';
 	}
 
 	/**

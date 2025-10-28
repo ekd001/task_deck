@@ -10,7 +10,7 @@
 		@close="closeSidebar">
 		<NcAppSidebarTab id="sharing"
 			:order="0"
-			:name="t('deck', 'Sharing')">
+			:name="t('task_deck', 'Sharing')">
 			<template #icon>
 				<SharingIcon :size="20" />
 			</template>
@@ -19,7 +19,7 @@
 
 		<NcAppSidebarTab id="tags"
 			:order="1"
-			:name="t('deck', 'Tags')">
+			:name="t('task_deck', 'Tags')">
 			<template #icon>
 				<TagsIcon :size="20" />
 			</template>
@@ -29,7 +29,7 @@
 		<NcAppSidebarTab v-if="canEdit"
 			id="deleted"
 			:order="2"
-			:name="t('deck', 'Deleted items')">
+			:name="t('task_deck', 'Deleted items')">
 			<template #icon>
 				<TrashIcon :size="20" />
 			</template>
@@ -39,7 +39,7 @@
 		<NcAppSidebarTab v-if="hasActivity"
 			id="activity"
 			:order="3"
-			:name="t('deck', 'Activity')">
+			:name="t('task_deck', 'Activity')">
 			<template #icon>
 				<ActivityIcon :size="20" />
 			</template>

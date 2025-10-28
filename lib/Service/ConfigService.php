@@ -17,16 +17,19 @@ use OCP\IConfig;
 use OCP\IGroup;
 use OCP\IGroupManager;
 use OCP\IUserSession;
+use OCP\IDBConnection;
 
 class ConfigService {
 	public const SETTING_BOARD_NOTIFICATION_DUE_OFF = 'off';
 	public const SETTING_BOARD_NOTIFICATION_DUE_ASSIGNED = 'assigned';
 	public const SETTING_BOARD_NOTIFICATION_DUE_ALL = 'all';
 	public const SETTING_BOARD_NOTIFICATION_DUE_DEFAULT = self::SETTING_BOARD_NOTIFICATION_DUE_ASSIGNED;
+	public const ATTACHMENTS_FOLDER = 'TaskDeck';
 
 	private IConfig $config;
 	private ?string $userId = null;
 	private IGroupManager $groupManager;
+	private IDBConnection $connection;
 
 	public function __construct(
 		IConfig $config,
@@ -35,6 +38,11 @@ class ConfigService {
 		$this->groupManager = $groupManager;
 		$this->config = $config;
 	}
+
+	public function getAttachmentFolder(): string {
+        // Retourne le chemin du dossier pour les attachements
+        return '/' . self::ATTACHMENTS_FOLDER;
+    }
 
 	public function getUserId(): ?string {
 		if (!$this->userId) {
@@ -207,19 +215,19 @@ class ConfigService {
 		return array_filter($groups);
 	}
 
-	public function getAttachmentFolder(?string $userId = null): string {
+	/*public function getAttachmentFolder(?string $userId = null): string {
 		if ($userId === null && $this->getUserId() === null) {
 			throw new NoPermissionException('Must be logged in get the attachment folder');
 		}
 
-		return $this->config->getUserValue($userId ?? $this->getUserId(), 'deck', 'attachment_folder', '/Deck');
-	}
+		return $this->config->getUserValue($userId ?? $this->getUserId(), 'task_deck', 'attachment_folder', '/TaskDeck');
+	}*/
 
 	public function setAttachmentFolder(?string $userId, string $path): void {
 		if ($userId === null && $this->getUserId() === null) {
 			throw new NoPermissionException('Must be logged in get the attachment folder');
 		}
 
-		$this->config->setUserValue($userId ?? $this->getUserId(), 'deck', 'attachment_folder', $path);
+		$this->config->setUserValue($userId ?? $this->getUserId(), 'task_deck', 'attachment_folder', $path);
 	}
 }

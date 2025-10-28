@@ -26,7 +26,7 @@ class CommentSearchResultEntry extends SearchResultEntry {
 			// TRANSLATORS This is describing the author and card title related to a comment e.g. "Jane on MyTask"
 			$l10n->t('%s on %s', [$commentAuthor, $card->getTitle()]),
 			$commentMessage,
-			$urlGenerator->linkToRouteAbsolute('deck.page.index') . '#/board/' . $card->getRelatedBoard()->getId() . '/card/' . $card->getId() . '/comments/' . $commentId, // $commentId
+			$urlGenerator->linkToRouteAbsolute('task_deck.page.index') . '#/board/' . $card->getRelatedBoard()->getId() . '/card/' . $card->getId() . '/comments/' . $commentId, // $commentId
 			'icon-comment');
 		$this->commentId = $commentId;
 	}

@@ -166,7 +166,7 @@ class TrelloApiService extends TrelloJsonService {
 		} catch (\Throwable $e) {
 			$this->logger->critical(
 				$e->getMessage(),
-				['app' => 'deck']
+				['app' => 'task_deck']
 			);
 			throw new \Exception($e->getMessage());
 		}

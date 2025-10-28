@@ -29,7 +29,7 @@ class AttachmentMapper extends DeckMapper implements IPermissionMapper {
 	 * @param IUserManager $userManager
 	 */
 	public function __construct(IDBConnection $db, CardMapper $cardMapper, IUserManager $userManager) {
-		parent::__construct($db, 'deck_attachment', Attachment::class);
+		parent::__construct($db, 'task_deck_attachment', Attachment::class);
 		$this->cardMapper = $cardMapper;
 		$this->userManager = $userManager;
 		$this->qb = $this->db->getQueryBuilder();

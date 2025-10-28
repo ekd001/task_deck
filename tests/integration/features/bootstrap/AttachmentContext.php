@@ -26,7 +26,7 @@ class AttachmentContext implements Context {
 	}
 
 	public function delete(int $cardId, int $attachmentId) {
-		$this->requestContext->sendPlainRequest('DELETE', '/index.php/apps/deck/cards/' . $cardId . '/attachment/file:' . $attachmentId);
+		$this->requestContext->sendPlainRequest('DELETE', '/index.php/apps/task_deck/cards/' . $cardId . '/attachment/file:' . $attachmentId);
 		$response = $this->requestContext->getResponseBodyFromJson();
 	}
 
@@ -48,7 +48,7 @@ class AttachmentContext implements Context {
 		$cardId = $this->boardContext->getLastUsedCard()['id'] ?? null;
 		Assert::assertNotNull($cardId, 'Card data is not set');
 
-		$this->requestContext->sendPlainRequest('POST', '/index.php/apps/deck/cards/' . $cardId . '/attachment', [
+		$this->requestContext->sendPlainRequest('POST', '/index.php/apps/task_deck/cards/' . $cardId . '/attachment', [
 			'multipart' => [
 				[
 					'name' => 'file',
@@ -85,7 +85,7 @@ class AttachmentContext implements Context {
 		Assert::assertNotNull($cardId, 'Card needs to be available');
 		Assert::assertNotNull($attachmentId, 'Attachment needs to be available');
 
-		$this->requestContext->sendPlainRequest('GET', '/index.php/apps/deck/cards/' . $cardId . '/attachment/file:' . $attachmentId);
+		$this->requestContext->sendPlainRequest('GET', '/index.php/apps/task_deck/cards/' . $cardId . '/attachment/file:' . $attachmentId);
 	}
 
 	/**
@@ -95,6 +95,6 @@ class AttachmentContext implements Context {
 		$cardId = $this->boardContext->getRememberedCard($cardReference)['id'] ?? null;
 		Assert::assertNotNull($cardId, 'Card needs to be available');
 
-		$this->requestContext->sendPlainRequest('GET', '/index.php/apps/deck/cards/' . $cardId . '/attachments');
+		$this->requestContext->sendPlainRequest('GET', '/index.php/apps/task_deck/cards/' . $cardId . '/attachments');
 	}
 }

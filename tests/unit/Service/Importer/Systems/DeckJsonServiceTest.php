@@ -63,10 +63,10 @@ class DeckJsonServiceTest extends \Test\TestCase {
 	public function testGetBoardWithSuccess() {
 		$importService = Server::get(BoardImportService::class);
 
-		$data = json_decode(file_get_contents(__DIR__ . '/../../../../data/deck.json'));
+		$data = json_decode(file_get_contents(__DIR__ . '/../../../../data/task_deck.json'));
 		$importService->setData($data);
 
-		$configInstance = json_decode(file_get_contents(__DIR__ . '/../../../../data/config-deckJson.json'));
+		$configInstance = json_decode(file_get_contents(__DIR__ . '/../../../../data/config-task_deckJson.json'));
 		$importService->setConfigInstance($configInstance);
 
 		$owner = $this->createMock(IUser::class);

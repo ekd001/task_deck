@@ -74,7 +74,7 @@ class FilesAppService implements IAttachmentService, ICustomAttachmentService {
 	}
 
 	public function listAttachments(int $cardId): array {
-		$shares = $this->shareProvider->getSharedWithByType($cardId, IShare::TYPE_DECK, -1, 0);
+		$shares = $this->shareProvider->getSharedWithByType($cardId, DeckShareProvider::SHARE_TYPE_DECK, -1, 0);
 		return array_filter(array_map(function (IShare $share) use ($cardId) {
 			try {
 				$file = $share->getNode();
@@ -102,7 +102,7 @@ class FilesAppService implements IAttachmentService, ICustomAttachmentService {
 			->from('share', 's')
 			->leftJoin('s', 'filecache', 'f', $qb->expr()->eq('s.file_source', 'f.fileid'))
 			->leftJoin('f', 'storages', 'st', $qb->expr()->eq('f.storage', 'st.numeric_id'))
-			->andWhere($qb->expr()->eq('s.share_type', $qb->createNamedParameter(IShare::TYPE_DECK)))
+			->andWhere($qb->expr()->eq('s.share_type', $qb->createNamedParameter(DeckShareProvider::SHARE_TYPE_DECK)))
 			->andWhere($qb->expr()->eq('s.share_with', $qb->createNamedParameter($cardId)))
 			->andWhere($qb->expr()->isNull('s.parent'))
 			->andWhere($qb->expr()->orX(
@@ -203,7 +203,7 @@ class FilesAppService implements IAttachmentService, ICustomAttachmentService {
 
 		$share = $this->shareManager->newShare();
 		$share->setNode($target);
-		$share->setShareType(ISHARE::TYPE_DECK);
+		$share->setShareType(DeckShareProvider::SHARE_TYPE_DECK);
 		$share->setSharedWith((string)$attachment->getCardId());
 		$share->setPermissions(Constants::PERMISSION_READ);
 		$share->setSharedBy($this->userId);
@@ -272,7 +272,7 @@ class FilesAppService implements IAttachmentService, ICustomAttachmentService {
 		$attachment->setData($file->getName());
 
 		// Deleting a Nextcloud file attachment will remove the share to the card, keeping the source file untouched
-		// Opt-out of individual shares per user is no longer performed within deck but can still be done through the files app
+		// Opt-out of individual shares per user is no longer performed within task_deck but can still be done through the files app
 		$canEdit = $this->permissionService->checkPermission($this->cardMapper, $attachment->getCardId(), Acl::PERMISSION_EDIT);
 		$isFileOwner = $file->getOwner() !== null && $file->getOwner()->getUID() === $this->userId;
 		if ($isFileOwner || $canEdit) {

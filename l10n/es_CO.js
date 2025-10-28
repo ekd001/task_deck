@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "deck",
+    "task_deck",
     {
     "Deck" : "Deck",
     "The file was uploaded" : "El archivo fue cargado",

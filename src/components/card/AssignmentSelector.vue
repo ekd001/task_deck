@@ -3,7 +3,7 @@
   - SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <template>
-	<div class="selector-wrapper" :aria-label="t('deck', 'Assign to users/groups/team')" data-test="assignment-selector">
+	<div class="selector-wrapper" :aria-label="t('task_deck', 'Assign to users/groups/team')" data-test="assignment-selector">
 		<div class="selector-wrapper--icon">
 			<AccountMultiple :size="20" />
 		</div>
@@ -14,8 +14,8 @@
 			:multiple="true"
 			:options="formatedAssignables"
 			:user-select="true"
-			:aria-label-combobox="t('deck', 'Assign a user to this card…')"
-			:placeholder="t('deck', 'Select a user to assign to this card…')"
+			:aria-label-combobox="t('task_deck', 'Assign a user to this card…')"
+			:placeholder="t('task_deck', 'Select a user to assign to this card…')"
 			label="displayname"
 			track-by="multiselectKey"
 			@option:selected="onSelect"

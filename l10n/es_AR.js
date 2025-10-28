@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "deck",
+    "task_deck",
     {
     "You have created a new board {board}" : "Has creado el tablero nuevo {board}",
     "{user} has created a new board {board}" : "{user} ha creado el tablero nuevo {board}",
@@ -31,10 +31,10 @@ OC.L10N.register(
     "Missing a temporary folder" : "Falta un directorio temporal",
     "Could not write file to disk" : "No se pudo escribir el archivo en el disco",
     "A PHP extension stopped the file upload" : "Una extensión de PHP detuvo la carga del archivo",
-    "{user} has assigned the card {deck-card} on {deck-board} to you." : "{user} te ha asigando la tarjeta {deck-card} de {deck-board} a ti.",
-    "The card {deck-card} on {deck-board} has reached its due date." : "La tarjeta {deck-card} en {deck-board} ha alcanzado su fecha de caducidad.",
-    "{user} has mentioned you in a comment on {deck-card}." : "{user} te ha mencionado en un comentario de {deck-card}.",
-    "{user} has shared {deck-board} with you." : "{user} ha compartido {deck-board} contigo.",
+    "{user} has assigned the card {task_deck-card} on {task_deck-board} to you." : "{user} te ha asigando la tarjeta {task_deck-card} de {task_deck-board} a ti.",
+    "The card {task_deck-card} on {task_deck-board} has reached its due date." : "La tarjeta {task_deck-card} en {task_deck-board} ha alcanzado su fecha de caducidad.",
+    "{user} has mentioned you in a comment on {task_deck-card}." : "{user} te ha mencionado en un comentario de {task_deck-card}.",
+    "{user} has shared {task_deck-board} with you." : "{user} ha compartido {task_deck-board} contigo.",
     "Finished" : "Terminado",
     "To review" : "Para revisar",
     "Action needed" : "Acción requerida",

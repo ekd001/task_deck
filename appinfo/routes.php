@@ -67,6 +67,8 @@ return [
 		['name' => 'attachment#delete', 'url' => '/cards/{cardId}/attachment/{attachmentId}', 'verb' => 'DELETE'],
 		['name' => 'attachment#restore', 'url' => '/cards/{cardId}/attachment/{attachmentId}/restore', 'verb' => 'GET'],
 
+		/*['name' => 'attachment_remake#create', 'url' => '/cards/{cardId}/attachments', 'verb' => 'POST'],
+        ['name' => 'attachment_remake#delete', 'url' => '/cards/{cardId}/attachments/{attachmentId}', 'verb' => 'DELETE'],*/
 
 		// labels
 		['name' => 'label#create', 'url' => '/labels', 'verb' => 'POST'],

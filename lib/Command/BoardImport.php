@@ -30,7 +30,7 @@ class BoardImport extends Command {
 			return '"' . $name . '"';
 		}, array_column($allowedSystems, 'internalName'));
 		$this
-			->setName('deck:import')
+			->setName('task_deck:import')
 			->setDescription('Import data')
 			->addOption(
 				'system',

@@ -173,7 +173,7 @@ class AttachmentServiceTest extends TestCase {
 			->willReturn($appContainer);
 		$attachmentService = new AttachmentService($this->attachmentMapper, $this->cardMapper, $this->userManager, $this->changeHelper, $this->permissionService, $application, $this->attachmentCacheHelper, $this->userId, $this->l10n, $this->activityManager, $this->attachmentServiceValidator);
 		$attachmentService->registerAttachmentService('custom', MyAttachmentService::class);
-		$this->assertEquals($fileServiceMock, $attachmentService->getService('deck_file'));
+		$this->assertEquals($fileServiceMock, $attachmentService->getService('task_deck_file'));
 		$this->assertEquals(MyAttachmentService::class, get_class($attachmentService->getService('custom')));
 	}
 
@@ -203,7 +203,7 @@ class AttachmentServiceTest extends TestCase {
 
 		$attachmentService = new AttachmentService($this->attachmentMapper, $this->cardMapper, $this->userManager, $this->changeHelper, $this->permissionService, $application, $this->attachmentCacheHelper, $this->userId, $this->l10n, $this->activityManager, $this->attachmentServiceValidator);
 		$attachmentService->registerAttachmentService('custom', MyAttachmentService::class);
-		$attachmentService->getService('deck_file_invalid');
+		$attachmentService->getService('task_deck_file_invalid');
 	}
 
 	private function mockPermission($permission) {
@@ -223,9 +223,9 @@ class AttachmentServiceTest extends TestCase {
 	public function testFindAll() {
 		$this->mockPermission(Acl::PERMISSION_READ);
 		$attachments = [
-			$this->createAttachment('deck_file', 'file1'),
-			$this->createAttachment('deck_file', 'file2'),
-			$this->createAttachment('deck_file_invalid', 'file3'),
+			$this->createAttachment('task_deck_file', 'file1'),
+			$this->createAttachment('task_deck_file', 'file2'),
+			$this->createAttachment('task_deck_file_invalid', 'file3'),
 		];
 		$this->attachmentMapper->expects($this->once())
 			->method('findAll')
@@ -249,14 +249,14 @@ class AttachmentServiceTest extends TestCase {
 	public function testFindAllWithDeleted() {
 		$this->mockPermission(Acl::PERMISSION_READ);
 		$attachments = [
-			$this->createAttachment('deck_file', 'file1'),
-			$this->createAttachment('deck_file', 'file2'),
-			$this->createAttachment('deck_file_invalid', 'file3'),
+			$this->createAttachment('task_deck_file', 'file1'),
+			$this->createAttachment('task_deck_file', 'file2'),
+			$this->createAttachment('task_deck_file_invalid', 'file3'),
 		];
 		$attachmentsDeleted = [
-			$this->createAttachment('deck_file', 'file4'),
-			$this->createAttachment('deck_file', 'file5'),
-			$this->createAttachment('deck_file_invalid', 'file6'),
+			$this->createAttachment('task_deck_file', 'file4'),
+			$this->createAttachment('task_deck_file', 'file5'),
+			$this->createAttachment('task_deck_file_invalid', 'file6'),
 		];
 		$this->attachmentMapper->expects($this->once())
 			->method('findAll')
@@ -292,8 +292,8 @@ class AttachmentServiceTest extends TestCase {
 	}
 
 	public function testCreate() {
-		$attachment = $this->createAttachment('deck_file', 'file_name.jpg');
-		$expected = $this->createAttachment('deck_file', 'file_name.jpg');
+		$attachment = $this->createAttachment('task_deck_file', 'file_name.jpg');
+		$expected = $this->createAttachment('task_deck_file', 'file_name.jpg');
 		$this->mockPermission(Acl::PERMISSION_EDIT);
 		$this->attachmentCacheHelper->expects($this->once())->method('clearAttachmentCount')->with(123);
 		$this->attachmentServiceImpl->expects($this->once())
@@ -307,7 +307,7 @@ class AttachmentServiceTest extends TestCase {
 				$a->setExtendedData(['mime' => 'image/jpeg']);
 			});
 
-		$actual = $this->attachmentService->create(123, 'deck_file', 'file_name.jpg');
+		$actual = $this->attachmentService->create(123, 'task_deck_file', 'file_name.jpg');
 
 		$expected->setExtendedData([
 			'mime' => 'image/jpeg',
@@ -321,7 +321,7 @@ class AttachmentServiceTest extends TestCase {
 	}
 
 	public function testDisplay() {
-		$attachment = $this->createAttachment('deck_file', 'filename');
+		$attachment = $this->createAttachment('task_deck_file', 'filename');
 		$response = new Response();
 		$this->mockPermission(Acl::PERMISSION_READ);
 		$this->attachmentMapper->expects($this->once())
@@ -338,7 +338,7 @@ class AttachmentServiceTest extends TestCase {
 
 	public function testDisplayInvalid() {
 		$this->expectException(NotFoundException::class);
-		$attachment = $this->createAttachment('deck_file', 'filename');
+		$attachment = $this->createAttachment('task_deck_file', 'filename');
 		$response = new Response();
 		$this->mockPermission(Acl::PERMISSION_READ);
 		$this->attachmentMapper->expects($this->once())
@@ -348,12 +348,12 @@ class AttachmentServiceTest extends TestCase {
 		$this->attachmentServiceImpl->expects($this->once())
 			->method('display')
 			->with($attachment)
-			->will($this->throwException(new NotFoundException('deck_file')));
+			->will($this->throwException(new NotFoundException('task_deck_file')));
 		$this->attachmentService->display(1, 1);
 	}
 	public function testUpdate() {
-		$attachment = $this->createAttachment('deck_file', 'file_name.jpg');
-		$expected = $this->createAttachment('deck_file', 'file_name.jpg');
+		$attachment = $this->createAttachment('task_deck_file', 'file_name.jpg');
+		$expected = $this->createAttachment('task_deck_file', 'file_name.jpg');
 		$this->mockPermission(Acl::PERMISSION_EDIT);
 		$this->attachmentCacheHelper->expects($this->once())->method('clearAttachmentCount')->with(1);
 		$this->attachmentMapper->expects($this->once())
@@ -386,8 +386,8 @@ class AttachmentServiceTest extends TestCase {
 	}
 
 	public function testDelete() {
-		$attachment = $this->createAttachment('deck_file', 'file_name.jpg');
-		$expected = $this->createAttachment('deck_file', 'file_name.jpg');
+		$attachment = $this->createAttachment('task_deck_file', 'file_name.jpg');
+		$expected = $this->createAttachment('task_deck_file', 'file_name.jpg');
 		$this->mockPermission(Acl::PERMISSION_EDIT);
 		$this->attachmentCacheHelper->expects($this->once())->method('clearAttachmentCount')->with(1);
 		$this->attachmentMapper->expects($this->once())
@@ -407,8 +407,8 @@ class AttachmentServiceTest extends TestCase {
 	}
 
 	public function testDeleteWithUndo() {
-		$attachment = $this->createAttachment('deck_file', 'file_name.jpg');
-		$expected = $this->createAttachment('deck_file', 'file_name.jpg');
+		$attachment = $this->createAttachment('task_deck_file', 'file_name.jpg');
+		$expected = $this->createAttachment('task_deck_file', 'file_name.jpg');
 		$this->mockPermission(Acl::PERMISSION_EDIT);
 		$this->attachmentCacheHelper->expects($this->once())->method('clearAttachmentCount')->with(1);
 		$this->attachmentMapper->expects($this->once())
@@ -432,8 +432,8 @@ class AttachmentServiceTest extends TestCase {
 	}
 
 	public function testRestore() {
-		$attachment = $this->createAttachment('deck_file', 'file_name.jpg');
-		$expected = $this->createAttachment('deck_file', 'file_name.jpg');
+		$attachment = $this->createAttachment('task_deck_file', 'file_name.jpg');
+		$expected = $this->createAttachment('task_deck_file', 'file_name.jpg');
 		$this->mockPermission(Acl::PERMISSION_EDIT);
 		$this->attachmentCacheHelper->expects($this->once())->method('clearAttachmentCount')->with(1);
 		$this->attachmentMapper->expects($this->once())
@@ -453,8 +453,8 @@ class AttachmentServiceTest extends TestCase {
 
 	public function testRestoreNotAllowed() {
 		$this->expectException(NoPermissionException::class);
-		$attachment = $this->createAttachment('deck_file', 'file_name.jpg');
-		$expected = $this->createAttachment('deck_file', 'file_name.jpg');
+		$attachment = $this->createAttachment('task_deck_file', 'file_name.jpg');
+		$expected = $this->createAttachment('task_deck_file', 'file_name.jpg');
 		$this->mockPermission(Acl::PERMISSION_EDIT);
 		$this->attachmentCacheHelper->expects($this->once())->method('clearAttachmentCount')->with(1);
 		$this->attachmentMapper->expects($this->once())

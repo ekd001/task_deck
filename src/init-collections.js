@@ -20,21 +20,21 @@ window.addEventListener('DOMContentLoaded', () => {
 		OCA.Sharing.ShareSearch.addNewResult(FileSharingPicker)
 	}
 
-	window.OCP.Collaboration.registerType('deck', {
+	window.OCP.Collaboration.registerType('task_deck', {
 		action: () => {
 			const BoardSelector = () => import('./BoardSelector.vue')
 			return buildSelector(BoardSelector)
 		},
-		typeString: t('deck', 'Link to a board'),
-		typeIconClass: 'icon-deck',
+		typeString: t('task_deck', 'Link to a board'),
+		typeIconClass: 'icon-task_deck',
 	})
 
-	window.OCP.Collaboration.registerType('deck-card', {
+	window.OCP.Collaboration.registerType('task_deck-card', {
 		action: () => {
 			const CardSelector = () => import('./CardSelector.vue')
 			return buildSelector(CardSelector)
 		},
-		typeString: t('deck', 'Link to a card'),
-		typeIconClass: 'icon-deck',
+		typeString: t('task_deck', 'Link to a card'),
+		typeIconClass: 'icon-task_deck',
 	})
 })

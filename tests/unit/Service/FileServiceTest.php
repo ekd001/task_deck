@@ -247,11 +247,11 @@ class FileServiceTest extends TestCase {
 			->method('getSystemValue')
 			->willReturn('123');
 		$appDataFolder = $this->createMock(Folder::class);
-		$deckAppDataFolder = $this->createMock(Folder::class);
+		$task_deckAppDataFolder = $this->createMock(Folder::class);
 		$cardFolder = $this->createMock(Folder::class);
 		$this->rootFolder->expects($this->once())->method('get')->willReturn($appDataFolder);
-		$appDataFolder->expects($this->once())->method('get')->willReturn($deckAppDataFolder);
-		$deckAppDataFolder->expects($this->once())->method('get')->willReturn($cardFolder);
+		$appDataFolder->expects($this->once())->method('get')->willReturn($task_deckAppDataFolder);
+		$task_deckAppDataFolder->expects($this->once())->method('get')->willReturn($cardFolder);
 		$attachment = $this->getAttachment();
 		$file = $this->createMock(\OCP\Files\File::class);
 		$cardFolder->expects($this->once())->method('get')->willReturn($file);

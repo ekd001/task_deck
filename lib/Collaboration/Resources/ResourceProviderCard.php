@@ -24,7 +24,7 @@ use OCP\IUser;
 use OCP\Server;
 
 class ResourceProviderCard implements IProvider {
-	public const RESOURCE_TYPE = 'deck-card';
+	public const RESOURCE_TYPE = 'task_deck-card';
 
 	private CardMapper $cardMapper;
 	private BoardMapper $boardMapper;
@@ -66,7 +66,7 @@ class ResourceProviderCard implements IProvider {
 			throw new ResourceException('No unique card found for resource, this should never happen');
 		}
 
-		$link = $this->urlGenerator->linkToRoute('deck.page.indexCard', [
+		$link = $this->urlGenerator->linkToRoute('task_deck.page.indexCard', [
 			'boardId' => $board->getId(),
 			'cardId' => $card->getId()
 		]);

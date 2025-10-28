@@ -117,7 +117,7 @@ class NotificationHelperTest extends \Test\TestCase {
 
 	public function testSendCardDuedate() {
 		$param1 = ['foo', 'bar', 'asd'];
-		$param2 = 'deck';
+		$param2 = 'task_deck';
 		$param3 = 'board:234:notify-due';
 		$DUE_ASSIGNED = ConfigService::SETTING_BOARD_NOTIFICATION_DUE_ASSIGNED;
 
@@ -165,19 +165,19 @@ class NotificationHelperTest extends \Test\TestCase {
 		$n2 = $this->createMock(INotification::class);
 		$n3 = $this->createMock(INotification::class);
 
-		$n1->expects($this->once())->method('setApp')->with('deck')->willReturn($n1);
+		$n1->expects($this->once())->method('setApp')->with('task_deck')->willReturn($n1);
 		$n1->expects($this->once())->method('setUser')->with('foo')->willReturn($n1);
 		$n1->expects($this->once())->method('setObject')->with('card', 123)->willReturn($n1);
 		$n1->expects($this->once())->method('setSubject')->with('card-overdue', ['MyCardTitle', 'MyBoardTitle'])->willReturn($n1);
 		$n1->expects($this->once())->method('setDateTime')->willReturn($n1);
 
-		$n2->expects($this->once())->method('setApp')->with('deck')->willReturn($n2);
+		$n2->expects($this->once())->method('setApp')->with('task_deck')->willReturn($n2);
 		$n2->expects($this->once())->method('setUser')->with('bar')->willReturn($n2);
 		$n2->expects($this->once())->method('setObject')->with('card', 123)->willReturn($n2);
 		$n2->expects($this->once())->method('setSubject')->with('card-overdue', ['MyCardTitle', 'MyBoardTitle'])->willReturn($n2);
 		$n2->expects($this->once())->method('setDateTime')->willReturn($n2);
 
-		$n3->expects($this->once())->method('setApp')->with('deck')->willReturn($n3);
+		$n3->expects($this->once())->method('setApp')->with('task_deck')->willReturn($n3);
 		$n3->expects($this->once())->method('setUser')->with('asd')->willReturn($n3);
 		$n3->expects($this->once())->method('setObject')->with('card', 123)->willReturn($n3);
 		$n3->expects($this->once())->method('setSubject')->with('card-overdue', ['MyCardTitle', 'MyBoardTitle'])->willReturn($n3);
@@ -199,7 +199,7 @@ class NotificationHelperTest extends \Test\TestCase {
 
 	public function testSendCardDuedateAssigned() {
 		$param1 = ['foo', 'bar', 'asd'];
-		$param2 = 'deck';
+		$param2 = 'task_deck';
 		$param3 = 'board:234:notify-due';
 		$DUE_ASSIGNED = ConfigService::SETTING_BOARD_NOTIFICATION_DUE_ASSIGNED;
 
@@ -253,19 +253,19 @@ class NotificationHelperTest extends \Test\TestCase {
 		$n2 = $this->createMock(INotification::class);
 		$n3 = $this->createMock(INotification::class);
 
-		$n1->expects($this->once())->method('setApp')->with('deck')->willReturn($n1);
+		$n1->expects($this->once())->method('setApp')->with('task_deck')->willReturn($n1);
 		$n1->expects($this->once())->method('setUser')->with('foo')->willReturn($n1);
 		$n1->expects($this->once())->method('setObject')->with('card', 123)->willReturn($n1);
 		$n1->expects($this->once())->method('setSubject')->with('card-overdue', ['MyCardTitle', 'MyBoardTitle'])->willReturn($n1);
 		$n1->expects($this->once())->method('setDateTime')->willReturn($n1);
 
-		$n2->expects($this->once())->method('setApp')->with('deck')->willReturn($n2);
+		$n2->expects($this->once())->method('setApp')->with('task_deck')->willReturn($n2);
 		$n2->expects($this->once())->method('setUser')->with('bar')->willReturn($n2);
 		$n2->expects($this->once())->method('setObject')->with('card', 123)->willReturn($n2);
 		$n2->expects($this->once())->method('setSubject')->with('card-overdue', ['MyCardTitle', 'MyBoardTitle'])->willReturn($n2);
 		$n2->expects($this->once())->method('setDateTime')->willReturn($n2);
 
-		$n3->expects($this->once())->method('setApp')->with('deck')->willReturn($n3);
+		$n3->expects($this->once())->method('setApp')->with('task_deck')->willReturn($n3);
 		$n3->expects($this->once())->method('setUser')->with('asd')->willReturn($n3);
 		$n3->expects($this->once())->method('setObject')->with('card', 123)->willReturn($n3);
 		$n3->expects($this->once())->method('setSubject')->with('card-overdue', ['MyCardTitle', 'MyBoardTitle'])->willReturn($n3);
@@ -288,7 +288,7 @@ class NotificationHelperTest extends \Test\TestCase {
 
 	public function testSendCardDuedateNever() {
 		$param1 = ['foo', 'bar', 'asd'];
-		$param2 = 'deck';
+		$param2 = 'task_deck';
 		$param3 = 'board:234:notify-due';
 		$DUE_ASSIGNED = ConfigService::SETTING_BOARD_NOTIFICATION_DUE_ASSIGNED;
 		$DUE_OFF = ConfigService::SETTING_BOARD_NOTIFICATION_DUE_OFF;
@@ -342,13 +342,13 @@ class NotificationHelperTest extends \Test\TestCase {
 		$n1 = $this->createMock(INotification::class);
 		$n2 = $this->createMock(INotification::class);
 
-		$n1->expects($this->once())->method('setApp')->with('deck')->willReturn($n1);
+		$n1->expects($this->once())->method('setApp')->with('task_deck')->willReturn($n1);
 		$n1->expects($this->once())->method('setUser')->with('foo')->willReturn($n1);
 		$n1->expects($this->once())->method('setObject')->with('card', 123)->willReturn($n1);
 		$n1->expects($this->once())->method('setSubject')->with('card-overdue', ['MyCardTitle', 'MyBoardTitle'])->willReturn($n1);
 		$n1->expects($this->once())->method('setDateTime')->willReturn($n1);
 
-		$n2->expects($this->once())->method('setApp')->with('deck')->willReturn($n2);
+		$n2->expects($this->once())->method('setApp')->with('task_deck')->willReturn($n2);
 		$n2->expects($this->once())->method('setUser')->with('bar')->willReturn($n2);
 		$n2->expects($this->once())->method('setObject')->with('card', 123)->willReturn($n2);
 		$n2->expects($this->once())->method('setSubject')->with('card-overdue', ['MyCardTitle', 'MyBoardTitle'])->willReturn($n2);
@@ -395,7 +395,7 @@ class NotificationHelperTest extends \Test\TestCase {
 			->willReturn(123);
 
 		$notification = $this->createMock(INotification::class);
-		$notification->expects($this->once())->method('setApp')->with('deck')->willReturn($notification);
+		$notification->expects($this->once())->method('setApp')->with('task_deck')->willReturn($notification);
 		$notification->expects($this->once())->method('setUser')->with('userA')->willReturn($notification);
 		$notification->expects($this->once())->method('setObject')->with('card', 1337)->willReturn($notification);
 		$notification->expects($this->once())->method('setSubject')->with('card-assigned', ['MyCardTitle', 'MyBoardTitle', 'admin'])->willReturn($notification);
@@ -423,7 +423,7 @@ class NotificationHelperTest extends \Test\TestCase {
 			->with(123)
 			->willReturn($board);
 		$notification = $this->createMock(INotification::class);
-		$notification->expects($this->once())->method('setApp')->with('deck')->willReturn($notification);
+		$notification->expects($this->once())->method('setApp')->with('task_deck')->willReturn($notification);
 		$notification->expects($this->once())->method('setUser')->with('userA')->willReturn($notification);
 		$notification->expects($this->once())->method('setObject')->with('board', 123)->willReturn($notification);
 		$notification->expects($this->once())->method('setSubject')->with('board-shared', ['MyBoardTitle', 'admin'])->willReturn($notification);
@@ -462,7 +462,7 @@ class NotificationHelperTest extends \Test\TestCase {
 			->method('get')
 			->willReturn($group);
 		$notification = $this->createMock(INotification::class);
-		$notification->expects($this->once())->method('setApp')->with('deck')->willReturn($notification);
+		$notification->expects($this->once())->method('setApp')->with('task_deck')->willReturn($notification);
 		$notification->expects($this->once())->method('setUser')->with('userA')->willReturn($notification);
 		$notification->expects($this->once())->method('setObject')->with('board', 123)->willReturn($notification);
 		$notification->expects($this->once())->method('setSubject')->with('board-shared', ['MyBoardTitle', 'admin'])->willReturn($notification);
@@ -505,14 +505,14 @@ class NotificationHelperTest extends \Test\TestCase {
 			->willReturn(1);
 
 		$notification1 = $this->createMock(INotification::class);
-		$notification1->expects($this->once())->method('setApp')->with('deck')->willReturn($notification1);
+		$notification1->expects($this->once())->method('setApp')->with('task_deck')->willReturn($notification1);
 		$notification1->expects($this->once())->method('setUser')->with('user1')->willReturn($notification1);
 		$notification1->expects($this->once())->method('setObject')->with('card', 123)->willReturn($notification1);
 		$notification1->expects($this->once())->method('setSubject')->with('card-comment-mentioned', ['MyCard', 1, 'admin'])->willReturn($notification1);
 		$notification1->expects($this->once())->method('setDateTime')->willReturn($notification1);
 
 		$notification2 = $this->createMock(INotification::class);
-		$notification2->expects($this->once())->method('setApp')->with('deck')->willReturn($notification2);
+		$notification2->expects($this->once())->method('setApp')->with('task_deck')->willReturn($notification2);
 		$notification2->expects($this->once())->method('setUser')->with('user2')->willReturn($notification2);
 		$notification2->expects($this->once())->method('setObject')->with('card', 123)->willReturn($notification2);
 		$notification2->expects($this->once())->method('setSubject')->with('card-comment-mentioned', ['MyCard', 1, 'admin'])->willReturn($notification2);

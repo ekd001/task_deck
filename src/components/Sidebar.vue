@@ -34,7 +34,7 @@ export default {
 		z-index: 100;
 	}
 
-	.app-deck .app-sidebar {
+	.app-task_deck .app-sidebar {
 		z-index: 1500 !important;
 	}
 </style>

@@ -8,7 +8,7 @@
 		<div id="modal-inner" :class="{ 'icon-loading': loading }">
 			<h3>{{ title }}</h3>
 			<NcSelect v-model="selectedBoard"
-				:placeholder="t('deck', 'Select a board')"
+				:placeholder="t('task_deck', 'Select a board')"
 				:options="boards"
 				:disabled="loading"
 				label="title"
@@ -28,7 +28,7 @@
 			</NcSelect>
 
 			<NcSelect v-model="selectedCard"
-				:placeholder="t('deck', 'Select a card')"
+				:placeholder="t('task_deck', 'Select a card')"
 				:options="cardsFromBoard"
 				:disabled="loading || selectedBoard === ''"
 				label="title" />
@@ -37,7 +37,7 @@
 				{{ action }}
 			</button>
 			<button @click="close">
-				{{ t('deck', 'Cancel') }}
+				{{ t('task_deck', 'Cancel') }}
 			</button>
 		</div>
 	</NcModal>
@@ -57,11 +57,11 @@ export default {
 	props: {
 		title: {
 			type: String,
-			default: t('deck', 'Select the card to link to a project'),
+			default: t('task_deck', 'Select the card to link to a project'),
 		},
 		action: {
 			type: String,
-			default: t('deck', 'Link to card'),
+			default: t('task_deck', 'Link to card'),
 		},
 	},
 	data() {
@@ -83,7 +83,7 @@ export default {
 	},
 	methods: {
 		fetchBoards() {
-			axios.get(generateUrl('/apps/deck/boards')).then((response) => {
+			axios.get(generateUrl('/apps/task_deck/boards')).then((response) => {
 				this.boards = response.data
 				this.loading = false
 			})
@@ -91,7 +91,7 @@ export default {
 		async fetchCardsFromBoard(board) {
 			try {
 				this.cardsFromBoard = []
-				const url = generateUrl('/apps/deck/stacks/' + board.id)
+				const url = generateUrl('/apps/task_deck/stacks/' + board.id)
 				const response = await axios.get(url)
 				response.data.forEach(stack => {
 					this.cardsFromBoard.push(...stack.cards)

@@ -24,7 +24,7 @@ Overall, Deck is easy to use. You can create boards, add users, share the Deck, 
 8. [Import boards](#8-import-boards)
 9. [Trello interoperability](#9-trello-interoperability)
 10. [Search](#10-search)
-11. [New owner for the deck entities](#11-new-owner-for-the-deck-entities)
+11. [New owner for the task_deck entities](#11-new-owner-for-the-task_deck-entities)
 
 ### 1. Create my first board
 In this example, we're going to create a board and share it with an other nextcloud user.
@@ -95,7 +95,7 @@ If a user is member of one or several group(s) or circle(s) a board is shared wi
 
 ### 8. Import boards
 
-Importing can be done using the API or the `occ` `deck:import` command.
+Importing can be done using the API or the `occ` `task_deck:import` command.
 
 Comments with more than 1000 characters are placed as attached files to the card.
 
@@ -116,7 +116,7 @@ It is possible to import from the following sources:
 2. Create the configuration file.
 3. Execute the import, specifying the import file path, data file, and source as `Trello JSON`.
 
-Create the configuration file respecting the [JSON Schema](https://github.com/nextcloud/deck/blob/main/lib/Service/Importer/fixtures/config-trelloJson-schema.json) for importing `Trello JSON`.
+Create the configuration file respecting the [JSON Schema](https://github.com/nextcloud/task_deck/blob/main/lib/Service/Importer/fixtures/config-trelloJson-schema.json) for importing `Trello JSON`.
 
 Example configuration file:
 
@@ -142,7 +142,7 @@ Importing via API is recommended for boards with more than 1000 actions. Trello 
    ```
    https://api.trello.com/1/members/me/boards?key={yourKey}&token={yourToken}&fields=id,name
    ```
-3. Create the configuration file, ensuring it follows the [JSON Schema](https://github.com/nextcloud/deck/blob/main/lib/Service/Importer/fixtures/config-trelloApi-schema.json) for `Trello JSON`.
+3. Create the configuration file, ensuring it follows the [JSON Schema](https://github.com/nextcloud/task_deck/blob/main/lib/Service/Importer/fixtures/config-trelloApi-schema.json) for `Trello JSON`.
 
 Example configuration file:
 
@@ -184,20 +184,20 @@ Other text tokens will be used to perform a case-insensitive search on the card 
 
 In addition, quotes can be used to pass a query with spaces, e.g. `"Exact match with spaces"` or `title:"My card"`.
 
-### 11. New owner for the deck entities
-You can transfer ownership of boards, cards, etc to a new user, using `occ` command `deck:transfer-ownership`
+### 11. New owner for the task_deck entities
+You can transfer ownership of boards, cards, etc to a new user, using `occ` command `task_deck:transfer-ownership`
 
 ```bash
-php occ deck:transfer-ownership previousOwner newOwner
+php occ task_deck:transfer-ownership previousOwner newOwner
 ```
 
 The transfer will preserve card details linked to the old owner, which can also be remapped by using the `--remap` option on the occ command.
 ```bash
-php occ deck:transfer-ownership --remap previousOwner newOwner
+php occ task_deck:transfer-ownership --remap previousOwner newOwner
 ```
 
 Individual boards can be transferred by adding the id of the board to the command:
 
 ```bash
-php occ deck:transfer-ownership previousOwner newOwner 123
+php occ task_deck:transfer-ownership previousOwner newOwner 123
 ```

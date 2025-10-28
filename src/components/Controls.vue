@@ -16,7 +16,7 @@
 			</h2>
 			<NcActions>
 				<NcActionButton icon="icon-add" @click="clickShowAddCardModel">
-					{{ t('deck', 'Add card') }}
+					{{ t('task_deck', 'Add card') }}
 				</NcActionButton>
 			</NcActions>
 		</div>
@@ -26,15 +26,15 @@
 				{{ board.title }}
 			</h2>
 			<p v-if="showArchived">
-				({{ t('deck', 'Archived cards') }})
+				({{ t('task_deck', 'Archived cards') }})
 			</p>
 		</div>
 		<div class="board-actions">
 			<SessionList v-if="isNotifyPushEnabled && presentUsers.length"
 				:sessions="presentUsers" />
 			<!-- Hide but not remove for now as search might change in the future -->
-			<div v-if="false" class="deck-search">
-				<input id="deck-search-input"
+			<div v-if="false" class="task_deck-search">
+				<input id="task_deck-search-input"
 					ref="search"
 					:tabindex="0"
 					type="search"
@@ -49,24 +49,24 @@
 				v-click-outside="hideAddStack">
 				<NcActions v-if="!isAddStackVisible">
 					<NcActionButton @click.stop="showAddStack">
-						{{ t('deck', 'Add list') }}
+						{{ t('task_deck', 'Add list') }}
 						<template #icon>
 							<TableColumnPlusAfter :size="20" />
 						</template>
 					</NcActionButton>
 				</NcActions>
 				<form v-else @submit.prevent="addNewStack()">
-					<label for="new-stack-input-main" class="hidden-visually">{{ t('deck', 'Add list') }}</label>
+					<label for="new-stack-input-main" class="hidden-visually">{{ t('task_deck', 'Add list') }}</label>
 					<input id="new-stack-input-main"
 						v-model="newStackTitle"
 						v-focus
 						type="text"
 						class="no-close"
-						:placeholder="t('deck', 'List name')"
+						:placeholder="t('task_deck', 'List name')"
 						required
 						@focus="$store.dispatch('toggleShortcutLock', true)"
 						@blur="$store.dispatch('toggleShortcutLock', false)">
-					<input :title="t('deck', 'Add list')"
+					<input :title="t('task_deck', 'Add list')"
 						class="icon-confirm"
 						type="submit"
 						value="">
@@ -75,15 +75,15 @@
 			<div v-if="board" class="board-action-buttons">
 				<div class="board-action-buttons__filter">
 					<NcPopover :placement="'bottom-end'"
-						:aria-label="t('deck', 'Active filters')"
-						:name="t('deck', 'Active filters')"
+						:aria-label="t('task_deck', 'Active filters')"
+						:name="t('task_deck', 'Active filters')"
 						@show="filterVisible=true"
 						@hide="filterVisible=false">
 						<!-- We cannot use NcActions here are the popover trigger does not update on reactive icons -->
 						<template #trigger>
 							<NcButton ref="filterPopover"
-								:title="t('deck', 'Apply filter')"
-								:aria-label="t('deck', 'Apply filter')"
+								:title="t('task_deck', 'Apply filter')"
+								:aria-label="t('task_deck', 'Apply filter')"
 								class="filter-button"
 								:type="isFilterActive ? 'primary' : 'tertiary'">
 								<template #icon>
@@ -94,7 +94,7 @@
 						</template>
 
 						<div v-if="filterVisible" class="filter">
-							<h3>{{ t('deck', 'Filter by tag') }}</h3>
+							<h3>{{ t('task_deck', 'Filter by tag') }}</h3>
 							<div v-for="label in labelsSorted" :key="label.id" class="filter--item">
 								<input :id="label.id"
 									v-model="filter.tags"
@@ -105,7 +105,7 @@
 								<label :for="label.id"><span class="label" :style="labelStyle(label)">{{ label.title }}</span></label>
 							</div>
 
-							<h3>{{ t('deck', 'Filter by assigned user') }}</h3>
+							<h3>{{ t('task_deck', 'Filter by assigned user') }}</h3>
 							<div class="filter--item">
 								<input id="unassigned"
 									v-model="filter.unassigned"
@@ -114,7 +114,7 @@
 									value="unassigned"
 									@change="setFilter"
 									@click="beforeSetFilter">
-								<label for="unassigned">{{ t('deck', 'Unassigned') }}</label>
+								<label for="unassigned">{{ t('task_deck', 'Unassigned') }}</label>
 							</div>
 							<div v-for="user in board.users" :key="user.uid" class="filter--item">
 								<input :id="user.uid"
@@ -126,7 +126,7 @@
 								<label :for="user.uid"><NcAvatar :user="user.uid" :size="24" :disable-menu="true" /> {{ user.displayname }}</label>
 							</div>
 
-							<h3>{{ t('deck', 'Filter by status') }}</h3>
+							<h3>{{ t('task_deck', 'Filter by status') }}</h3>
 							<div class="filter--item">
 								<input id="filter-option-both"
 									v-model="filter.completed"
@@ -135,7 +135,7 @@
 									value="both"
 									@change="setFilter"
 									@click="beforeSetFilter">
-								<label for="filter-option-both">{{ t('deck', 'Open and completed') }}</label>
+								<label for="filter-option-both">{{ t('task_deck', 'Open and completed') }}</label>
 							</div>
 							<div class="filter--item">
 								<input id="filter-option-open"
@@ -145,7 +145,7 @@
 									value="open"
 									@change="setFilter"
 									@click="beforeSetFilter">
-								<label for="filter-option-open">{{ t('deck', 'Open') }}</label>
+								<label for="filter-option-open">{{ t('task_deck', 'Open') }}</label>
 							</div>
 
 							<div class="filter--item">
@@ -156,10 +156,10 @@
 									value="completed"
 									@change="setFilter"
 									@click="beforeSetFilter">
-								<label for="filter-option-completed">{{ t('deck', 'Completed') }}</label>
+								<label for="filter-option-completed">{{ t('task_deck', 'Completed') }}</label>
 							</div>
 
-							<h3>{{ t('deck', 'Filter by due date') }}</h3>
+							<h3>{{ t('task_deck', 'Filter by due date') }}</h3>
 							<div class="filter--item">
 								<input id="overdue"
 									v-model="filter.due"
@@ -168,7 +168,7 @@
 									value="overdue"
 									@change="setFilter"
 									@click="beforeSetFilter">
-								<label for="overdue">{{ t('deck', 'Overdue') }}</label>
+								<label for="overdue">{{ t('task_deck', 'Overdue') }}</label>
 							</div>
 
 							<div class="filter--item">
@@ -179,7 +179,7 @@
 									value="dueToday"
 									@change="setFilter"
 									@click="beforeSetFilter">
-								<label for="dueToday">{{ t('deck', 'Next 24 hours') }}</label>
+								<label for="dueToday">{{ t('task_deck', 'Next 24 hours') }}</label>
 							</div>
 
 							<div class="filter--item">
@@ -190,7 +190,7 @@
 									value="dueWeek"
 									@change="setFilter"
 									@click="beforeSetFilter">
-								<label for="dueWeek">{{ t('deck', 'Next 7 days') }}</label>
+								<label for="dueWeek">{{ t('task_deck', 'Next 7 days') }}</label>
 							</div>
 
 							<div class="filter--item">
@@ -201,7 +201,7 @@
 									value="dueMonth"
 									@change="setFilter"
 									@click="beforeSetFilter">
-								<label for="dueMonth">{{ t('deck', 'Next 30 days') }}</label>
+								<label for="dueMonth">{{ t('task_deck', 'Next 30 days') }}</label>
 							</div>
 
 							<div class="filter--item">
@@ -212,59 +212,59 @@
 									value="noDue"
 									@change="setFilter"
 									@click="beforeSetFilter">
-								<label for="noDue">{{ t('deck', 'No due date') }}</label>
+								<label for="noDue">{{ t('task_deck', 'No due date') }}</label>
 							</div>
 
 							<NcButton :disabled="!isFilterActive" :wide="true" @click="clearFilter">
-								{{ t('deck', 'Clear filter') }}
+								{{ t('task_deck', 'Clear filter') }}
 							</NcButton>
 						</div>
 					</NcPopover>
 				</div>
 
-				<NcActions :aria-label="t('deck', 'View Modes')"
-					:name="t('deck', 'Toggle View Modes')">
+				<NcActions :aria-label="t('task_deck', 'View Modes')"
+					:name="t('task_deck', 'Toggle View Modes')">
 					<NcActionButton @click="toggleShowArchived">
 						<template #icon>
 							<ArchiveIcon :size="20" decorative />
 						</template>
-						{{ showArchived ? t('deck', 'Hide archived cards') : t('deck', 'Show archived cards') }}
+						{{ showArchived ? t('task_deck', 'Hide archived cards') : t('task_deck', 'Show archived cards') }}
 					</NcActionButton>
 					<NcActionButton v-if="compactMode"
 						@click="toggleCompactMode">
 						<ArrowExpandVerticalIcon slot="icon" :size="20" decorative />
-						{{ t('deck', 'Toggle compact mode') }}
+						{{ t('task_deck', 'Toggle compact mode') }}
 					</NcActionButton>
 					<NcActionButton v-else
 						@click="toggleCompactMode">
 						<ArrowCollapseVerticalIcon slot="icon" :size="20" decorative />
-						{{ t('deck', 'Toggle compact mode') }}
+						{{ t('task_deck', 'Toggle compact mode') }}
 					</NcActionButton>
 					<NcActionButton @click="toggleShowCardCover">
 						<template #icon>
 							<ImageIcon :size="20" decorative />
 						</template>
-						{{ showCardCover ? t('deck', 'Hide card cover images') : t('deck', 'Show card cover images') }}
+						{{ showCardCover ? t('task_deck', 'Hide card cover images') : t('task_deck', 'Show card cover images') }}
 					</NcActionButton>
 				</NcActions>
 				<!-- FIXME: NcActionRouter currently doesn't work as an inline action -->
 				<NcActions v-if="isFullApp">
 					<NcActionButton icon="icon-menu-sidebar"
-						:aria-label="t('deck', 'Open details')"
-						:name="t('deck', 'Details')"
+						:aria-label="t('task_deck', 'Open details')"
+						:name="t('task_deck', 'Details')"
 						@click="toggleDetailsView" />
 				</NcActions>
 			</div>
 		</div>
 		<NcButton v-if="board"
 			type="tertiary"
-			:title="viewMode === 'kanban' ? t('deck', 'Switch to table view') : t('deck', 'Switch to kanban view')"
+			:title="viewMode === 'kanban' ? t('task_deck', 'Switch to table view') : t('task_deck', 'Switch to kanban view')"
 			@click="$emit('toggle-view')">
 			<template #icon>
 				<TableIcon v-if="viewMode === 'kanban'" :size="20" />
 				<TableColumn v-else :size="20" />
 			</template>
-			{{ viewMode === 'kanban' ? t('deck', 'Tableau') : t('deck', 'Kanban') }}
+			{{ viewMode === 'kanban' ? t('task_deck', 'Tableau') : t('task_deck', 'Kanban') }}
 		</NcButton>
 	</div>
 </template>
@@ -384,17 +384,17 @@ export default {
 		},
 	},
 	beforeMount() {
-		subscribe('deck:board:show-new-card', this.clickShowAddCardModel)
-		subscribe('deck:board:toggle-filter-popover', this.triggerOpenFilters)
-		subscribe('deck:board:clear-filter', this.triggerClearFilter)
-		subscribe('deck:board:toggle-filter-by-me', this.triggerFilterByMe)
+		subscribe('task_deck:board:show-new-card', this.clickShowAddCardModel)
+		subscribe('task_deck:board:toggle-filter-popover', this.triggerOpenFilters)
+		subscribe('task_deck:board:clear-filter', this.triggerClearFilter)
+		subscribe('task_deck:board:toggle-filter-by-me', this.triggerFilterByMe)
 
 	},
 	beforeDestroy() {
-		unsubscribe('deck:board:show-new-card', this.clickShowAddCardModel)
-		unsubscribe('deck:board:toggle-filter-popover', this.triggerOpenFilters)
-		unsubscribe('deck:board:clear-filter', this.triggerClearFilter)
-		unsubscribe('deck:board:toggle-filter-by-me', this.triggerFilterByMe)
+		unsubscribe('task_deck:board:show-new-card', this.clickShowAddCardModel)
+		unsubscribe('task_deck:board:toggle-filter-popover', this.triggerOpenFilters)
+		unsubscribe('task_deck:board:clear-filter', this.triggerClearFilter)
+		unsubscribe('task_deck:board:toggle-filter-by-me', this.triggerFilterByMe)
 		this.setPageTitle('')
 	},
 	methods: {
@@ -569,7 +569,7 @@ export default {
 		display: flex;
 	}
 
-	.deck-search {
+	.task_deck-search {
 		display: flex;
 		align-items: center;
 		justify-content: center;

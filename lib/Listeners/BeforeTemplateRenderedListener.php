@@ -32,15 +32,15 @@ class BeforeTemplateRenderedListener implements IEventListener {
 		if (!$event->isLoggedIn()) {
 			return;
 		}
-		Util::addStyle('deck', 'deck');
+		Util::addStyle('task_deck', 'task_deck');
 
 		$pathInfo = $this->request->getPathInfo();
 		if (str_starts_with($pathInfo, '/apps/calendar')) {
-			Util::addScript('deck', 'deck-calendar');
+			Util::addScript('task_deck', 'task_deck-calendar');
 		}
 
 		if (str_starts_with($pathInfo, '/call/') || str_starts_with($pathInfo, '/apps/spreed')) {
-			Util::addScript('deck', 'deck-talk');
+			Util::addScript('task_deck', 'task_deck-talk');
 		}
 	}
 }

@@ -3,18 +3,18 @@
   - SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <template>
-	<CardDetailEntry :label="t('deck', 'Assign a due date to this card…')" data-test="due-date-selector">
+	<CardDetailEntry :label="t('task_deck', 'Assign a due date to this card…')" data-test="due-date-selector">
 		<Calendar v-if="!card.done" slot="icon" :size="20" />
 		<CalendarCheck v-else slot="icon" :size="20" />
 		<template v-if="!card.done && !card.archived">
 			<NcDateTimePickerNative v-if="duedate"
 				id="card-duedate-picker"
 				v-model="duedate"
-				:placeholder="t('deck', 'Set a due date')"
+				:placeholder="t('task_deck', 'Set a due date')"
 				:hide-label="true"
 				type="datetime-local" />
 			<NcActions v-if="canEdit"
-				:menu-title="!duedate ? t('deck', 'Add due date') : null"
+				:menu-title="!duedate ? t('task_deck', 'Add due date') : null"
 				type="tertiary"
 				data-cy-due-date-actions>
 				<template v-if="!duedate" #icon>
@@ -36,14 +36,14 @@
 					<template #icon>
 						<Plus :size="20" />
 					</template>
-					{{ t('deck', 'Choose a date') }}
+					{{ t('task_deck', 'Choose a date') }}
 				</NcActionButton>
 				<NcActionButton v-else
 					icon="icon-delete"
 					close-after-click
 					data-cy-due-date-remove
 					@click="removeDue">
-					{{ t('deck', 'Remove due date') }}
+					{{ t('task_deck', 'Remove due date') }}
 				</NcActionButton>
 			</NcActions>
 
@@ -54,7 +54,7 @@
 				<template #icon>
 					<CheckIcon :size="20" />
 				</template>
-				{{ t('deck', 'Mark as done') }}
+				{{ t('task_deck', 'Mark as done') }}
 			</NcButton>
 		</template>
 		<template v-else>
@@ -63,14 +63,14 @@
 					{{ formatReadableDate(card.done) }}
 				</span>
 				<span v-if="duedate" class="done-info--duedate" :class="{ 'dimmed': card.done }">
-					{{ t('deck', 'Due at:') }}
+					{{ t('task_deck', 'Due at:') }}
 					{{ formatReadableDate(duedate) }}
 				</span>
 			</div>
 			<div class="due-actions">
 				<NcButton v-if="!card.archived"
 					type="tertiary"
-					:name="t('deck', 'Not done')"
+					:name="t('task_deck', 'Not done')"
 					@click="changeCardDoneStatus()">
 					<template #icon>
 						<ClearIcon :size="20" />
@@ -80,7 +80,7 @@
 					<template #icon>
 						<ArchiveIcon :size="20" />
 					</template>
-					{{ card.archived ? t('deck', 'Unarchive card') : t('deck', 'Archive card') }}
+					{{ card.archived ? t('task_deck', 'Unarchive card') : t('task_deck', 'Archive card') }}
 				</NcButton>
 			</div>
 		</template>
@@ -145,7 +145,7 @@ export default defineComponent({
 					firstDayOfWeek: getFirstDay() === 0 ? 7 : getFirstDay(),
 				},
 				placeholder: {
-					date: t('deck', 'Select Date'),
+					date: t('task_deck', 'Select Date'),
 				},
 			},
 			format: {
@@ -182,26 +182,26 @@ export default defineComponent({
 				{
 					key: 'laterToday',
 					timestamp: this.getTimestamp(laterTodayTime),
-					label: t('deck', 'Later today – {timeLocale}', { timeLocale: laterTodayTime?.format('LT') }),
-					ariaLabel: t('deck', 'Set due date for later today'),
+					label: t('task_deck', 'Later today – {timeLocale}', { timeLocale: laterTodayTime?.format('LT') }),
+					ariaLabel: t('task_deck', 'Set due date for later today'),
 				},
 				{
 					key: 'tomorrow',
 					timestamp: this.getTimestamp(tomorrowTime),
-					label: t('deck', 'Tomorrow – {timeLocale}', { timeLocale: tomorrowTime?.format('ddd LT') }),
-					ariaLabel: t('deck', 'Set due date for tomorrow'),
+					label: t('task_deck', 'Tomorrow – {timeLocale}', { timeLocale: tomorrowTime?.format('ddd LT') }),
+					ariaLabel: t('task_deck', 'Set due date for tomorrow'),
 				},
 				{
 					key: 'thisWeekend',
 					timestamp: this.getTimestamp(thisWeekendTime),
-					label: t('deck', 'This weekend – {timeLocale}', { timeLocale: thisWeekendTime?.format('ddd LT') }),
-					ariaLabel: t('deck', 'Set due date for this weekend'),
+					label: t('task_deck', 'This weekend – {timeLocale}', { timeLocale: thisWeekendTime?.format('ddd LT') }),
+					ariaLabel: t('task_deck', 'Set due date for this weekend'),
 				},
 				{
 					key: 'nextWeek',
 					timestamp: this.getTimestamp(nextWeekTime),
-					label: t('deck', 'Next week – {timeLocale}', { timeLocale: nextWeekTime?.format('ddd LT') }),
-					ariaLabel: t('deck', 'Set due date for next week'),
+					label: t('task_deck', 'Next week – {timeLocale}', { timeLocale: nextWeekTime?.format('ddd LT') }),
+					ariaLabel: t('task_deck', 'Set due date for next week'),
 				},
 			].filter(option => option.timestamp !== null)
 		},

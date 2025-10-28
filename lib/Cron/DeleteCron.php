@@ -32,7 +32,7 @@ class DeleteCron extends TimedJob {
 	/** @var StackMapper */
 	private $stackMapper;
 	/** @var DeckShareProvider */
-	private $deckShareProvider;
+	private $task_deckShareProvider;
 
 	public function __construct(
 		ITimeFactory $time,
@@ -41,7 +41,7 @@ class DeleteCron extends TimedJob {
 		AttachmentService $attachmentService,
 		AttachmentMapper $attachmentMapper,
 		StackMapper $stackMapper,
-		DeckShareProvider $deckShareProvider,
+		DeckShareProvider $task_deckShareProvider,
 	) {
 		parent::__construct($time);
 		$this->boardMapper = $boardMapper;
@@ -49,7 +49,7 @@ class DeleteCron extends TimedJob {
 		$this->attachmentService = $attachmentService;
 		$this->attachmentMapper = $attachmentMapper;
 		$this->stackMapper = $stackMapper;
-		$this->deckShareProvider = $deckShareProvider;
+		$this->task_deckShareProvider = $task_deckShareProvider;
 
 		$this->setInterval(60 * 60 * 24);
 		$this->setTimeSensitivity(IJob::TIME_INSENSITIVE);
@@ -83,9 +83,9 @@ class DeleteCron extends TimedJob {
 		}
 
 		// Delete orphaned attachment shares
-		$shares = $this->deckShareProvider->getOrphanedAttachmentShares();
+		$shares = $this->task_deckShareProvider->getOrphanedAttachmentShares();
 		foreach ($shares as $share) {
-			$this->deckShareProvider->delete($share);
+			$this->task_deckShareProvider->delete($share);
 		}
 
 		$stacks = $this->stackMapper->findToDelete();

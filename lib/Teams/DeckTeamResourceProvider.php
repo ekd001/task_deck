@@ -33,7 +33,7 @@ class DeckTeamResourceProvider implements \OCP\Teams\ITeamResourceProvider {
 	}
 
 	public function getIconSvg(): string {
-		return file_get_contents(__DIR__ . '/../../img/deck-current.svg');
+		return file_get_contents(__DIR__ . '/../../img/task_deck-current.svg');
 	}
 
 	public function getSharedWith($teamId): array {
@@ -43,9 +43,9 @@ class DeckTeamResourceProvider implements \OCP\Teams\ITeamResourceProvider {
 				$this,
 				(string)$board->getId(),
 				$board->getTitle(),
-				$this->urlGenerator->linkToRouteAbsolute('deck.page.indexBoard', ['boardId' => $board->getId()]),
+				$this->urlGenerator->linkToRouteAbsolute('task_deck.page.indexBoard', ['boardId' => $board->getId()]),
 				$this->getBoardBulletIcon($board),
-				$this->urlGenerator->getAbsoluteURL($this->urlGenerator->imagePath('deck', 'deck-current.svg')),
+				$this->urlGenerator->getAbsoluteURL($this->urlGenerator->imagePath('task_deck', 'task_deck-current.svg')),
 			);
 		}, $boards);
 	}

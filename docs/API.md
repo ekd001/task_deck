@@ -7,7 +7,7 @@ The REST API provides access for authenticated users to their data inside the De
 # Prerequisites
 
 - All requests require a `OCS-APIRequest` HTTP header to be set to `true` and a `Content-Type` of `application/json`.
-- The API is located at https://nextcloud.local/index.php/apps/deck/api/v1.0
+- The API is located at https://nextcloud.local/index.php/apps/task_deck/api/v1.0
 - All request parameters are required, unless otherwise specified
 
 ## Naming
@@ -67,7 +67,7 @@ Example curl request:
 
 ```bash
 curl -u admin:admin -X GET \
-    'http://localhost:8000/index.php/apps/deck/api/v1.0/boards/2/stacks' \
+    'http://localhost:8000/index.php/apps/task_deck/api/v1.0/boards/2/stacks' \
     -H "OCS-APIRequest: true" \
     -H "If-Modified-Since: Mon, 05 Nov 2018 09:28:00 GMT"
 ```
@@ -110,8 +110,8 @@ This API version has become available with **Deck 1.3.0**.
 
 - The maximum length of the card title has been extended from 100 to 255 characters
 - The API will now return a 400 Bad request response if the length limitation of a board, stack or card title is exceeded
-- The attachments API endpoints will return other attachment types than deck_file
-  - Prior to Deck version v1.3.0 (API v1.0), attachments were stored within deck. For this type of attachments `deck_file` was used as the default type of attachments
+- The attachments API endpoints will return other attachment types than task_deck_file
+  - Prior to Deck version v1.3.0 (API v1.0), attachments were stored within task_deck. For this type of attachments `task_deck_file` was used as the default type of attachments
   - Starting with Deck version 1.3.0 (API v1.1) files are stored within the users regular Nextcloud files and the type `file` has been introduced for that
 
 ## API version 1.2 (unreleased)
@@ -948,7 +948,7 @@ The request can fail with a bad request response for the following reasons:
 [
   {
     "cardId": 5,
-    "type": "deck_file",
+    "type": "task_deck_file",
     "data": "6DADC2C69F4.eml",
     "lastModified": 1541529048,
     "createdAt": 1541529048,
@@ -1002,7 +1002,7 @@ The request can fail with a bad request response for the following reasons:
 | type      | String  | The type of the attachement                   |
 | file      | Binary  | File data to add as an attachment             |
 
-- Prior to Deck version v1.3.0 (API v1.0), attachments were stored within deck. For this type of attachments `deck_file` was used as the default type of attachments
+- Prior to Deck version v1.3.0 (API v1.0), attachments were stored within task_deck. For this type of attachments `task_deck_file` was used as the default type of attachments
 - Starting with Deck version 1.3.0 (API v1.1) files are stored within the users regular Nextcloud files and the type `file` has been introduced for that
 
 #### Response
@@ -1027,7 +1027,7 @@ The request can fail with a bad request response for the following reasons:
 | type      | String  | The type of the attachement                   |
 | file      | Binary  | File data to add as an attachment             |
 
-For now only `deck_file` is supported as an attachment type.
+For now only `task_deck_file` is supported as an attachment type.
 
 #### Response
 
@@ -1109,7 +1109,7 @@ Make a request to see the json schema of system
 
 # OCS API
 
-The following endpoints are available through the Nextcloud OCS endpoint, which is available at `/ocs/v2.php/apps/deck/api/v1.0/`.
+The following endpoints are available through the Nextcloud OCS endpoint, which is available at `/ocs/v2.php/apps/task_deck/api/v1.0/`.
 This has the benefit that both the web UI as well as external integrations can use the same API.
 
 ## Config
@@ -1174,7 +1174,7 @@ Deck stores user and app configuration values globally and per board. The GET en
 #### Example request
 
 ```
-curl -X POST 'https://admin:admin@nextcloud.local/ocs/v2.php/apps/deck/api/v1.0/config/calendar' -H 'Accept: application/json' -H "Content-Type: application/json" -H 'OCS-APIRequest: true' --data-raw '{"value":false}'
+curl -X POST 'https://admin:admin@nextcloud.local/ocs/v2.php/apps/task_deck/api/v1.0/config/calendar' -H 'Accept: application/json' -H "Content-Type: application/json" -H 'OCS-APIRequest: true' --data-raw '{"value":false}'
 
 {
   "ocs": {
@@ -1204,7 +1204,7 @@ string $cardId, int $limit = 20, int $offset = 0
 | offset    | Integer | The start offset used for pagination, defaults to 0 |
 
 ```
-curl 'https://admin:admin@nextcloud/ocs/v2.php/apps/deck/api/v1.0/cards/12/comments' \
+curl 'https://admin:admin@nextcloud/ocs/v2.php/apps/task_deck/api/v1.0/cards/12/comments' \
     -H 'Accept: application/json' -H 'OCS-APIRequest: true'
 ```
 
@@ -1297,7 +1297,7 @@ In case a comment is marked as a reply to another comment object, the parent com
 Mentions will be parsed by the server. The server will return a list of mentions in the response to this request as shown below.
 
 ```
-curl -X POST 'https://admin:admin@nextcloud/ocs/v2.php/apps/deck/api/v1.0/cards/12/comments' \
+curl -X POST 'https://admin:admin@nextcloud/ocs/v2.php/apps/task_deck/api/v1.0/cards/12/comments' \
     -H 'Accept: application/json' -H 'OCS-APIRequest: true'
     -H 'Content-Type: application/json;charset=utf-8'
     --data '{"message":"My message to @bob","parentId":null}'
@@ -1363,7 +1363,7 @@ Mentions will be parsed by the server. The server will return a list of mentions
 Updating comments is limited to the current user being the same as the comment author specified in the `actorId` of the comment.
 
 ```
-curl -X POST 'https://admin:admin@nextcloud/ocs/v2.php/apps/deck/api/v1.0/cards/12/comments' \
+curl -X POST 'https://admin:admin@nextcloud/ocs/v2.php/apps/task_deck/api/v1.0/cards/12/comments' \
     -H 'Accept: application/json' -H 'OCS-APIRequest: true'
     -H 'Content-Type: application/json;charset=utf-8'
     --data '{"message":"My message"}'
@@ -1419,7 +1419,7 @@ A not found response might be returned if:
 Deleting comments is limited to the current user being the same as the comment author specified in the `actorId` of the comment.
 
 ```
-curl -X DELETE 'https://admin:admin@nextcloud/ocs/v2.php/apps/deck/api/v1.0/cards/12/comments' \
+curl -X DELETE 'https://admin:admin@nextcloud/ocs/v2.php/apps/task_deck/api/v1.0/cards/12/comments' \
     -H 'Accept: application/json' -H 'OCS-APIRequest: true'
     -H 'Content-Type: application/json;charset=utf-8'
 ```
@@ -1465,7 +1465,7 @@ A not found response might be returned if:
 | boardId   | Integer | The id of the opened board |
 
 ```
-curl -X PUT 'https://admin:admin@nextcloud/ocs/v2.php/apps/deck/api/v1.0/session/create' \
+curl -X PUT 'https://admin:admin@nextcloud/ocs/v2.php/apps/task_deck/api/v1.0/session/create' \
     -H 'Accept: application/json' -H 'OCS-APIRequest: true' \
     -H 'Content-Type: application/json;charset=utf-8' \
     --data '{"boardId":1}'
@@ -1502,7 +1502,7 @@ curl -X PUT 'https://admin:admin@nextcloud/ocs/v2.php/apps/deck/api/v1.0/session
 
 
 ```
-curl -X POST 'https://admin:admin@nextcloud/ocs/v2.php/apps/deck/api/v1.0/session/create' \
+curl -X POST 'https://admin:admin@nextcloud/ocs/v2.php/apps/task_deck/api/v1.0/session/create' \
     -H 'Accept: application/json' -H 'OCS-APIRequest: true' \
     -H 'Content-Type: application/json;charset=utf-8' \
     --data '{"boardId":1, "token":"X3DyyoFslArF0t0NBZXzZXzcy8feoX/OEytSNXZtPg9TpUgO5wrkJ38IW3T/FfpV"}'
@@ -1538,7 +1538,7 @@ the provided token is invalid or expired
 | token     | String  | The session token from the /sessions/create response |
 
 ```
-curl -X POST 'https://admin:admin@nextcloud/ocs/v2.php/apps/deck/api/v1.0/session/close' \
+curl -X POST 'https://admin:admin@nextcloud/ocs/v2.php/apps/task_deck/api/v1.0/session/close' \
     -H 'Accept: application/json' -H 'OCS-APIRequest: true' \
     -H 'Content-Type: application/json;charset=utf-8' \
     --data '{"boardId":1, "token":"X3DyyoFslArF0t0NBZXzZXzcy8feoX/OEytSNXZtPg9TpUgO5wrkJ38IW3T/FfpV"}'

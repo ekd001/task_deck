@@ -4,10 +4,10 @@
 -->
 <template>
 	<ActivityList v-if="$parent.isActive"
-		filter="deck"
+		filter="task_deck"
 		:object-id="board.id"
-		object-type="deck"
-		type="deck" />
+		object-type="task_deck"
+		type="task_deck" />
 </template>
 
 <script>

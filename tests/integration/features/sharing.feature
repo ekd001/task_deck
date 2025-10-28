@@ -136,7 +136,7 @@ Feature: File sharing
     And as "user2" the file "/Deck/user0-file2.txt" does not exist
     And as "user3" the file "/Deck/user0-file2.txt" does not exist
 
-  Scenario: Remove a share through the deck API
+  Scenario: Remove a share through the task_deck API
 	  Given acting as user "user0"
 	  When creates a board with example content
 	  And remember the last card as "user0-card"

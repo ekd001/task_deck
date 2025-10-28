@@ -27,7 +27,7 @@ describe('Stack', function() {
 
 	beforeEach(function() {
 		cy.login(user)
-		cy.visit('/apps/deck')
+		cy.visit('/apps/task_deck')
 
 		cy.openLeftSidebar()
 		cy.getNavigationEntry(boardTitle)

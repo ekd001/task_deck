@@ -9,12 +9,12 @@ import { generateOcsUrl, generateRemoteUrl } from '@nextcloud/router'
 export class CommentApi {
 
 	url(url) {
-		url = `dav/comments/deckCard/${url}`
+		url = `dav/comments/task_deckCard/${url}`
 		return generateRemoteUrl(url)
 	}
 
 	async loadComments({ cardId, limit, offset }) {
-		const api = await axios.get(generateOcsUrl(`apps/deck/api/v1.0/cards/${cardId}/comments`), {
+		const api = await axios.get(generateOcsUrl(`apps/task_deck/api/v1.0/cards/${cardId}/comments`), {
 			params: { limit, offset },
 			headers: { 'OCS-APIRequest': 'true' },
 		})
@@ -22,7 +22,7 @@ export class CommentApi {
 	}
 
 	async createComment({ cardId, comment, replyTo }) {
-		const api = await axios.post(generateOcsUrl(`apps/deck/api/v1.0/cards/${cardId}/comments`), {
+		const api = await axios.post(generateOcsUrl(`apps/task_deck/api/v1.0/cards/${cardId}/comments`), {
 			message: `${comment}`,
 			parentId: replyTo ? replyTo.id : null,
 		})
@@ -30,14 +30,14 @@ export class CommentApi {
 	}
 
 	async updateComment({ cardId, id, comment }) {
-		const api = await axios.put(generateOcsUrl(`apps/deck/api/v1.0/cards/${cardId}/comments/${id}`), {
+		const api = await axios.put(generateOcsUrl(`apps/task_deck/api/v1.0/cards/${cardId}/comments/${id}`), {
 			message: `${comment}`,
 		})
 		return api.data.ocs.data
 	}
 
 	async deleteComment({ cardId, id }) {
-		const api = await axios.delete(generateOcsUrl(`apps/deck/api/v1.0/cards/${cardId}/comments/${id}`))
+		const api = await axios.delete(generateOcsUrl(`apps/task_deck/api/v1.0/cards/${cardId}/comments/${id}`))
 		return api.data.ocs.data
 	}
 

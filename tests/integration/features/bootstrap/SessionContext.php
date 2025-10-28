@@ -28,7 +28,7 @@ class SessionContext implements Context {
 		$this->boardContext->fetchesTheBoardNamed($name);
 
 		$board = $this->boardContext->getLastUsedBoard();
-		$this->requestContext->sendOCSRequest('PUT', '/apps/deck/api/v1.0/session/create', [
+		$this->requestContext->sendOCSRequest('PUT', '/apps/task_deck/api/v1.0/session/create', [
 			'boardId' => $board['id'],
 		]);
 		$res = json_decode((string)$this->getResponse()->getBody(), true);
@@ -68,7 +68,7 @@ class SessionContext implements Context {
 		$user = $this->serverContext->getCurrentUser();
 		$token = $this->tokens[$user];
 		Assert::assertNotEmpty($token, 'no token for the user found');
-		$this->requestContext->sendOCSRequest('POST', '/apps/deck/api/v1.0/session/close', [
+		$this->requestContext->sendOCSRequest('POST', '/apps/task_deck/api/v1.0/session/close', [
 			'boardId' => $board['id'],
 			'token' => $token
 		]);

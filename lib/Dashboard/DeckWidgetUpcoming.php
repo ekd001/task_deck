@@ -43,7 +43,7 @@ class DeckWidgetUpcoming implements IAPIWidget, IButtonWidget, IIconWidget {
 	 * @inheritDoc
 	 */
 	public function getId(): string {
-		return 'deck';
+		return 'task_deck';
 	}
 
 	/**
@@ -64,7 +64,7 @@ class DeckWidgetUpcoming implements IAPIWidget, IButtonWidget, IIconWidget {
 	 * @inheritDoc
 	 */
 	public function getIconClass(): string {
-		return 'icon-deck';
+		return 'icon-task_deck';
 	}
 
 	/**
@@ -72,7 +72,7 @@ class DeckWidgetUpcoming implements IAPIWidget, IButtonWidget, IIconWidget {
 	 */
 	public function getIconUrl(): string {
 		return $this->urlGenerator->getAbsoluteURL(
-			$this->urlGenerator->imagePath(Application::APP_ID, 'deck-dark.svg')
+			$this->urlGenerator->imagePath(Application::APP_ID, 'task_deck-dark.svg')
 		);
 	}
 
@@ -89,7 +89,7 @@ class DeckWidgetUpcoming implements IAPIWidget, IButtonWidget, IIconWidget {
 	 * @inheritDoc
 	 */
 	public function load(): void {
-		Util::addScript('deck', 'deck-dashboard');
+		Util::addScript('task_deck', 'task_deck-dashboard');
 	}
 
 	/**
@@ -130,7 +130,7 @@ class DeckWidgetUpcoming implements IAPIWidget, IButtonWidget, IIconWidget {
 					$urlGenerator->linkToRoute(Application::APP_ID . '.page.redirectToCard', ['cardId' => $card['id']])
 				),
 				$urlGenerator->getAbsoluteURL(
-					$urlGenerator->imagePath(Application::APP_ID, 'deck-dark.svg')
+					$urlGenerator->imagePath(Application::APP_ID, 'task_deck-dark.svg')
 				),
 				$card['duedate']
 			);

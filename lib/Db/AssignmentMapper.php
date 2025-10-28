@@ -30,7 +30,7 @@ class AssignmentMapper extends DeckMapper implements IPermissionMapper {
 	private $circleService;
 
 	public function __construct(IDBConnection $db, CardMapper $cardMapper, IUserManager $userManager, IGroupManager $groupManager, CirclesService $circleService) {
-		parent::__construct($db, 'deck_assigned_users', Assignment::class);
+		parent::__construct($db, 'task_deck_assigned_users', Assignment::class);
 
 		$this->cardMapper = $cardMapper;
 		$this->userManager = $userManager;
@@ -41,7 +41,7 @@ class AssignmentMapper extends DeckMapper implements IPermissionMapper {
 	public function findAll(int $cardId): array {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('*')
-			->from('deck_assigned_users')
+			->from('task_deck_assigned_users')
 			->where($qb->expr()->eq('card_id', $qb->createNamedParameter($cardId, IQueryBuilder::PARAM_INT)));
 		$users = $this->findEntities($qb);
 		foreach ($users as $user) {
@@ -53,7 +53,7 @@ class AssignmentMapper extends DeckMapper implements IPermissionMapper {
 	public function findIn(array $cardIds): array {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('*')
-			->from('deck_assigned_users')
+			->from('task_deck_assigned_users')
 			->where($qb->expr()->in('card_id', $qb->createParameter('cardIds')));
 
 		$users = iterator_to_array($this->chunkQuery($cardIds, function (array $ids) use ($qb) {
@@ -70,7 +70,7 @@ class AssignmentMapper extends DeckMapper implements IPermissionMapper {
 	public function findByParticipant(string $participant, $type = Assignment::TYPE_USER): array {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('*')
-			->from('deck_assigned_users')
+			->from('task_deck_assigned_users')
 			->where($qb->expr()->eq('participant', $qb->createNamedParameter($participant, IQueryBuilder::PARAM_STR)))
 			->andWhere($qb->expr()->eq('type', $qb->createNamedParameter($type, IQueryBuilder::PARAM_INT)));
 		return $this->findEntities($qb);
@@ -80,13 +80,13 @@ class AssignmentMapper extends DeckMapper implements IPermissionMapper {
 		$qb = $this->db->getQueryBuilder();
 		$cardIdQuery = $this->db->getQueryBuilder();
 		$cardIdQuery->select('a.card_id')
-			->from('deck_assigned_users', 'a')
-			->innerJoin('a', 'deck_cards', 'c', 'c.id = a.card_id')
-			->innerJoin('c', 'deck_stacks', 's', 's.id = c.stack_id')
+			->from('task_deck_assigned_users', 'a')
+			->innerJoin('a', 'task_deck_cards', 'c', 'c.id = a.card_id')
+			->innerJoin('c', 'task_deck_stacks', 's', 's.id = c.stack_id')
 			->where($cardIdQuery->expr()->eq('a.participant', $qb->createNamedParameter($participant, IQueryBuilder::PARAM_STR)))
 			->andWhere($cardIdQuery->expr()->eq('s.board_id', $qb->createNamedParameter($boardId, IQueryBuilder::PARAM_INT)))
 			->andWhere($cardIdQuery->expr()->eq('a.type', $qb->createNamedParameter($type, IQueryBuilder::PARAM_INT)));
-		$qb->delete('deck_assigned_users')
+		$qb->delete('task_deck_assigned_users')
 			->where($qb->expr()->in('card_id', $qb->createFunction($cardIdQuery->getSQL()), IQueryBuilder::PARAM_INT_ARRAY));
 		$qb->executeStatement();
 	}
@@ -163,16 +163,16 @@ class AssignmentMapper extends DeckMapper implements IPermissionMapper {
 	public function remapAssignedUser(int $boardId, string $userId, string $newUserId): void {
 		$subQuery = $this->db->getQueryBuilder();
 		$subQuery->selectAlias('a.id', 'id')
-			->from('deck_assigned_users', 'a')
-			->innerJoin('a', 'deck_cards', 'c', 'c.id = a.card_id')
-			->innerJoin('c', 'deck_stacks', 's', 's.id = c.stack_id')
+			->from('task_deck_assigned_users', 'a')
+			->innerJoin('a', 'task_deck_cards', 'c', 'c.id = a.card_id')
+			->innerJoin('c', 'task_deck_stacks', 's', 's.id = c.stack_id')
 			->where($subQuery->expr()->eq('a.type', $subQuery->createNamedParameter(Assignment::TYPE_USER, IQueryBuilder::PARAM_INT)))
 			->andWhere($subQuery->expr()->eq('a.participant', $subQuery->createNamedParameter($userId, IQueryBuilder::PARAM_STR)))
 			->andWhere($subQuery->expr()->eq('s.board_id', $subQuery->createNamedParameter($boardId, IQueryBuilder::PARAM_INT)))
 			->setMaxResults(1000);
 
 		$qb = $this->db->getQueryBuilder();
-		$qb->update('deck_assigned_users')
+		$qb->update('task_deck_assigned_users')
 			->set('participant', $qb->createParameter('participant'))
 			->where($qb->expr()->in('id', $qb->createParameter('ids')));
 

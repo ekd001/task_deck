@@ -61,10 +61,10 @@ class AttachmentMapperTest extends TestCase {
 			$this->userManager
 		);
 		$this->attachments = [
-			$this->createAttachmentEntity(1, 'deck_file', 'file1.pdf'),
-			$this->createAttachmentEntity(1, 'deck_file', 'file2.pdf'),
-			$this->createAttachmentEntity(2, 'deck_file', 'file3.pdf'),
-			$this->createAttachmentEntity(3, 'deck_file', 'file4.pdf')
+			$this->createAttachmentEntity(1, 'task_deck_file', 'file1.pdf'),
+			$this->createAttachmentEntity(1, 'task_deck_file', 'file2.pdf'),
+			$this->createAttachmentEntity(2, 'task_deck_file', 'file3.pdf'),
+			$this->createAttachmentEntity(3, 'task_deck_file', 'file4.pdf')
 		];
 		foreach ($this->attachments as $attachment) {
 			$entry = $this->attachmentMapper->insert($attachment);

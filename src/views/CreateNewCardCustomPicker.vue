@@ -5,13 +5,13 @@
 <template>
 	<div class="modal-scroller">
 		<div v-if="!creating && !created" id="modal-inner" :class="{ 'icon-loading': loading }">
-			<h2>{{ t('deck', 'Create a new card') }}</h2>
+			<h2>{{ t('task_deck', 'Create a new card') }}</h2>
 			<input ref="cardTitleInput"
 				v-model="card.title"
 				v-focus
 				type="text"
 				class="card-title"
-				:placeholder="t('deck', 'Card title')"
+				:placeholder="t('task_deck', 'Card title')"
 				:disabled="loading">
 
 			<div class="row">
@@ -20,7 +20,7 @@
 						<DeckIcon :size="20" />
 					</div>
 					<NcSelect v-model="selectedBoard"
-						:placeholder="t('deck', 'Select a board')"
+						:placeholder="t('task_deck', 'Select a board')"
 						:options="boards"
 						:disabled="loading"
 						label="title"
@@ -46,7 +46,7 @@
 						<FormatColumnsIcon :size="20" />
 					</div>
 					<NcSelect v-model="selectedStack"
-						:placeholder="t('deck', 'Select a list')"
+						:placeholder="t('task_deck', 'Select a list')"
 						:options="stacksFromBoard"
 						:max-height="100"
 						:disabled="loading || !selectedBoard"
@@ -79,12 +79,12 @@
 
 			<div class="modal-buttons">
 				<NcButton @click="close">
-					{{ t('deck', 'Cancel') }}
+					{{ t('task_deck', 'Cancel') }}
 				</NcButton>
 				<NcButton :disabled="loading || !isBoardAndStackChoosen"
 					type="primary"
 					@click="createCard">
-					{{ t('deck', 'Create card') }}
+					{{ t('task_deck', 'Create card') }}
 				</NcButton>
 			</div>
 		</div>
@@ -94,7 +94,7 @@
 					<NcLoadingIcon />
 				</template>
 				<template #name>
-					{{ t('deck', 'Creating the new card …') }}
+					{{ t('task_deck', 'Creating the new card …') }}
 				</template>
 			</NcEmptyContent>
 			<NcEmptyContent v-else-if="created && showCreatedNotice">
@@ -102,14 +102,14 @@
 					<CardPlusOutline />
 				</template>
 				<template #name>
-					{{ t('deck', 'Card "{card}" was added to "{board}"', { card: card.title, board: selectedBoard.title }) }}
+					{{ t('task_deck', 'Card "{card}" was added to "{board}"', { card: card.title, board: selectedBoard.title }) }}
 				</template>
 				<template #action>
 					<button class="primary" @click="openNewCard">
-						{{ t('deck', 'Open card') }}
+						{{ t('task_deck', 'Open card') }}
 					</button>
 					<button @click="close">
-						{{ t('deck', 'Close') }}
+						{{ t('task_deck', 'Close') }}
 					</button>
 				</template>
 			</NcEmptyContent>
@@ -172,7 +172,7 @@ export default {
 		},
 		action: {
 			type: String,
-			default: t('deck', 'Create card'),
+			default: t('task_deck', 'Create card'),
 		},
 	},
 	data() {
@@ -223,7 +223,7 @@ export default {
 	},
 	methods: {
 		fetchBoards() {
-			axios.get(generateUrl('/apps/deck/boards')).then((response) => {
+			axios.get(generateUrl('/apps/task_deck/boards')).then((response) => {
 				this.boards = response.data.filter((board) => {
 					return board?.permissions?.PERMISSION_EDIT && !board?.archived && !board?.deletedAt
 				})
@@ -233,7 +233,7 @@ export default {
 		},
 		async fetchBoardDetails(board) {
 			try {
-				const url = generateUrl('/apps/deck/boards/' + board.id)
+				const url = generateUrl('/apps/task_deck/boards/' + board.id)
 				const response = await axios.get(url)
 				this.stacksFromBoard = response.data.stacks
 				this.labels = response.data.labels
@@ -269,7 +269,7 @@ export default {
 				this.newCard = response
 				this.creating = false
 				this.created = true
-				this.$emit('submit', window.location.protocol + '//' + window.location.host + generateUrl('/apps/deck') + `/card/${this.newCard.id}`)
+				this.$emit('submit', window.location.protocol + '//' + window.location.host + generateUrl('/apps/task_deck') + `/card/${this.newCard.id}`)
 			} catch (e) {
 				this.creating = false
 				showError(e)
@@ -304,10 +304,10 @@ export default {
 			this.card.description = newValue
 		},
 		openNewCard() {
-			window.location = generateUrl('/apps/deck') + `#/board/${this.selectedBoard.id}/card/${this.newCard.id}`
+			window.location = generateUrl('/apps/task_deck') + `#/board/${this.selectedBoard.id}/card/${this.newCard.id}`
 		},
 		preSelectBoard() {
-			const selectedBoardId = Number(localStorage.getItem('deck.selectedBoardId'))
+			const selectedBoardId = Number(localStorage.getItem('task_deck.selectedBoardId'))
 			const preSelectedBoard = this.boards.find(item => item.id === selectedBoardId)
 
 			if (preSelectedBoard) {
@@ -316,7 +316,7 @@ export default {
 			}
 		},
 		preSelectStack() {
-			const selectedStackId = Number(localStorage.getItem('deck.selectedStackId'))
+			const selectedStackId = Number(localStorage.getItem('task_deck.selectedStackId'))
 			const preSelectedStack = this.stacksFromBoard.find(item => item.id === selectedStackId)
 
 			if (preSelectedStack) {
@@ -324,12 +324,12 @@ export default {
 			}
 		},
 		async onSelectBoard(board) {
-			localStorage.setItem('deck.selectedBoardId', board.id)
+			localStorage.setItem('task_deck.selectedBoardId', board.id)
 			this.selectedStack = ''
 			await this.fetchBoardDetails(board)
 		},
 		onSelectStack(stack) {
-			localStorage.setItem('deck.selectedStackId', stack.id)
+			localStorage.setItem('task_deck.selectedStackId', stack.id)
 		},
 	},
 

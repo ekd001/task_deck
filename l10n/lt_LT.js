@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "deck",
+    "task_deck",
     {
     "You have created a new board {board}" : "Jūs sukūrėte naują lentą {board}",
     "{user} has created a new board {board}" : "{user} sukūrė naują lentą {board}",
@@ -77,7 +77,7 @@ OC.L10N.register(
     "Load more" : "Įkelti daugiau",
     "The card \"%s\" on \"%s\" has been assigned to you by %s." : "Kortelę \"%s\" ties \"%s\" priskyrė jums %s.",
     "The card \"%s\" on \"%s\" has reached its due date." : "Kortelė „%s“, esanti lentoje „%s“, pasiekė savo galutinį terminą.",
-    "The card {deck-card} on {deck-board} has reached its due date." : "Kortelė {deck-card}, esanti lentoje {deck-board} pasiekė savo galutinio termino datą.",
+    "The card {task_deck-card} on {task_deck-board} has reached its due date." : "Kortelė {task_deck-card}, esanti lentoje {task_deck-board} pasiekė savo galutinio termino datą.",
     "%s has mentioned you in a comment on \"%s\"." : "%s paminėjo jus komentare ties \"%s\".",
     "The board \"%s\" has been shared with you by %s." : "Lentą \"%s\" su jumis bendrina %s.",
     "%s on %s" : "%s ant %s",

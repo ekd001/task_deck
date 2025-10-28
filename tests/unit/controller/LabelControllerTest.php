@@ -49,7 +49,7 @@ class LabelControllerTest extends \Test\TestCase {
 			->disableOriginalConstructor()
 			->getMock();
 		$this->controller = new LabelController(
-			'deck',
+			'task_deck',
 			$this->request,
 			$this->labelService
 		);

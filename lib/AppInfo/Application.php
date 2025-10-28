@@ -68,9 +68,9 @@ use OCP\Util;
 use Psr\Container\ContainerInterface;
 
 class Application extends App implements IBootstrap {
-	public const APP_ID = 'deck';
+	public const APP_ID = 'task_deck';
 
-	public const COMMENT_ENTITY_TYPE = 'deckCard';
+	public const COMMENT_ENTITY_TYPE = 'task_deckCard';
 
 	private $referenceLoaded = false;
 

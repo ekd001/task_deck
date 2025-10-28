@@ -55,7 +55,7 @@ class DeleteCronTest extends TestCase {
 	/** @var StackMapper|MockObject */
 	private $stackMapper;
 	/** @var DeckShareProvider */
-	private $deckShareProvider;
+	private $task_deckShareProvider;
 	/** @var DeleteCron */
 	protected $deleteCron;
 
@@ -67,7 +67,7 @@ class DeleteCronTest extends TestCase {
 		$this->attachmentService = $this->createMock(AttachmentService::class);
 		$this->attachmentMapper = $this->createMock(AttachmentMapper::class);
 		$this->stackMapper = $this->createMock(StackMapper::class);
-		$this->deckShareProvider = $this->createMock(DeckShareProvider::class);
+		$this->task_deckShareProvider = $this->createMock(DeckShareProvider::class);
 		$this->deleteCron = new DeleteCron(
 			$this->timeFactory,
 			$this->boardMapper,
@@ -75,7 +75,7 @@ class DeleteCronTest extends TestCase {
 			$this->attachmentService,
 			$this->attachmentMapper,
 			$this->stackMapper,
-			$this->deckShareProvider,
+			$this->task_deckShareProvider,
 		);
 	}
 
@@ -125,7 +125,7 @@ class DeleteCronTest extends TestCase {
 			->with($cards[0]);
 
 		$attachment = new Attachment();
-		$attachment->setType('deck_file');
+		$attachment->setType('task_deck_file');
 		$this->attachmentMapper->expects($this->once())
 			->method('findToDelete')
 			->willReturn([
@@ -170,13 +170,13 @@ class DeleteCronTest extends TestCase {
 			->willReturn([]);
 
 		$attachment = new Attachment();
-		$attachment->setType('deck_file_invalid');
+		$attachment->setType('task_deck_file_invalid');
 		$this->attachmentMapper->expects($this->once())
 			->method('findToDelete')
 			->willReturn([$attachment]);
 		$this->attachmentService->expects($this->once())
 			->method('getService')
-			->will($this->throwException(new InvalidAttachmentType('deck_file_invalid')));
+			->will($this->throwException(new InvalidAttachmentType('task_deck_file_invalid')));
 		$this->attachmentMapper->expects($this->once())
 			->method('delete')
 			->with($attachment);

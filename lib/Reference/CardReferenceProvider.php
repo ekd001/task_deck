@@ -71,7 +71,7 @@ class CardReferenceProvider extends ADiscoverableReferenceProvider implements IS
 	 */
 	public function getIconUrl(): string {
 		return $this->urlGenerator->getAbsoluteURL(
-			$this->urlGenerator->imagePath(Application::APP_ID, 'deck-dark.svg')
+			$this->urlGenerator->imagePath(Application::APP_ID, 'task_deck-dark.svg')
 		);
 	}
 
@@ -80,8 +80,8 @@ class CardReferenceProvider extends ADiscoverableReferenceProvider implements IS
 	 */
 	public function getSupportedSearchProviderIds(): array {
 		return [
-			'search-deck-card-board',
-			'search-deck-comment',
+			'search-task_deck-card-board',
+			'search-task_deck-comment',
 		];
 	}
 
@@ -92,11 +92,11 @@ class CardReferenceProvider extends ADiscoverableReferenceProvider implements IS
 		$start = $this->urlGenerator->getAbsoluteURL('/apps/' . Application::APP_ID);
 		$startIndex = $this->urlGenerator->getAbsoluteURL('/index.php/apps/' . Application::APP_ID);
 
-		// link example: https://nextcloud.local/index.php/apps/deck/#/board/2/card/11
+		// link example: https://nextcloud.local/index.php/apps/task_deck/#/board/2/card/11
 		$noIndexMatchFull = preg_match('/^' . preg_quote($start, '/') . '(?:\/#!?)?\/board\/[0-9]+\/card\/[0-9]+$/', $referenceText) === 1;
 		$indexMatchFull = preg_match('/^' . preg_quote($startIndex, '/') . '(?:\/#!?)?\/board\/[0-9]+\/card\/[0-9]+$/', $referenceText) === 1;
 
-		// link example: https://nextcloud.local/index.php/apps/deck/card/11
+		// link example: https://nextcloud.local/index.php/apps/task_deck/card/11
 		$noIndexMatch = preg_match('/^' . preg_quote($start, '/') . '\/card\/[0-9]+$/', $referenceText) === 1;
 		$indexMatch = preg_match('/^' . preg_quote($startIndex, '/') . '\/card\/[0-9]+$/', $referenceText) === 1;
 

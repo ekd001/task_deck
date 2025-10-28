@@ -45,7 +45,7 @@ class LabelApiControllerTest extends \Test\TestCase {
 		$this->labelService = $this->createMock(LabelService::class);
 		$this->exampleLabel['id'];
 		$this->controller = new LabelApiController(
-			'deck',
+			'task_deck',
 			$this->request,
 			$this->labelService,
 			$this->userId

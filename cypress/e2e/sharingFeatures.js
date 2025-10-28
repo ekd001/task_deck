@@ -24,13 +24,13 @@ describe('Board', function() {
 		const board = sampleBoard('Read only board')
 		cy.createExampleBoard({ user, board }).then((board) => {
 			const boardId = board.id
-			cy.visit(`/apps/deck/#/board/${boardId}`)
+			cy.visit(`/apps/task_deck/#/board/${boardId}`)
 			cy.get('.board-title').contains(board.title)
 
 			cy.shareBoardWithUi(recipient.userId)
 
 			cy.login(recipient)
-			cy.visit(`/apps/deck/#/board/${boardId}`)
+			cy.visit(`/apps/task_deck/#/board/${boardId}`)
 			cy.get('.board-title').contains(board.title)
 			cy.get('.button-vue[aria-label*="Add card"]')
 				.should('not.exist')
@@ -41,14 +41,14 @@ describe('Board', function() {
 		const board = sampleBoard('Shared by email')
 		cy.createExampleBoard({ user, board }).then((board) => {
 			const boardId = board.id
-			cy.visit(`/apps/deck/#/board/${boardId}`)
+			cy.visit(`/apps/task_deck/#/board/${boardId}`)
 			cy.get('.board-title').contains(board.title)
 
 			// domain is only in the email address - not in user ids.
 			cy.shareBoardWithUi(domain, recipient.userId)
 
 			cy.login(recipient)
-			cy.visit(`/apps/deck/#/board/${boardId}`)
+			cy.visit(`/apps/task_deck/#/board/${boardId}`)
 			cy.get('.board-title').contains(board.title)
 			cy.get('.button-vue[aria-label*="Add card"]')
 				.should('not.exist')
@@ -59,17 +59,17 @@ describe('Board', function() {
 		const board = sampleBoard('Editable board')
 		cy.createExampleBoard({ user, board }).then((board) => {
 			const boardId = board.id
-			cy.visit(`/apps/deck/#/board/${boardId}`)
+			cy.visit(`/apps/task_deck/#/board/${boardId}`)
 			cy.get('.board-title').contains(board.title)
 
 			cy.shareBoardWithUi(recipient.userId)
 
-			cy.intercept({ method: 'PUT', url: '**/apps/deck/boards/*/acl/*' }).as('setAcl')
+			cy.intercept({ method: 'PUT', url: '**/apps/task_deck/boards/*/acl/*' }).as('setAcl')
 			cy.get(`[data-cy="acl-participant:${recipient.userId}"]`).find('[data-cy="action:permission-edit"]').click()
 			cy.wait('@setAcl')
 
 			cy.login(recipient)
-			cy.visit(`/apps/deck/#/board/${boardId}`)
+			cy.visit(`/apps/task_deck/#/board/${boardId}`)
 			cy.get('.board-title').contains(board.title)
 			cy.get('.button-vue[aria-label*="Add card"]')
 				.first().click()

@@ -4,10 +4,10 @@
 -->
 <template>
 	<div>
-		<h5>{{ t('deck', 'Deleted lists') }}</h5>
+		<h5>{{ t('task_deck', 'Deleted lists') }}</h5>
 		<ul>
 			<li v-for="deletedStack in deletedStacks" :key="deletedStack.id">
-				<span class="icon icon-deck" />
+				<span class="icon icon-task_deck" />
 				<div class="title" dir="auto">
 					<span>{{ deletedStack.title }}</span>
 					<span class="timestamp">{{ relativeDate(deletedStack.deletedAt*1000) }}</span>
@@ -18,10 +18,10 @@
 			</li>
 		</ul>
 
-		<h5>{{ t('deck', 'Deleted cards') }}</h5>
+		<h5>{{ t('task_deck', 'Deleted cards') }}</h5>
 		<ul>
 			<li v-for="deletedCard in deletedCards" :key="deletedCard.id">
-				<div class="icon icon-deck" />
+				<div class="icon icon-task_deck" />
 				<div class="title" dir="auto">
 					<span>{{ deletedCard.title }}</span>
 					<span class="timestamp">{{ relativeDate(deletedCard.deletedAt*1000) }}</span>

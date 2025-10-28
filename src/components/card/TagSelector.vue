@@ -3,7 +3,7 @@
   - SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <template>
-	<div class="selector-wrapper" :aria-label="t('deck', 'Assign a tag to this card…')" data-test="tag-selector">
+	<div class="selector-wrapper" :aria-label="t('task_deck', 'Assign a tag to this card…')" data-test="tag-selector">
 		<div class="selector-wrapper--icon">
 			<TagMultiple :size="20" />
 		</div>
@@ -12,8 +12,8 @@
 			:multiple="true"
 			:disabled="disabled"
 			:options="labelsSorted"
-			:aria-label-combobox="t('deck', 'Assign a tag to this card…')"
-			:placeholder="t('deck', 'Select or create a tag…')"
+			:aria-label-combobox="t('task_deck', 'Assign a tag to this card…')"
+			:placeholder="t('task_deck', 'Select or create a tag…')"
 			:taggable="true"
 			:close-on-select="false"
 			label="title"
@@ -27,7 +27,7 @@
 					{{ scope.title }}
 				</div>
 				<div v-else>
-					{{ t('deck', 'Create a new tag:') }} <div class="tag">
+					{{ t('task_deck', 'Create a new tag:') }} <div class="tag">
 						{{ scope.label }}
 					</div>
 				</div>

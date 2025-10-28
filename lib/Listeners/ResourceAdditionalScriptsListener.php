@@ -30,6 +30,6 @@ class ResourceAdditionalScriptsListener implements IEventListener {
 			return;
 		}
 
-		Util::addScript('deck', 'deck-collections');
+		Util::addScript('task_deck', 'task_deck-collections');
 	}
 }

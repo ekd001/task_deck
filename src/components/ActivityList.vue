@@ -34,7 +34,7 @@ export default {
 	props: {
 		filter: {
 			type: String,
-			default: 'deck',
+			default: 'task_deck',
 		},
 		type: {
 			type: String,
@@ -82,12 +82,12 @@ export default {
 			}
 
 			let activities = response.data.ocs.data
-			if (this.filter === 'deck') {
+			if (this.filter === 'task_deck') {
 				// We need to manually filter activities here, since currently we use two different types and there is no way
 				// to tell the backend to fetch all activites related to cards of a given board
 				activities = activities.filter((activity) => {
-					return (activity.object_type === 'deck_board' && activity.object_id === this.objectId)
-							|| (activity.object_type === 'deck_card' && activity.subject_rich[1].board.id === this.objectId.toString())
+					return (activity.object_type === 'task_deck_board' && activity.object_id === this.objectId)
+							|| (activity.object_type === 'task_deck_card' && activity.subject_rich[1].board.id === this.objectId.toString())
 				})
 			}
 			this.activities.push(...activities)

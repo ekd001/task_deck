@@ -191,7 +191,7 @@ class FileService implements IAttachmentService {
 		/** @var \OCP\Files\Folder $appDataFolder */
 		$appDataFolder = $this->rootFolder->get($name);
 		/** @var \OCP\Files\Folder $appDataFolder */
-		$appDataFolder = $appDataFolder->get('deck');
+		$appDataFolder = $appDataFolder->get('task_deck');
 		/** @var \OCP\Files\Folder $cardFolder */
 		$cardFolder = $appDataFolder->get($folderName);
 		return $cardFolder->get($attachment->getData());

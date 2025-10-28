@@ -29,7 +29,7 @@ class CalendarPlugin implements ICalendarProvider {
 	}
 
 	public function getAppId(): string {
-		return 'deck';
+		return 'task_deck';
 	}
 
 	public function fetchAllForCalendarHome(string $principalUri): array {

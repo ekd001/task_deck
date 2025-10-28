@@ -27,27 +27,27 @@ class Version10800Date20220422061816 extends SimpleMigrationStep {
 		$schema = $schemaClosure();
 
 		$indexAdded = $this->addIndex($schema,
-			'deck_boards',
-			'idx_owner_modified',
+			'task_deck_boards',
+			'idx_task_owner_modified',
 			[ 'owner', 'last_modified' ]
 		);
 
 		$indexAdded = $this->addIndex($schema,
-			'deck_board_acl',
-			'idx_participant_type',
+			'task_deck_board_acl',
+			'idx_task_participant_type',
 			[ 'participant', 'type']
 		) || $indexAdded;
 
 		$indexAdded = $this->addIndex($schema,
-			'deck_cards',
-			'idx_due_notified_archived_deleted', [
+			'task_deck_cards',
+			'idx_task_due_notified_archived_deleted', [
 				'duedate', 'notified', 'archived', 'deleted_at'
 			],
 		) || $indexAdded;
 
 		$indexAdded = $this->addIndex($schema,
-			'deck_cards',
-			'idx_last_editor', [
+			'task_deck_cards',
+			'idx_task_last_editor', [
 				'last_editor' /*, 'description_prev' */
 			], [],
 			// Adding a partial index on the description_prev as it is only used for a NULL check
@@ -55,14 +55,14 @@ class Version10800Date20220422061816 extends SimpleMigrationStep {
 		) || $indexAdded;
 
 		$indexAdded = $this->addIndex($schema,
-			'deck_attachment',
-			'idx_cardid_deletedat',
+			'task_deck_attachment',
+			'idx_task_cardid_deletedat',
 			[ 'card_id', 'deleted_at']
 		) || $indexAdded;
 
 		$indexAdded = $this->addIndex($schema,
-			'deck_assigned_users',
-			'idx_card_participant',
+			'task_deck_assigned_users',
+			'idx_task_card_participant',
 			[ 'card_id', 'participant']
 		) || $indexAdded;
 

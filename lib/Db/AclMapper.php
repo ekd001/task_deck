@@ -15,7 +15,7 @@ use OCP\IDBConnection;
 /** @template-extends DeckMapper<Acl> */
 class AclMapper extends DeckMapper implements IPermissionMapper {
 	public function __construct(IDBConnection $db) {
-		parent::__construct($db, 'deck_board_acl', Acl::class);
+		parent::__construct($db, 'task_deck_board_acl', Acl::class);
 	}
 
 	/**
@@ -28,7 +28,7 @@ class AclMapper extends DeckMapper implements IPermissionMapper {
 	public function findAll($boardId, $limit = null, $offset = null) {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('id', 'board_id', 'type', 'participant', 'permission_edit', 'permission_share', 'permission_manage')
-			->from('deck_board_acl')
+			->from('task_deck_board_acl')
 			->where($qb->expr()->eq('board_id', $qb->createNamedParameter($boardId, IQueryBuilder::PARAM_INT)))
 			->setMaxResults($limit)
 			->setFirstResult($offset);
@@ -39,7 +39,7 @@ class AclMapper extends DeckMapper implements IPermissionMapper {
 	public function findIn(array $boardIds, ?int $limit = null, ?int $offset = null): array {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('id', 'board_id', 'type', 'participant', 'permission_edit', 'permission_share', 'permission_manage')
-			->from('deck_board_acl')
+			->from('task_deck_board_acl')
 			->where($qb->expr()->in('board_id', $qb->createParameter('boardIds')))
 			->setMaxResults($limit)
 			->setFirstResult($offset);
@@ -61,7 +61,7 @@ class AclMapper extends DeckMapper implements IPermissionMapper {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('acl.id')
 			->from($this->getTableName(), 'acl')
-			->innerJoin('acl', 'deck_boards', 'b', 'acl.board_id = b.id')
+			->innerJoin('acl', 'task_deck_boards', 'b', 'acl.board_id = b.id')
 			->where($qb->expr()->eq('owner', $qb->createNamedParameter($userId, IQueryBuilder::PARAM_STR)))
 			->andWhere($qb->expr()->eq('acl.id', $qb->createNamedParameter($aclId, IQueryBuilder::PARAM_INT)));
 
@@ -103,7 +103,7 @@ class AclMapper extends DeckMapper implements IPermissionMapper {
 	 */
 	public function deleteParticipantFromBoard(int $boardId, int $type, string $participant): void {
 		$qb = $this->db->getQueryBuilder();
-		$qb->delete('deck_board_acl')
+		$qb->delete('task_deck_board_acl')
 			->where($qb->expr()->eq('type', $qb->createNamedParameter($type, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('participant', $qb->createNamedParameter($participant, IQueryBuilder::PARAM_STR)))
 			->andWhere($qb->expr()->eq('board_id', $qb->createNamedParameter($boardId, IQueryBuilder::PARAM_INT)));
@@ -113,7 +113,7 @@ class AclMapper extends DeckMapper implements IPermissionMapper {
 	public function findByType(int $type): array {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('*')
-			->from('deck_board_acl')
+			->from('task_deck_board_acl')
 			->where($qb->expr()->eq('type', $qb->createNamedParameter($type, IQueryBuilder::PARAM_INT)));
 		return $this->findEntities($qb);
 	}

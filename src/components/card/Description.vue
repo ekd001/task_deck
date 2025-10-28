@@ -6,20 +6,20 @@
 <template>
 	<div data-test="description">
 		<h5>
-			{{ t('deck', 'Description') }}
-			<span v-if="descriptionLastEdit && !descriptionSaving">{{ t('deck', '(Unsaved)') }}</span>
-			<span v-if="descriptionSaving">{{ t('deck', '(Saving…)') }}</span>
+			{{ t('task_deck', 'Description') }}
+			<span v-if="descriptionLastEdit && !descriptionSaving">{{ t('task_deck', '(Unsaved)') }}</span>
+			<span v-if="descriptionSaving">{{ t('task_deck', '(Saving…)') }}</span>
 			<a v-if="!textAppAvailable"
-				:title="t('deck', 'Formatting help')"
-				href="https://deck.readthedocs.io/en/latest/Markdown/"
+				:title="t('task_deck', 'Formatting help')"
+				href="https://task_deck.readthedocs.io/en/latest/Markdown/"
 				target="_blank"
 				class="icon icon-info" />
 			<NcActions v-if="!textAppAvailable && canEdit">
 				<NcActionButton v-if="!descriptionEditing" icon="icon-rename" @click="showEditor()">
-					{{ t('deck', 'Edit description') }}
+					{{ t('task_deck', 'Edit description') }}
 				</NcActionButton>
 				<NcActionButton v-else icon="icon-toggle" @click="hideEditor()">
-					{{ t('deck', 'View description') }}
+					{{ t('task_deck', 'View description') }}
 				</NcActionButton>
 			</NcActions>
 			<NcActions v-if="canEdit && !!card.id">
@@ -27,7 +27,7 @@
 					<template #icon>
 						<PaperclipIcon :size="24" decorative />
 					</template>
-					{{ t('deck', 'Add Attachment') }}
+					{{ t('task_deck', 'Add Attachment') }}
 				</NcActionButton>
 			</NcActions>
 		</h5>
@@ -42,7 +42,7 @@
 				@click="clickedPreview"
 				v-html="renderedDescription" />
 			<p v-else-if="!descriptionEditing" class="placeholder" @click="showEditor()">
-				{{ t('deck', 'Write a description …') }}
+				{{ t('task_deck', 'Write a description …') }}
 			</p>
 			<VueEasymde v-else
 				:key="card.id"
@@ -54,9 +54,9 @@
 				@blur="saveDescription" />
 		</template>
 
-		<NcModal v-if="modalShow && !!card.id" :title="t('deck', 'Choose attachment')" @close="modalShow=false">
+		<NcModal v-if="modalShow && !!card.id" :title="t('task_deck', 'Choose attachment')" @close="modalShow=false">
 			<div class="modal__content">
-				<h3>{{ t('deck', 'Choose attachment') }}</h3>
+				<h3>{{ t('task_deck', 'Choose attachment') }}</h3>
 				<AttachmentList :card-id="card.id"
 					:selectable="true"
 					@select-attachment="addAttachment" />
@@ -127,7 +127,7 @@ export default {
 				autofocus: true,
 				autosave: { enabled: false, uniqueId: 'unique' },
 				toolbar: false,
-				placeholder: t('deck', 'Write a description …'),
+				placeholder: t('task_deck', 'Write a description …'),
 				previewImagesInEditor: false,
 			},
 			descriptionSaveTimeout: null,
@@ -154,13 +154,13 @@ export default {
 				if (attachment.extendedData.fileid) {
 					return generateUrl('/f/' + attachment.extendedData.fileid)
 				}
-				return generateUrl(`/apps/deck/cards/${attachment.cardId}/attachment/${attachment.id}`)
+				return generateUrl(`/apps/task_deck/cards/${attachment.cardId}/attachment/${attachment.id}`)
 			}
 		},
 		attachmentPreview() {
 			return (attachment) => (attachment.extendedData.fileid
 				? generateUrl(`/core/preview?fileId=${attachment.extendedData.fileid}&x=600&y=600&a=true`)
-				: generateUrl(`/apps/deck/cards/${attachment.cardId}/attachment/${attachment.id}`))
+				: generateUrl(`/apps/task_deck/cards/${attachment.cardId}/attachment/${attachment.id}`))
 		},
 		formattedFileSize() {
 			return (filesize) => formatFileSize(filesize)
@@ -299,7 +299,7 @@ export default {
 				this.$store.commit('setHasCardSaveError', false)
 			} catch (e) {
 				this.$store.commit('setHasCardSaveError', true)
-				showWarning(t('deck', 'Could not save description'), { timeout: 2500 })
+				showWarning(t('task_deck', 'Could not save description'), { timeout: 2500 })
 				console.error(e)
 
 				// Retry of network error

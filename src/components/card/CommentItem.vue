@@ -7,12 +7,12 @@
 		<div class="reply--wrapper">
 			<div class="reply--header">
 				<div class="reply--hint">
-					{{ t('deck', 'In reply to') }}
+					{{ t('task_deck', 'In reply to') }}
 					<NcUserBubble :user="comment.actorId" :display-name="comment.actorDisplayName" />
 				</div>
 				<NcActions v-if="preview" class="reply--cancel">
 					<NcActionButton icon="icon-close" @click="$emit('cancel')">
-						{{ t('deck', 'Cancel reply') }}
+						{{ t('task_deck', 'Cancel reply') }}
 					</NcActionButton>
 				</NcActions>
 			</div>
@@ -35,19 +35,19 @@
 					<template #icon>
 						<ReplyIcon decorative />
 					</template>
-					{{ t('deck', 'Reply') }}
+					{{ t('task_deck', 'Reply') }}
 				</NcActionButton>
 				<NcActionButton v-if="canEdit"
 					icon="icon-rename"
 					:close-after-click="true"
 					@click="showUpdateForm()">
-					{{ t('deck', 'Update') }}
+					{{ t('task_deck', 'Update') }}
 				</NcActionButton>
 				<NcActionButton v-if="canEdit"
 					icon="icon-delete"
 					:close-after-click="true"
 					@click="deleteComment()">
-					{{ t('deck', 'Delete') }}
+					{{ t('task_deck', 'Delete') }}
 				</NcActionButton>
 			</NcActions>
 			<NcActions v-if="edit">
@@ -173,7 +173,7 @@ export default {
 			}
 		},
 		formattedTimestamp() {
-			return t('deck', 'Created:') + ' ' + moment(this.comment.creationDateTime).format('LLLL')
+			return t('task_deck', 'Created:') + ' ' + moment(this.comment.creationDateTime).format('LLLL')
 		},
 	},
 

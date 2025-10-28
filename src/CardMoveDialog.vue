@@ -3,19 +3,19 @@
   - SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <template>
-	<NcDialog :open.sync="modalShow" :name="t('deck', 'Move/copy card')">
+	<NcDialog :open.sync="modalShow" :name="t('task_deck', 'Move/copy card')">
 		<div class="modal__content">
 			<NcSelect v-model="selectedBoard"
-				:input-label="t('deck', 'Select a board')"
-				:placeholder="t('deck', 'Select a board')"
+				:input-label="t('task_deck', 'Select a board')"
+				:placeholder="t('task_deck', 'Select a board')"
 				:options="activeBoards"
 				:max-height="100"
 				label="title"
 				@option:selected="loadStacksFromBoard" />
 			<NcSelect v-model="selectedStack"
 				:disabled="stacksFromBoard.length === 0"
-				:placeholder="stacksFromBoard.length === 0 ? t('deck', 'No lists available') : t('deck', 'Select a list')"
-				:input-label="t('deck', 'Select a list')"
+				:placeholder="stacksFromBoard.length === 0 ? t('task_deck', 'No lists available') : t('task_deck', 'Select a list')"
+				:input-label="t('task_deck', 'Select a list')"
 				:options="stacksFromBoard"
 				:max-height="100"
 				data-cy="select-stack"
@@ -23,10 +23,10 @@
 		</div>
 		<template #actions>
 			<NcButton :disabled="!isBoardAndStackChoosen" type="secondary" @click="moveCard">
-				{{ t('deck', 'Move card') }}
+				{{ t('task_deck', 'Move card') }}
 			</NcButton>
 			<NcButton :disabled="!isBoardAndStackChoosen" type="primary" @click="cloneCard">
-				{{ t('deck', 'Copy card') }}
+				{{ t('task_deck', 'Copy card') }}
 			</NcButton>
 		</template>
 	</NcDialog>
@@ -70,10 +70,10 @@ export default {
 		},
 	},
 	mounted() {
-		subscribe('deck:card:show-move-dialog', this.openModal)
+		subscribe('task_deck:card:show-move-dialog', this.openModal)
 	},
 	destroyed() {
-		unsubscribe('deck:card:show-move-dialog', this.openModal)
+		unsubscribe('task_deck:card:show-move-dialog', this.openModal)
 	},
 	methods: {
 		openModal(card) {
@@ -85,7 +85,7 @@ export default {
 		},
 		async loadStacksFromBoard(board) {
 			try {
-				const url = generateUrl('/apps/deck/stacks/' + board.id)
+				const url = generateUrl('/apps/task_deck/stacks/' + board.id)
 				const response = await axios.get(url)
 				this.stacksFromBoard = response.data
 			} catch (err) {

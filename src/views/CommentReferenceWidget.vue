@@ -4,7 +4,7 @@
 -->
 
 <template>
-	<div class="deck-comment-reference">
+	<div class="task_deck-comment-reference">
 		<div class="line">
 			<CardBulletedOutlineIcon :size="20" class="title-icon" />
 			<strong>
@@ -30,7 +30,7 @@
 				:href="boardLink"
 				target="_blank"
 				class="link">
-				{{ t('deck', '{stack} in {board}', { stack: stack.title, board: board.title }) }}
+				{{ t('task_deck', '{stack} in {board}', { stack: stack.title, board: board.title }) }}
 			</a>
 		</div>
 		<div>
@@ -51,7 +51,7 @@
 					'description': true,
 					'short-description': shortDescription,
 				}">
-				<NcRichText :title="shortDescription ? t('deck', 'Click to expand description') : undefined"
+				<NcRichText :title="shortDescription ? t('task_deck', 'Click to expand description') : undefined"
 					:text="card.description"
 					:use-markdown="true"
 					@click.native="shortDescription = !shortDescription" />
@@ -68,7 +68,7 @@
 				'comment': true,
 				'short-comment': shortComment,
 			}">
-				<NcRichText :title="shortComment ? t('deck', 'Click to expand comment') : undefined"
+				<NcRichText :title="shortComment ? t('task_deck', 'Click to expand comment') : undefined"
 					:text="commentMessageText"
 					:use-markdown="false"
 					@click.native="shortComment = !shortComment" />
@@ -147,13 +147,13 @@ export default {
 			return e.textContent
 		},
 		cardLink() {
-			return generateUrl('/apps/deck/#/board/{boardId}/card/{cardId}', { boardId: this.board.id, cardId: this.card.id })
+			return generateUrl('/apps/task_deck/#/board/{boardId}/card/{cardId}', { boardId: this.board.id, cardId: this.card.id })
 		},
 		boardLink() {
-			return generateUrl('/apps/deck/#/board/{boardId}', { boardId: this.board.id })
+			return generateUrl('/apps/task_deck/#/board/{boardId}', { boardId: this.board.id })
 		},
 		cardTooltip() {
-			return t('deck', '* Created on {created}\n* Last modified on {lastMod}\n* {nbAttachments} attachments\n* {nbComments} comments', {
+			return t('task_deck', '* Created on {created}\n* Last modified on {lastMod}\n* {nbAttachments} attachments\n* {nbComments} comments', {
 			  created: moment.unix(this.card.createdAt).format('LLL'),
 				lastMod: moment.unix(this.card.lastModified).format('LLL'),
 				nbAttachments: this.card.attachments.length,
@@ -161,7 +161,7 @@ export default {
 			})
 		},
 		stackTooltip() {
-			return t('deck', '{nbCards} cards', { nbCards: this.stack.cards.length })
+			return t('task_deck', '{nbCards} cards', { nbCards: this.stack.cards.length })
 		},
 		dueDate() {
 			return this.card.duedate
@@ -170,7 +170,7 @@ export default {
 		},
 		formattedDueDate() {
 			return this.card.duedate
-				? t('deck', 'Due on {date}', { date: moment(this.card.duedate).format('LLL') })
+				? t('task_deck', 'Due on {date}', { date: moment(this.card.duedate).format('LLL') })
 				: null
 		},
 		labelsSorted() {
@@ -187,7 +187,7 @@ export default {
 /* stylelint-disable-next-line no-invalid-position-at-import-rule */
 @import '../css/labels';
 
-.deck-comment-reference {
+.task_deck-comment-reference {
 	width: 100%;
 	// needed for the specific case of Text
 	.editor__content & {

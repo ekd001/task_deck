@@ -10,12 +10,12 @@
 		<transition name="fade" mode="out-in">
 			<div v-if="loading" key="loading" class="emptycontent">
 				<div class="icon icon-loading" />
-				<h2>{{ t('deck', 'Loading board') }}</h2>
+				<h2>{{ t('task_deck', 'Loading board') }}</h2>
 				<p />
 			</div>
 			<div v-else-if="!board" key="notfound" class="emptycontent">
-				<div class="icon icon-deck" />
-				<h2>{{ t('deck', 'Board not found') }}</h2>
+				<div class="icon icon-task_deck" />
+				<h2>{{ t('task_deck', 'Board not found') }}</h2>
 				<p />
 			</div>
 			<NcEmptyContent v-else-if="isEmpty" key="empty">
@@ -23,25 +23,25 @@
 					<DeckIcon />
 				</template>
 				<template #name>
-					{{ t('deck', 'No lists available') }}
+					{{ t('task_deck', 'No lists available') }}
 				</template>
 				<template v-if="canManage" #action>
-					{{ t('deck', 'Create a new list to add cards to this board') }}
+					{{ t('task_deck', 'Create a new list to add cards to this board') }}
 					<form @submit.prevent="addNewStack()">
 						<NcTextField ref="newStackInput"
 							:disable="loading"
 							:value.sync="newStackTitle"
-							:placeholder="t('deck', 'List name')"
+							:placeholder="t('task_deck', 'List name')"
 							type="text" />
 						<NcButton type="secondary"
 							native-type="submit"
 							:disabled="loading"
-							:title="t('deck', 'Add list')">
+							:title="t('task_deck', 'Add list')">
 							<template #icon>
 								<CheckIcon v-if="!loading" :size="20" />
 								<NcLoadingIcon v-else :size="20" />
 							</template>
-							{{ t('deck', 'Add list') }}
+							{{ t('task_deck', 'Add list') }}
 						</NcButton>
 					</form>
 				</template>

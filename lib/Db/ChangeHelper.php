@@ -28,7 +28,7 @@ class ChangeHelper {
 		?string $userId,
 	) {
 		$this->db = $db;
-		$this->cache = $cacheFactory->createDistributed('deck_changes');
+		$this->cache = $cacheFactory->createDistributed('task_deck_changes');
 		$this->request = $request;
 		$this->userId = $userId;
 	}
@@ -37,7 +37,7 @@ class ChangeHelper {
 		$time = time();
 		$etag = md5($time . microtime());
 		$this->cache->set(self::TYPE_BOARD . '-' . $boardId, $etag);
-		$sql = 'UPDATE `*PREFIX*deck_boards` SET `last_modified` = ? WHERE `id` = ?';
+		$sql = 'UPDATE `*PREFIX*task_deck_boards` SET `last_modified` = ? WHERE `id` = ?';
 		$this->db->executeUpdate($sql, [$time, $boardId]);
 	}
 
@@ -46,11 +46,11 @@ class ChangeHelper {
 		$etag = md5($time . microtime());
 		$this->cache->set(self::TYPE_CARD . '-' . $cardId, $etag);
 		if ($updateCard) {
-			$sql = 'UPDATE `*PREFIX*deck_cards` SET `last_modified` = ?, `last_editor` = ? WHERE `id` = ?';
+			$sql = 'UPDATE `*PREFIX*task_deck_cards` SET `last_modified` = ?, `last_editor` = ? WHERE `id` = ?';
 			$this->db->executeUpdate($sql, [time(), $this->userId, $cardId]);
 		}
 
-		$sql = 'SELECT s.board_id as id, c.stack_id as stack_id FROM `*PREFIX*deck_stacks` as s inner join `*PREFIX*deck_cards` as c ON c.stack_id = s.id WHERE c.id = ?';
+		$sql = 'SELECT s.board_id as id, c.stack_id as stack_id FROM `*PREFIX*task_deck_stacks` as s inner join `*PREFIX*task_deck_cards` as c ON c.stack_id = s.id WHERE c.id = ?';
 		$result = $this->db->executeQuery($sql, [$cardId]);
 		if ($row = $result->fetch()) {
 			$this->boardChanged($row['id']);
@@ -63,7 +63,7 @@ class ChangeHelper {
 		$etag = md5($time . microtime());
 		$this->cache->set(self::TYPE_CARD . '-' . $stackId, $etag);
 		if ($updateBoard) {
-			$sql = 'UPDATE `*PREFIX*deck_stacks` SET `last_modified` = ? WHERE `id` = ?';
+			$sql = 'UPDATE `*PREFIX*task_deck_stacks` SET `last_modified` = ? WHERE `id` = ?';
 			$this->db->executeUpdate($sql, [time(), $stackId]);
 		}
 	}

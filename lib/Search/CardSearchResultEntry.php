@@ -24,8 +24,8 @@ class CardSearchResultEntry extends SearchResultEntry {
 			),
 			$card->getTitle(),
 			$board->getTitle() . ' » ' . $stack->getTitle(),
-			$urlGenerator->linkToRouteAbsolute('deck.page.redirectToCard', ['cardId' => $card->getId()]),
-			'icon-deck'
+			$urlGenerator->linkToRouteAbsolute('task_deck.page.redirectToCard', ['cardId' => $card->getId()]),
+			'icon-task_deck'
 		);
 	}
 }

@@ -27,13 +27,13 @@ class Capabilities implements ICapability {
 	/**
 	 * Function an app uses to return the capabilities
 	 *
-	 * @return array{deck: array{version: string, canCreateBoards: bool, apiVersions: array<string>}}
+	 * @return array{task_deck: array{version: string, canCreateBoards: bool, apiVersions: array<string>}}
 	 * @since 8.2.0
 	 */
 	public function getCapabilities() {
 		return [
-			'deck' => [
-				'version' => $this->appManager->getAppVersion('deck'),
+			'task_deck' => [
+				'version' => $this->appManager->getAppVersion('task_deck'),
 				'canCreateBoards' => $this->permissionService->canCreate(),
 				'apiVersions' => [
 					'1.0',

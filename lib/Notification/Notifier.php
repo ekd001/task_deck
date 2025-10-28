@@ -55,7 +55,7 @@ class Notifier implements INotifier {
 	 * @since 17.0.0
 	 */
 	public function getID(): string {
-		return 'deck';
+		return 'task_deck';
 	}
 
 	/**
@@ -65,7 +65,7 @@ class Notifier implements INotifier {
 	 * @since 17.0.0
 	 */
 	public function getName(): string {
-		return $this->l10nFactory->get('deck')->t('Deck');
+		return $this->l10nFactory->get('task_deck')->t('Deck');
 	}
 
 	/**
@@ -76,11 +76,11 @@ class Notifier implements INotifier {
 	 * @since 9.0.0
 	 */
 	public function prepare(INotification $notification, string $languageCode): INotification {
-		$l = $this->l10nFactory->get('deck', $languageCode);
-		if ($notification->getApp() !== 'deck' || $notification->getObjectType() === 'activity_notification') {
+		$l = $this->l10nFactory->get('task_deck', $languageCode);
+		if ($notification->getApp() !== 'task_deck' || $notification->getObjectType() === 'activity_notification') {
 			throw new UnknownNotificationException();
 		}
-		$notification->setIcon($this->url->getAbsoluteURL($this->url->imagePath('deck', 'deck-dark.svg')));
+		$notification->setIcon($this->url->getAbsoluteURL($this->url->imagePath('task_deck', 'task_deck-dark.svg')));
 		$params = $notification->getSubjectParameters();
 
 		switch ($notification->getSubject()) {
@@ -102,18 +102,18 @@ class Notifier implements INotifier {
 					$l->t('The card "%s" on "%s" has been assigned to you by %s.', [$params[0], $params[1], $dn])
 				);
 				$notification->setRichSubject(
-					$l->t('{user} has assigned the card {deck-card} on {deck-board} to you.'),
+					$l->t('{user} has assigned the card {task_deck-card} on {task_deck-board} to you.'),
 					[
-						'deck-card' => [
-							'type' => 'deck-card',
+						'task_deck-card' => [
+							'type' => 'task_deck-card',
 							'id' => (string)$cardId,
 							'name' => $params[0],
 							'boardname' => (string)$params[1],
 							'stackname' => $stack->getTitle(),
 							'link' => $this->getCardUrl($boardId, $cardId),
 						],
-						'deck-board' => [
-							'type' => 'deck-board',
+						'task_deck-board' => [
+							'type' => 'task_deck-board',
 							'id' => (string)$boardId,
 							'name' => (string)$params[1],
 							'link' => $this->getBoardUrl($boardId),
@@ -139,18 +139,18 @@ class Notifier implements INotifier {
 					$l->t('The card "%s" on "%s" has reached its due date.', $params)
 				);
 				$notification->setRichSubject(
-					$l->t('The card {deck-card} on {deck-board} has reached its due date.'),
+					$l->t('The card {task_deck-card} on {task_deck-board} has reached its due date.'),
 					[
-						'deck-card' => [
-							'type' => 'deck-card',
+						'task_deck-card' => [
+							'type' => 'task_deck-card',
 							'id' => (string)$cardId,
 							'name' => (string)$params[0],
 							'boardname' => (string)$params[1],
 							'stackname' => $stack->getTitle(),
 							'link' => $this->getCardUrl($boardId, $cardId),
 						],
-						'deck-board' => [
-							'type' => 'deck-board',
+						'task_deck-board' => [
+							'type' => 'task_deck-board',
 							'id' => (string)$boardId,
 							'name' => (string)$params[1],
 							'link' => $this->getBoardUrl($boardId),
@@ -177,10 +177,10 @@ class Notifier implements INotifier {
 					$l->t('%s has mentioned you in a comment on "%s".', [$dn, $params[0]])
 				);
 				$notification->setRichSubject(
-					$l->t('{user} has mentioned you in a comment on {deck-card}.'),
+					$l->t('{user} has mentioned you in a comment on {task_deck-card}.'),
 					[
-						'deck-card' => [
-							'type' => 'deck-card',
+						'task_deck-card' => [
+							'type' => 'task_deck-card',
 							'id' => (string)$cardId,
 							'name' => (string)$params[0],
 							'boardname' => (string)$params[1],
@@ -214,10 +214,10 @@ class Notifier implements INotifier {
 					$l->t('The board "%s" has been shared with you by %s.', [$params[0], $dn])
 				);
 				$notification->setRichSubject(
-					$l->t('{user} has shared {deck-board} with you.'),
+					$l->t('{user} has shared {task_deck-board} with you.'),
 					[
-						'deck-board' => [
-							'type' => 'deck-board',
+						'task_deck-board' => [
+							'type' => 'task_deck-board',
 							'id' => (string)$boardId,
 							'name' => (string)$params[0],
 							'link' => $this->getBoardUrl($boardId),
@@ -236,10 +236,10 @@ class Notifier implements INotifier {
 	}
 
 	private function getBoardUrl(int $boardId): string {
-		return $this->url->linkToRouteAbsolute('deck.page.indexBoard', ['boardId' => $boardId]);
+		return $this->url->linkToRouteAbsolute('task_deck.page.indexBoard', ['boardId' => $boardId]);
 	}
 
 	private function getCardUrl(int $boardId, int $cardId): string {
-		return $this->url->linkToRouteAbsolute('deck.page.indexCard', ['boardId' => $boardId, 'cardId' => $cardId]);
+		return $this->url->linkToRouteAbsolute('task_deck.page.indexCard', ['boardId' => $boardId, 'cardId' => $cardId]);
 	}
 }

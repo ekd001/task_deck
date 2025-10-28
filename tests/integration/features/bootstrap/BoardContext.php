@@ -49,7 +49,7 @@ class BoardContext implements Context {
 	 * @Given /^creates a board named "([^"]*)" with color "([^"]*)"$/
 	 */
 	public function createsABoardNamedWithColor($title, $color) {
-		$this->requestContext->sendJSONrequest('POST', '/index.php/apps/deck/boards', [
+		$this->requestContext->sendJSONrequest('POST', '/index.php/apps/task_deck/boards', [
 			'title' => $title,
 			'color' => $color
 		]);
@@ -63,7 +63,7 @@ class BoardContext implements Context {
 	public function fetchesTheBoardNamed($boardName) {
 		$id = null;
 		if (!$this->board || $boardName != $this->board['title']) {
-			$this->requestContext->sendJSONrequest('GET', '/index.php/apps/deck/boards', []);
+			$this->requestContext->sendJSONrequest('GET', '/index.php/apps/task_deck/boards', []);
 			$boards = json_decode((string)$this->getResponse()->getBody(), true);
 			foreach (array_reverse($boards) as $board) {
 				if ($board['title'] == $boardName) {
@@ -75,7 +75,7 @@ class BoardContext implements Context {
 		} else {
 			$id = $this->board['id'];
 		}
-		$this->requestContext->sendJSONrequest('GET', '/index.php/apps/deck/boards/' . $id, []);
+		$this->requestContext->sendJSONrequest('GET', '/index.php/apps/task_deck/boards/' . $id, []);
 		$this->getResponse()->getBody()->seek(0);
 		$this->board = json_decode((string)$this->getResponse()->getBody(), true);
 	}
@@ -91,7 +91,7 @@ class BoardContext implements Context {
 		];
 		$tableRows = isset($permissions) ? $permissions->getRowsHash() : [];
 		$result = array_merge($defaults, $tableRows);
-		$this->requestContext->sendJSONrequest('POST', '/index.php/apps/deck/boards/' . $this->board['id'] . '/acl', [
+		$this->requestContext->sendJSONrequest('POST', '/index.php/apps/task_deck/boards/' . $this->board['id'] . '/acl', [
 			'type' => 0,
 			'participant' => $user,
 			'permissionEdit' => $result['permissionEdit'] === '1',
@@ -111,7 +111,7 @@ class BoardContext implements Context {
 		];
 		$tableRows = isset($permissions) ? $permissions->getRowsHash() : [];
 		$result = array_merge($defaults, $tableRows);
-		$this->requestContext->sendJSONrequest('POST', '/index.php/apps/deck/boards/' . $this->board['id'] . '/acl', [
+		$this->requestContext->sendJSONrequest('POST', '/index.php/apps/task_deck/boards/' . $this->board['id'] . '/acl', [
 			'type' => 1,
 			'participant' => $group,
 			'permissionEdit' => $result['permissionEdit'] === '1',
@@ -125,21 +125,21 @@ class BoardContext implements Context {
 	 * @When /^fetching the board list$/
 	 */
 	public function fetchingTheBoardList() {
-		$this->requestContext->sendJSONrequest('GET', '/index.php/apps/deck/boards');
+		$this->requestContext->sendJSONrequest('GET', '/index.php/apps/task_deck/boards');
 	}
 
 	/**
 	 * @When /^fetching the board with id "([^"]*)"$/
 	 */
 	public function fetchingTheBoardWithId($id) {
-		$this->requestContext->sendJSONrequest('GET', '/index.php/apps/deck/boards/' . $id);
+		$this->requestContext->sendJSONrequest('GET', '/index.php/apps/task_deck/boards/' . $id);
 	}
 
 	/**
 	 * @Given /^create a stack named "([^"]*)"$/
 	 */
 	public function createAStackNamed($name) {
-		$this->requestContext->sendJSONrequest('POST', '/index.php/apps/deck/stacks', [
+		$this->requestContext->sendJSONrequest('POST', '/index.php/apps/task_deck/stacks', [
 			'title' => $name,
 			'boardId' => $this->board['id']
 		]);
@@ -151,7 +151,7 @@ class BoardContext implements Context {
 	 * @Given /^create a card named "([^"]*)"$/
 	 */
 	public function createACardNamed($name) {
-		$this->requestContext->sendJSONrequest('POST', '/index.php/apps/deck/cards', [
+		$this->requestContext->sendJSONrequest('POST', '/index.php/apps/task_deck/cards', [
 			'title' => $name,
 			'stackId' => $this->stack['id']
 		]);
@@ -199,7 +199,7 @@ class BoardContext implements Context {
 	 * @Given /^set the description to "([^"]*)"$/
 	 */
 	public function setTheDescriptionTo($description) {
-		$this->requestContext->sendJSONrequest('PUT', '/index.php/apps/deck/cards/' . $this->card['id'], array_merge(
+		$this->requestContext->sendJSONrequest('PUT', '/index.php/apps/task_deck/cards/' . $this->card['id'], array_merge(
 			$this->card,
 			['description' => $description]
 		));
@@ -213,7 +213,7 @@ class BoardContext implements Context {
 	 * @Given /^set the card attribute "([^"]*)" to "([^"]*)"$/
 	 */
 	public function setCardAttribute($attribute, $value) {
-		$this->requestContext->sendJSONrequest('PUT', '/index.php/apps/deck/cards/' . $this->card['id'], array_merge(
+		$this->requestContext->sendJSONrequest('PUT', '/index.php/apps/task_deck/cards/' . $this->card['id'], array_merge(
 			$this->card,
 			[$attribute => $value]
 		));
@@ -227,7 +227,7 @@ class BoardContext implements Context {
 	 * @Given /^get the card details$/
 	 */
 	public function getCard() {
-		$this->requestContext->sendJSONrequest('GET', '/index.php/apps/deck/cards/' . $this->card['id'], array_merge(
+		$this->requestContext->sendJSONrequest('GET', '/index.php/apps/task_deck/cards/' . $this->card['id'], array_merge(
 			$this->card
 		));
 		$this->requestContext->getResponse()->getBody()->seek(0);
@@ -259,7 +259,7 @@ class BoardContext implements Context {
 	}
 
 	private function assignToCard($participant, $type) {
-		$this->requestContext->sendJSONrequest('POST', '/index.php/apps/deck/cards/' . $this->card['id'] . '/assign', [
+		$this->requestContext->sendJSONrequest('POST', '/index.php/apps/task_deck/cards/' . $this->card['id'] . '/assign', [
 			'userId' => $participant,
 			'type' => $type
 		]);
@@ -274,7 +274,7 @@ class BoardContext implements Context {
 			return $label['title'] === $tag;
 		});
 		$label = array_shift($filteredLabels);
-		$this->requestContext->sendJSONrequest('POST', '/index.php/apps/deck/cards/' . $this->card['id'] . '/label/' . $label['id']);
+		$this->requestContext->sendJSONrequest('POST', '/index.php/apps/task_deck/cards/' . $this->card['id'] . '/label/' . $label['id']);
 		$this->requestContext->getResponse()->getBody()->seek(0);
 	}
 
@@ -293,7 +293,7 @@ class BoardContext implements Context {
 	 * @Given /^delete the card$/
 	 */
 	public function deleteTheCard() {
-		$this->requestContext->sendJSONrequest('DELETE', '/index.php/apps/deck/cards/' . $this->card['id']);
+		$this->requestContext->sendJSONrequest('DELETE', '/index.php/apps/task_deck/cards/' . $this->card['id']);
 		$this->card['deletedAt'] = time();
 	}
 
@@ -301,7 +301,7 @@ class BoardContext implements Context {
 	 * @Given /^delete the board/
 	 */
 	public function deleteTheBoard() {
-		$this->requestContext->sendJSONrequest('DELETE', '/index.php/apps/deck/boards/' . $this->board['id']);
+		$this->requestContext->sendJSONrequest('DELETE', '/index.php/apps/task_deck/boards/' . $this->board['id']);
 	}
 
 
@@ -310,7 +310,7 @@ class BoardContext implements Context {
 	 */
 	public function getActivitiesForTheLastCard() {
 		$card = $this->getLastUsedCard();
-		$this->requestContext->sendOCSRequest('GET', '/apps/activity/api/v2/activity/filter?format=json&type=deck&since=0&object_type=deck_card&object_id=' . $card['id'] . '&limit=50');
+		$this->requestContext->sendOCSRequest('GET', '/apps/activity/api/v2/activity/filter?format=json&type=task_deck&since=0&object_type=task_deck_card&object_id=' . $card['id'] . '&limit=50');
 		$this->activities = json_decode((string)$this->getResponse()->getBody(), true)['ocs']['data'] ?? null;
 	}
 

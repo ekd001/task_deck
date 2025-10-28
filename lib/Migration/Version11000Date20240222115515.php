@@ -20,15 +20,15 @@ class Version11000Date20240222115515 extends SimpleMigrationStep {
 		$schema = $schemaClosure();
 		$returnValue = null;
 
-		$assignedUsersTable = $schema->getTable('deck_assigned_users');
-		if ($assignedUsersTable->hasIndex('deck_assigned_users_idx_c')) {
-			$assignedUsersTable->dropIndex('deck_assigned_users_idx_c');
+		$assignedUsersTable = $schema->getTable('task_deck_assigned_users');
+		if ($assignedUsersTable->hasIndex('task_deck_assigned_users_idx_c')) {
+			$assignedUsersTable->dropIndex('task_deck_assigned_users_idx_c');
 			$returnValue = $schema;
 		}
 
-		$boardAclTable = $schema->getTable('deck_board_acl');
-		if ($boardAclTable->hasIndex('deck_board_acl_idx_i')) {
-			$boardAclTable->dropIndex('deck_board_acl_idx_i');
+		$boardAclTable = $schema->getTable('task_deck_board_acl');
+		if ($boardAclTable->hasIndex('task_deck_board_acl_idx_i')) {
+			$boardAclTable->dropIndex('task_deck_board_acl_idx_i');
 			$returnValue = $schema;
 		}
 		return $returnValue;

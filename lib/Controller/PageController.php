@@ -64,7 +64,7 @@ class PageController extends Controller {
 			$this->eventDispatcher->dispatchTyped(new LoadViewer());
 		}
 
-		$response = new TemplateResponse('deck', 'main', [
+		$response = new TemplateResponse('task_deck', 'main', [
 			'id-app-content' => '#app-content-vue',
 			'id-app-navigation' => '#app-navigation-vue',
 		]);
@@ -110,7 +110,7 @@ class PageController extends Controller {
 			$this->permissionService->checkPermission($this->cardMapper, $cardId, Acl::PERMISSION_READ);
 			return new RedirectResponse($this->cardService->getCardUrl($cardId));
 		} catch (\Exception $e) {
-			return new RedirectResponse($this->urlGenerator->linkToRouteAbsolute('deck.page.index'));
+			return new RedirectResponse($this->urlGenerator->linkToRouteAbsolute('task_deck.page.index'));
 		}
 	}
 }

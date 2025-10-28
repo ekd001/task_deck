@@ -72,7 +72,7 @@ class NotifierTest extends \Test\TestCase {
 			$this->stackMapper,
 			$this->boardMapper
 		);
-		$this->l10n = Server::get(IFactory::class)->get('deck');
+		$this->l10n = Server::get(IFactory::class)->get('task_deck');
 		$this->l10nFactory->expects($this->once())
 			->method('get')
 			->willReturn($this->l10n);
@@ -81,8 +81,8 @@ class NotifierTest extends \Test\TestCase {
 			->method('linkToRouteAbsolute')
 			->willReturnCallback(function ($route) {
 				return match ($route) {
-					'deck.page.indexBoard' => '/board/123',
-					'deck.page.indexCard' => '/board/123/card/234',
+					'task_deck.page.indexBoard' => '/board/123',
+					'task_deck.page.indexCard' => '/board/123/card/234',
 				};
 			});
 	}
@@ -103,7 +103,7 @@ class NotifierTest extends \Test\TestCase {
 		$notification = $this->createMock(INotification::class);
 		$notification->expects($this->once())
 			->method('getApp')
-			->willReturn('deck');
+			->willReturn('task_deck');
 
 		$notification->expects($this->once())
 			->method('getSubjectParameters')
@@ -126,15 +126,15 @@ class NotifierTest extends \Test\TestCase {
 
 		$this->url->expects($this->once())
 			->method('imagePath')
-			->with('deck', 'deck-dark.svg')
-			->willReturn('deck-dark.svg');
+			->with('task_deck', 'task_deck-dark.svg')
+			->willReturn('task_deck-dark.svg');
 		$this->url->expects($this->once())
 			->method('getAbsoluteURL')
-			->with('deck-dark.svg')
-			->willReturn('/absolute/deck-dark.svg');
+			->with('task_deck-dark.svg')
+			->willReturn('/absolute/task_deck-dark.svg');
 		$notification->expects($this->once())
 			->method('setIcon')
-			->with('/absolute/deck-dark.svg');
+			->with('/absolute/task_deck-dark.svg');
 
 		$actualNotification = $this->notifier->prepare($notification, 'en_US');
 
@@ -146,7 +146,7 @@ class NotifierTest extends \Test\TestCase {
 		$notification = $this->createMock(INotification::class);
 		$notification->expects($this->once())
 			->method('getApp')
-			->willReturn('deck');
+			->willReturn('task_deck');
 
 		$notification->expects($this->once())
 			->method('getSubjectParameters')
@@ -167,20 +167,20 @@ class NotifierTest extends \Test\TestCase {
 			->with($expectedMessage);
 		$notification->expects($this->once())
 			->method('setRichSubject')
-			->with('{user} has mentioned you in a comment on {deck-card}.');
+			->with('{user} has mentioned you in a comment on {task_deck-card}.');
 
 
 		$this->url->expects($this->once())
 			->method('imagePath')
-			->with('deck', 'deck-dark.svg')
-			->willReturn('deck-dark.svg');
+			->with('task_deck', 'task_deck-dark.svg')
+			->willReturn('task_deck-dark.svg');
 		$this->url->expects($this->once())
 			->method('getAbsoluteURL')
-			->with('deck-dark.svg')
-			->willReturn('/absolute/deck-dark.svg');
+			->with('task_deck-dark.svg')
+			->willReturn('/absolute/task_deck-dark.svg');
 		$notification->expects($this->once())
 			->method('setIcon')
-			->with('/absolute/deck-dark.svg');
+			->with('/absolute/task_deck-dark.svg');
 
 		$actualNotification = $this->notifier->prepare($notification, 'en_US');
 
@@ -203,7 +203,7 @@ class NotifierTest extends \Test\TestCase {
 		$notification = $this->createMock(INotification::class);
 		$notification->expects($this->once())
 			->method('getApp')
-			->willReturn('deck');
+			->willReturn('task_deck');
 
 		$notification->expects($this->once())
 			->method('getSubjectParameters')
@@ -236,22 +236,22 @@ class NotifierTest extends \Test\TestCase {
 			->with($expectedMessage);
 		$notification->expects($this->once())
 			->method('setRichSubject')
-			->with('{user} has assigned the card {deck-card} on {deck-board} to you.', [
+			->with('{user} has assigned the card {task_deck-card} on {task_deck-board} to you.', [
 				'user' => [
 					'type' => 'user',
 					'id' => 'otheruser',
 					'name' => $dn,
 				],
-				'deck-card' => [
-					'type' => 'deck-card',
+				'task_deck-card' => [
+					'type' => 'task_deck-card',
 					'id' => '123',
 					'name' => 'Card title',
 					'boardname' => 'Board title',
 					'stackname' => null,
 					'link' => '/board/123/card/234',
 				],
-				'deck-board' => [
-					'type' => 'deck-board',
+				'task_deck-board' => [
+					'type' => 'task_deck-board',
 					'id' => 123,
 					'name' => 'Board title',
 					'link' => '/board/123',
@@ -260,15 +260,15 @@ class NotifierTest extends \Test\TestCase {
 
 		$this->url->expects($this->once())
 			->method('imagePath')
-			->with('deck', 'deck-dark.svg')
-			->willReturn('deck-dark.svg');
+			->with('task_deck', 'task_deck-dark.svg')
+			->willReturn('task_deck-dark.svg');
 		$this->url->expects($this->once())
 			->method('getAbsoluteURL')
-			->with('deck-dark.svg')
-			->willReturn('/absolute/deck-dark.svg');
+			->with('task_deck-dark.svg')
+			->willReturn('/absolute/task_deck-dark.svg');
 		$notification->expects($this->once())
 			->method('setIcon')
-			->with('/absolute/deck-dark.svg');
+			->with('/absolute/task_deck-dark.svg');
 
 		$actualNotification = $this->notifier->prepare($notification, 'en_US');
 
@@ -287,7 +287,7 @@ class NotifierTest extends \Test\TestCase {
 		$notification = $this->createMock(INotification::class);
 		$notification->expects($this->once())
 			->method('getApp')
-			->willReturn('deck');
+			->willReturn('task_deck');
 
 		$notification->expects($this->once())
 			->method('getSubjectParameters')
@@ -320,14 +320,14 @@ class NotifierTest extends \Test\TestCase {
 			->with($expectedMessage);
 		$notification->expects($this->once())
 			->method('setRichSubject')
-			->with('{user} has shared {deck-board} with you.', [
+			->with('{user} has shared {task_deck-board} with you.', [
 				'user' => [
 					'type' => 'user',
 					'id' => 'otheruser',
 					'name' => $dn,
 				],
-				'deck-board' => [
-					'type' => 'deck-board',
+				'task_deck-board' => [
+					'type' => 'task_deck-board',
 					'id' => 123,
 					'name' => 'Board title',
 					'link' => '/board/123',
@@ -336,15 +336,15 @@ class NotifierTest extends \Test\TestCase {
 
 		$this->url->expects($this->once())
 			->method('imagePath')
-			->with('deck', 'deck-dark.svg')
-			->willReturn('deck-dark.svg');
+			->with('task_deck', 'task_deck-dark.svg')
+			->willReturn('task_deck-dark.svg');
 		$this->url->expects($this->once())
 			->method('getAbsoluteURL')
-			->with('deck-dark.svg')
-			->willReturn('/absolute/deck-dark.svg');
+			->with('task_deck-dark.svg')
+			->willReturn('/absolute/task_deck-dark.svg');
 		$notification->expects($this->once())
 			->method('setIcon')
-			->with('/absolute/deck-dark.svg');
+			->with('/absolute/task_deck-dark.svg');
 
 		$actualNotification = $this->notifier->prepare($notification, 'en_US');
 

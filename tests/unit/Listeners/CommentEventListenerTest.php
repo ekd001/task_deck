@@ -62,7 +62,7 @@ class CommentEventListenerTest extends TestCase {
 	public function testHandle() {
 		$comment = $this->createMock(IComment::class);
 		$comment->expects($this->any())->method('getId')->willReturn(1);
-		$comment->expects($this->any())->method('getObjectType')->willReturn('deckCard');
+		$comment->expects($this->any())->method('getObjectType')->willReturn('task_deckCard');
 		$comment->expects($this->any())->method('getMessage')->willReturn('Hello world');
 		$card = $this->createMock(Card::class);
 		$this->cardMapper->expects($this->once())
@@ -81,7 +81,7 @@ class CommentEventListenerTest extends TestCase {
 	public function testHandleUpdate() {
 		$comment = $this->createMock(IComment::class);
 		$comment->expects($this->any())->method('getId')->willReturn(1);
-		$comment->expects($this->any())->method('getObjectType')->willReturn('deckCard');
+		$comment->expects($this->any())->method('getObjectType')->willReturn('task_deckCard');
 		$commentsEvent = new CommentsEvent(CommentsEvent::EVENT_UPDATE, $comment);
 		$this->activityManager->expects($this->never())
 			->method('triggerEvent');

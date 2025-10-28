@@ -121,14 +121,14 @@ class Card extends RelationalEntity {
 	public function getCalendarObject(): VCalendar {
 		$calendar = new VCalendar();
 		$event = $calendar->createComponent('VTODO');
-		$event->UID = 'deck-card-' . $this->getId();
+		$event->UID = 'task_deck-card-' . $this->getId();
 		if ($this->getDuedate()) {
 			$creationDate = new DateTime();
 			$creationDate->setTimestamp($this->createdAt);
 			$event->DTSTAMP = $creationDate;
 			$event->DUE = new DateTime($this->getDuedate()->format('c'), new DateTimeZone('UTC'));
 		}
-		$event->add('RELATED-TO', 'deck-stack-' . $this->getStackId());
+		$event->add('RELATED-TO', 'task_deck-stack-' . $this->getStackId());
 
 		// FIXME: For write support: CANCELLED / IN-PROCESS handling
 		if ($this->getDone() || $this->getArchived()) {

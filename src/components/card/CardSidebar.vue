@@ -19,10 +19,10 @@
 		@close="closeSidebar">
 		<template #secondary-actions>
 			<NcActionButton v-if="cardDetailsInModal && isFullApp" icon="icon-menu-sidebar" @click.stop="closeModal()">
-				{{ t('deck', 'Open in sidebar view') }}
+				{{ t('task_deck', 'Open in sidebar view') }}
 			</NcActionButton>
 			<NcActionButton v-else-if="isFullApp" icon="icon-external" @click.stop="showModal()">
-				{{ t('deck', 'Open in bigger view') }}
+				{{ t('task_deck', 'Open in bigger view') }}
 			</NcActionButton>
 
 			<CardMenuEntries :card="currentCard" :hide-details-entry="true" />
@@ -35,7 +35,7 @@
 
 		<NcAppSidebarTab id="details"
 			:order="0"
-			:name="t('deck', 'Details')">
+			:name="t('task_deck', 'Details')">
 			<CardSidebarTabDetails :card="currentCard" />
 			<template #icon>
 				<HomeIcon v-if="activeTabId === 'details'" :size="20" />
@@ -45,7 +45,7 @@
 
 		<NcAppSidebarTab id="attachments"
 			:order="1"
-			:name="t('deck', 'Attachments')">
+			:name="t('task_deck', 'Attachments')">
 			<template #icon>
 				<AttachmentIcon :size="20" />
 			</template>
@@ -54,7 +54,7 @@
 
 		<NcAppSidebarTab id="comments"
 			:order="2"
-			:name="t('deck', 'Comments')">
+			:name="t('task_deck', 'Comments')">
 			<template #icon>
 				<CommentIcon v-if="activeTabId === 'comments'" :size="20" />
 				<CommentOutlineIcon v-else :size="20" />
@@ -65,7 +65,7 @@
 		<NcAppSidebarTab v-if="hasActivity"
 			id="timeline"
 			:order="3"
-			:name="t('deck', 'Activity')">
+			:name="t('task_deck', 'Activity')">
 			<template #icon>
 				<ActivityIcon :size="20" />
 			</template>
@@ -154,10 +154,10 @@ export default {
 			return this.$store.getters.cardById(this.id)
 		},
 		subtitle() {
-			return t('deck', 'Modified') + ': ' + this.relativeDate(this.currentCard.lastModified * 1000) + ' ⸱ ' + t('deck', 'Created') + ': ' + this.relativeDate(this.currentCard.createdAt * 1000) + ' . ' + t('deck', 'Created by') + ': ' + this.currentCard.owner?.uid
+			return t('task_deck', 'Modified') + ': ' + this.relativeDate(this.currentCard.lastModified * 1000) + ' ⸱ ' + t('task_deck', 'Created') + ': ' + this.relativeDate(this.currentCard.createdAt * 1000) + ' . ' + t('task_deck', 'Créer par') + ': ' + this.currentCard.owner?.uid
 		},
 		subtitleTooltip() {
-			return t('deck', 'Modified') + ': ' + this.formatDate(this.currentCard.lastModified) + '\n' + t('deck', 'Created') + ': ' + this.formatDate(this.currentCard.createdAt)
+			return t('task_deck', 'Modified') + ': ' + this.formatDate(this.currentCard.lastModified) + '\n' + t('task_deck', 'Created') + ': ' + this.formatDate(this.currentCard.createdAt)
 		},
 		cardDetailsInModal: {
 			get() {
@@ -197,7 +197,7 @@ export default {
 		},
 		handleSubmitTitle() {
 			if (this.titleEditing.trim() === '') {
-				showError(t('deck', 'The title cannot be empty.'))
+				showError(t('task_deck', 'The title cannot be empty.'))
 				return
 			}
 			this.isEditingTitle = false
@@ -209,7 +209,7 @@ export default {
 
 		closeSidebar() {
 			if (this.hasCardSaveError) {
-				showWarning(t('deck', 'Cannot close unsaved card!'))
+				showWarning(t('task_deck', 'Cannot close unsaved card!'))
 				return
 			}
 			this.$router?.push({ name: 'board' })

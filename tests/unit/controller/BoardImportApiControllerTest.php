@@ -30,7 +30,7 @@ use OCP\AppFramework\Http\DataResponse;
 use OCP\IRequest;
 
 class BoardImportApiControllerTest extends \Test\TestCase {
-	private $appName = 'deck';
+	private $appName = 'task_deck';
 	private $request;
 	private $userId = 'admin';
 	/** @var BoardImportApiController */

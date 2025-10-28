@@ -18,11 +18,11 @@ class BoardSearchResultEntry extends SearchResultEntry {
 	public function __construct(Board $board, $urlGenerator) {
 		parent::__construct(
 			$urlGenerator->getAbsoluteURL(
-				$urlGenerator->imagePath(Application::APP_ID, 'deck-dark.svg')
+				$urlGenerator->imagePath(Application::APP_ID, 'task_deck-dark.svg')
 			),
 			$board->getTitle(),
 			'',
-			$urlGenerator->linkToRouteAbsolute('deck.page.indexBoard', ['boardId' => $board->getId()]),
-			'icon-deck');
+			$urlGenerator->linkToRouteAbsolute('task_deck.page.indexBoard', ['boardId' => $board->getId()]),
+			'icon-task_deck');
 	}
 }

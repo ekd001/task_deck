@@ -5,29 +5,29 @@
 <template>
 	<NcModal size="normal"
 		data-text-el="formatting-help"
-		:name="t('deck', 'Keyboard shortcuts')"
+		:name="t('task_deck', 'Keyboard shortcuts')"
 		@close="$emit('close')">
 		<div class="help-modal">
-			<h2>{{ t('deck', 'Keyboard shortcuts') }}</h2>
-			<p>{{ t('deck', 'Boost your productivity using Deck with keyboard shortcuts.') }}</p>
+			<h2>{{ t('task_deck', 'Keyboard shortcuts') }}</h2>
+			<p>{{ t('task_deck', 'Boost your productivity using Deck with keyboard shortcuts.') }}</p>
 
-			<h3>{{ t('deck', 'Board actions') }}</h3>
+			<h3>{{ t('task_deck', 'Board actions') }}</h3>
 			<table>
 				<thead>
 					<tr>
-						<th>{{ t('deck', 'Keyboard shortcut') }}</th>
-						<th>{{ t('deck', 'Action') }}</th>
+						<th>{{ t('task_deck', 'Keyboard shortcut') }}</th>
+						<th>{{ t('task_deck', 'Action') }}</th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr>
 						<td>
-							<kbd>{{ t('deck', 'Shift') }}</kbd>
+							<kbd>{{ t('task_deck', 'Shift') }}</kbd>
 							+
-							<kbd>{{ t('deck', 'Scroll') }}</kbd>
+							<kbd>{{ t('task_deck', 'Scroll') }}</kbd>
 						</td>
 						<td>
-							{{ t('deck', 'Scroll sideways') }}
+							{{ t('task_deck', 'Scroll sideways') }}
 						</td>
 					</tr>
 					<tr>
@@ -38,24 +38,24 @@
 							<kbd>↓</kbd>
 						</td>
 						<td>
-							{{ t('deck', 'Navigate between cards') }}
+							{{ t('task_deck', 'Navigate between cards') }}
 						</td>
 					</tr>
 					<tr>
 						<td>
-							<kbd>{{ t('deck', 'Esc') }}</kbd>
+							<kbd>{{ t('task_deck', 'Esc') }}</kbd>
 						</td>
 						<td>
-							{{ t('deck', 'Close card details') }}
+							{{ t('task_deck', 'Close card details') }}
 						</td>
 					</tr>
 					<tr>
 						<td>
-							<kbd>{{ t('deck', 'Ctrl') }}</kbd>
+							<kbd>{{ t('task_deck', 'Ctrl') }}</kbd>
 							<kbd>F</kbd>
 						</td>
 						<td>
-							{{ t('deck', 'Search') }}
+							{{ t('task_deck', 'Search') }}
 						</td>
 					</tr>
 					<tr>
@@ -63,7 +63,7 @@
 							<kbd>F</kbd>
 						</td>
 						<td>
-							{{ t('deck', 'Show card filters') }}
+							{{ t('task_deck', 'Show card filters') }}
 						</td>
 					</tr>
 					<tr>
@@ -71,7 +71,7 @@
 							<kbd>X</kbd>
 						</td>
 						<td>
-							{{ t('deck', 'Clear card filters') }}
+							{{ t('task_deck', 'Clear card filters') }}
 						</td>
 					</tr>
 					<tr>
@@ -79,29 +79,29 @@
 							<kbd>?</kbd>
 						</td>
 						<td>
-							{{ t('deck', 'Show help dialog') }}
+							{{ t('task_deck', 'Show help dialog') }}
 						</td>
 					</tr>
 				</tbody>
 			</table>
 
-			<h3>{{ t('deck', 'Card actions') }}</h3>
-			<p>{{ t('deck', 'The following actions can be triggered on the currently highlighted card') }}</p>
+			<h3>{{ t('task_deck', 'Card actions') }}</h3>
+			<p>{{ t('task_deck', 'The following actions can be triggered on the currently highlighted card') }}</p>
 			<table>
 				<thead>
 					<tr>
-						<th>{{ t('deck', 'Keyboard shortcut') }}</th>
-						<th>{{ t('deck', 'Action') }}</th>
+						<th>{{ t('task_deck', 'Keyboard shortcut') }}</th>
+						<th>{{ t('task_deck', 'Action') }}</th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr>
 						<td>
-							<kbd>{{ t('deck', 'Enter') }}</kbd>
-							<kbd>{{ t('deck', 'Space') }}</kbd>
+							<kbd>{{ t('task_deck', 'Enter') }}</kbd>
+							<kbd>{{ t('task_deck', 'Space') }}</kbd>
 						</td>
 						<td>
-							{{ t('deck', 'Open card details') }}
+							{{ t('task_deck', 'Open card details') }}
 						</td>
 					</tr>
 					<tr>
@@ -109,7 +109,7 @@
 							<kbd>E</kbd>
 						</td>
 						<td>
-							{{ t('deck', 'Edit the card title') }}
+							{{ t('task_deck', 'Edit the card title') }}
 						</td>
 					</tr>
 					<tr>
@@ -117,7 +117,7 @@
 							<kbd>S</kbd>
 						</td>
 						<td>
-							{{ t('deck', 'Assign yourself to the current card') }}
+							{{ t('task_deck', 'Assign yourself to the current card') }}
 						</td>
 					</tr>
 					<tr>
@@ -125,7 +125,7 @@
 							<kbd>A</kbd>
 						</td>
 						<td>
-							{{ t('deck', 'Archive/unarchive the current card') }}
+							{{ t('task_deck', 'Archive/unarchive the current card') }}
 						</td>
 					</tr>
 					<tr>
@@ -133,7 +133,7 @@
 							<kbd>O</kbd>
 						</td>
 						<td>
-							{{ t('deck', 'Mark card as completed/not completed') }}
+							{{ t('task_deck', 'Mark card as completed/not completed') }}
 						</td>
 					</tr>
 					<tr>
@@ -141,7 +141,7 @@
 							<kbd>M</kbd>
 						</td>
 						<td>
-							{{ t('deck', 'Open card menu') }}
+							{{ t('task_deck', 'Open card menu') }}
 						</td>
 					</tr>
 				</tbody>

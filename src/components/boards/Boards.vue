@@ -12,10 +12,10 @@
 					<div class="board-list-bullet" />
 				</div>
 				<div class="board-list-title-cell">
-					{{ t('deck', 'Board name') }}
+					{{ t('task_deck', 'Board name') }}
 				</div>
 				<div class="board-list-avatars-cell">
-					{{ t('deck', 'Members') }}
+					{{ t('task_deck', 'Members') }}
 				</div>
 				<div class="board-list-actions-cell" />
 			</div>

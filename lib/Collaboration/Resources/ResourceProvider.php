@@ -21,7 +21,7 @@ use OCP\IUser;
 use OCP\Server;
 
 class ResourceProvider implements IProvider {
-	public const RESOURCE_TYPE = 'deck';
+	public const RESOURCE_TYPE = 'task_deck';
 
 	private BoardMapper $boardMapper;
 	private PermissionService $permissionService;
@@ -57,14 +57,14 @@ class ResourceProvider implements IProvider {
 	 */
 	public function getResourceRichObject(IResource $resource): array {
 		$board = $this->getBoard($resource);
-		$link = $this->urlGenerator->linkToRoute('deck.page.indexBoard', ['boardId' => $resource->getId()]);
+		$link = $this->urlGenerator->linkToRoute('task_deck.page.indexBoard', ['boardId' => $resource->getId()]);
 
 		return [
 			'type' => self::RESOURCE_TYPE,
 			'id' => $resource->getId(),
 			'name' => $board->getTitle(),
 			'link' => $link,
-			'iconUrl' => $this->urlGenerator->imagePath('deck', 'deck-dark.svg')
+			'iconUrl' => $this->urlGenerator->imagePath('task_deck', 'task_deck-dark.svg')
 		];
 	}
 

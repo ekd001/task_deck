@@ -47,15 +47,15 @@ export default {
 	},
 	created() {
 		document.addEventListener('keydown', this.onKeydown)
-		subscribe('deck:card:show-assignment-selector', this.handleShowAssignemnt)
-		subscribe('deck:card:show-due-date-selector', this.handleShowDueDate)
-		subscribe('deck:card:show-label-selector', this.handleShowLabel)
+		subscribe('task_deck:card:show-assignment-selector', this.handleShowAssignemnt)
+		subscribe('task_deck:card:show-due-date-selector', this.handleShowDueDate)
+		subscribe('task_deck:card:show-label-selector', this.handleShowLabel)
 	},
 	destroyed() {
 		document.removeEventListener('keydown', this.onKeydown)
-		unsubscribe('deck:card:show-assignment-selector', this.handleShowAssignemnt)
-		unsubscribe('deck:card:show-due-date-selector', this.handleShowDueDate)
-		unsubscribe('deck:card:show-label-selector', this.handleShowLabel)
+		unsubscribe('task_deck:card:show-assignment-selector', this.handleShowAssignemnt)
+		unsubscribe('task_deck:card:show-due-date-selector', this.handleShowDueDate)
+		unsubscribe('task_deck:card:show-label-selector', this.handleShowLabel)
 	},
 	methods: {
 		onKeydown(key) {
@@ -69,17 +69,17 @@ export default {
 
 			// Global shortcuts (not board specific)
 			if ((key.metaKey || key.ctrlKey) && key.code === 'KeyF') {
-				const searchInput = document.getElementById('deck-search-input')
+				const searchInput = document.getElementById('task_deck-search-input')
 				if (searchInput === document.activeElement) {
 					return false
 				}
 
-				document.getElementById('deck-search-input').focus()
+				document.getElementById('task_deck-search-input').focus()
 				key.preventDefault()
 				return true
 			}
 			if (key.code === 'Minus') {
-				emit('deck:global:toggle-help-dialog')
+				emit('task_deck:global:toggle-help-dialog')
 				return
 			}
 
@@ -99,16 +99,16 @@ export default {
 
 			switch (key.code) {
 			case 'KeyN':
-				emit('deck:board:show-new-card', this.board.id)
+				emit('task_deck:board:show-new-card', this.board.id)
 				break
 			case 'KeyF':
-				emit('deck:board:toggle-filter-popover', this.board.id)
+				emit('task_deck:board:toggle-filter-popover', this.board.id)
 				break
 			case 'KeyX':
-				emit('deck:board:clear-filter', this.board.id)
+				emit('task_deck:board:clear-filter', this.board.id)
 				break
 			case 'KeyQ':
-				emit('deck:board:toggle-filter-by-me', this.board.id)
+				emit('task_deck:board:toggle-filter-by-me', this.board.id)
 				break
 			case 'ArrowDown':
 				this.keyboardFocusDown()

@@ -51,7 +51,7 @@ class CardApiControllerTest extends \Test\TestCase {
 		$this->stackExample['id'] = 1;
 
 		$this->controller = new CardApiController(
-			$appName = 'deck',
+			$appName = 'task_deck',
 			$this->request,
 			$this->cardService,
 			$this->assignmentService,

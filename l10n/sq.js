@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "deck",
+    "task_deck",
     {
     "Deck" : "Shto paisjen U2F",
     "The file was uploaded" : "Skedari u ngarkua",
