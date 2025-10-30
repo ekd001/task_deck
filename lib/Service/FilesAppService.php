@@ -27,6 +27,8 @@ use OCP\Share\Exceptions\ShareNotFound;
 use OCP\Share\IManager;
 use OCP\Share\IShare;
 use Psr\Log\LoggerInterface;
+use OCP\IUserSession;
+use OCP\IGroupManager;
 
 class FilesAppService implements IAttachmentService, ICustomAttachmentService {
 	private IRequest $request;
@@ -42,6 +44,8 @@ class FilesAppService implements IAttachmentService, ICustomAttachmentService {
 	private CardMapper $cardMapper;
 	private LoggerInterface $logger;
 	private IDBConnection $connection;
+	private IUserSession $userSession;
+	private IGroupManager $groupManager;
 
 	public function __construct(
 		IRequest $request,
@@ -57,6 +61,8 @@ class FilesAppService implements IAttachmentService, ICustomAttachmentService {
 		LoggerInterface $logger,
 		IDBConnection $connection,
 		?string $userId,
+		IUserSession $userSession,
+		IGroupManager $groupManager,
 	) {
 		$this->request = $request;
 		$this->l10n = $l10n;
@@ -71,6 +77,8 @@ class FilesAppService implements IAttachmentService, ICustomAttachmentService {
 		$this->cardMapper = $cardMapper;
 		$this->logger = $logger;
 		$this->connection = $connection;
+		$this->userSession = $userSession;
+		$this->groupManager = $groupManager;
 	}
 
 	public function listAttachments(int $cardId): array {
@@ -122,12 +130,36 @@ class FilesAppService implements IAttachmentService, ICustomAttachmentService {
 	}
 
 	public function extendData(Attachment $attachment) {
-		$userFolder = $this->rootFolder->getUserFolder($this->userId);
+		$currentUser = $this->userSession->getUser();
+		if (!$currentUser) {
+			return $attachment;
+		}
+
+		$currentUserId = $currentUser->getUID();
+		$isAdmin = $this->groupManager->isAdmin($currentUserId);
+
+		// Essayer avec l'utilisateur actuel d'abord
+		$userFolder = $this->rootFolder->getUserFolder($currentUserId);
 		$share = $this->getShareForAttachment($attachment);
 		$files = $userFolder->getById($share->getNode()->getId());
+
+		// Si pas trouvé et que c'est un admin, essayer avec l'utilisateur propriétaire
+		if (count($files) === 0 && $isAdmin) {
+			$ownerUserId = $attachment->getCreatedBy();
+			if ($ownerUserId !== $currentUserId) {
+				try {
+					$ownerFolder = $this->rootFolder->getUserFolder($ownerUserId);
+					$files = $ownerFolder->getById($share->getNode()->getId());
+				} catch (\Exception $e) {
+					// Log l'erreur si nécessaire
+				}
+			}
+		}
+
 		if (count($files) === 0) {
 			return $attachment;
 		}
+
 		$file = array_shift($files);
 		$attachment->setExtendedData([
 			'path' => $userFolder->getRelativePath($file->getPath()),

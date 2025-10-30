@@ -83,9 +83,9 @@
 						download>
 						{{ t('task_deck', 'Download') }}
 					</NcActionLink>
-					<!-- <NcActionButton v-if="hasFileId(attachment) && !isReadOnly" icon="icon-delete" @click="unshareAttachment(attachment)">
+					<NcActionButton v-if="hasFileId(attachment) && !isReadOnly" icon="icon-delete" @click="unshareAttachment(attachment)">
 						{{ t('task_deck', 'Remove attachment') }}
-					</NcActionButton>-->
+					</NcActionButton>
 
 					<NcActionButton v-if="!hasFileId(attachment) && attachment.deletedAt === 0" icon="icon-delete" @click="$emit('delete-attachment', attachment)">
 						{{ t('task_deck', 'Delete Attachment') }}
@@ -256,7 +256,7 @@ export default {
 				const shareResp = await axios.post(generateOcsUrl('apps/files_sharing/api/v1/shares'), {
 					path,
 					shareType: 3,
-					shareWith: null,
+					shareWith: cardId,
 				}, { headers: {'OCS-APIRequest': 'true', requesttoken: OC.requestToken }, withCredentials: true })
 
 				const share = shareResp.data.ocs.data
