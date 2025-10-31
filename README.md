@@ -40,8 +40,12 @@ Task Deck  vous aide à mieux gérer les communications importantes. Il reçoit 
 
 #### 1. Préparation de l'Environnement
 ```bash
+
 # Cloner le repôt
 git clone https://ada.gouv.tg/deklou/task_deck.git
+
+# Se positionner dans le dossier du repo
+cd task_deck
 
 # Installer les dépendances PHP
 composer install --no-dev
@@ -52,8 +56,6 @@ npm ci
 
 #### 2. Construction des assets
 ```bash
-# Se positionner dans le dossier du repo
-cd task_deck
 
 # Build de développement (avec rechargement automatique)
 npm run dev
