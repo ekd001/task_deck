@@ -256,16 +256,16 @@ export default {
 				const shareResp = await axios.post(generateOcsUrl('apps/files_sharing/api/v1/shares'), {
 					path,
 					shareType: 3,
-					shareWith: cardId,
-				}, { headers: {'OCS-APIRequest': 'true', requesttoken: OC.requestToken }, withCredentials: true })
+					shareWith: null,
+				}, { headers: { 'OCS-APIRequest': 'true', requesttoken: OC.requestToken }, withCredentials: true })
 
 				const share = shareResp.data.ocs.data
 				console.log('Partage créé :', share)
 
 				await axios.post(generateUrl(`apps/task_deck/cards/${this.cardId}/attachment`), {
 					type: 'share',
-					data: share
-				}, { headers: {'OCS-APIRequest': 'true', requesttoken: OC.requestToken}, withCredentials: true })
+					data: share,
+				}, { headers: { 'OCS-APIRequest': 'true', requesttoken: OC.requestToken }, withCredentials: true })
 
 				this.fetchAttachments(this.cardId)
 
