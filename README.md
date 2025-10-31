@@ -52,6 +52,9 @@ npm ci
 
 #### 2. Construction des assets
 ```bash
+# Se positionner dans le dossier du repo
+cd task_deck
+
 # Build de développement (avec rechargement automatique)
 npm run dev
 
