@@ -26,7 +26,7 @@ Task Deck  vous aide à mieux gérer les communications importantes. Il reçoit 
 
 ## CAPTURE D'ÉCRAN
 
-![Task Deck - Gestion des tâches sur votre tableau](./screenshots/task_deck_pres_image.png)
+![Task Deck - Gestion des tâches sur votre tableau](./screenshots/image.png)
 
 ## 🛠️ INSTALLATION
 
@@ -98,7 +98,6 @@ cp task_deck/ var/snap/nextcloud/current/nextcloud/extra-apps
   - **Localisez** l'application "Task Deck" dans la liste
   - **Cliquez** sur le bouton "Activer" à droite du nom
   - **Attendez** que le processus d'activation se termine , une barre de progression peut apparaître et un message de confirmation devrait s'afficher
-![Activation Task Deck](./screenshots/activer_app.png)
 
 ##### Etape 5 : Vérification Post-Installation
   - **Vérifiez** que Task Deck apparaît dans le menu principal
