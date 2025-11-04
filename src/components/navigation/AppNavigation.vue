@@ -46,7 +46,7 @@
 			<AppNavigationAddBoard v-if="canCreate" />
 			<AppNavigationImportBoard v-if="canCreate" />
 		</template>
-		<template #footer>
+		<!-- <template #footer>
 			<NcAppNavigationSettings :name="t('task_deck', 'Deck settings')">
 				<NcButton @click="showHelp = true">
 					{{ t('task_deck', 'Keyboard shortcuts') }}
@@ -99,7 +99,7 @@
 					</p>
 				</div>
 			</NcAppNavigationSettings>
-		</template>
+		</template> -->
 	</NcAppNavigation>
 </template>
 

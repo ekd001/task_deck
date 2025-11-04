@@ -39,7 +39,7 @@ class DeckJsonService extends ABoardImportService {
 			__DIR__,
 			'..',
 			'fixtures',
-			'config-task_deckJson-schema.json',
+			'config-deckJson-schema.json',
 		]);
 	}
 
@@ -118,6 +118,7 @@ class DeckJsonService extends ABoardImportService {
 				$comments[$this->cards[$sourceCard->id]->getId()][$commentOriginal->id] = $comment;
 			}
 		}
+		/** @var array<int, array<string, IComment>> */
 		return $comments;
 	}
 
@@ -257,3 +258,5 @@ class DeckJsonService extends ABoardImportService {
 		$this->tmpCards = [];
 	}
 }
+
+
