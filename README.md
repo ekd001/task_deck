@@ -34,7 +34,7 @@ Task Deck  vous aide à mieux gérer les communications importantes. Il reçoit 
 - [Node.js](https://nodejs.org/en/) version 20.19.5 ou supérieure
 - [PHP](https://www.php.net/) version 8.3.6 ou supérieure
 - [Composer](https://getcomposer.org/) version 2.8.12 ou supérieure
-- Instance Nextcloud v32 fonctionnelle
+- Instance **Nextcloud v31 ou v32** fonctionnelle
 
 ### Méthode de Déploiement Recommandée
 
@@ -70,9 +70,11 @@ npm run build
 
 #### 3. Installation dans Nextcloud
 ```bash
-# Copier l'application dans le dossier custom_apps de Nextcloud
-cp -r task_deck /chemin/vers/nextcloud/custom_apps/
+# Copier l'application dans le dossier custom_apps de Nextcloud (cas docker)
+docker cp task_deck/  containerName:var/www/html/custom_apps
 
+# Copier l'application dans le dossier extra_apps de Nextcloud (cas installation de nextcloud avec snap)
+cp task_deck/ var/snap/nextcloud/current/nextcloud/extra-apps
 ```
 
 #### 4. Activation dans nextcloud
@@ -99,6 +101,6 @@ cp -r task_deck /chemin/vers/nextcloud/custom_apps/
 ![Activation Task Deck](./screenshots/activer_app.png)
 
 ##### Etape 5 : Vérification Post-Installation
-  - **Redémarrez** votre serveur web
   - **Vérifiez** que Task Deck apparaît dans le menu principal
+	- **Ouvrez** votre application
 
